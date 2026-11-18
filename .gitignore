@@ -31,7 +31,6 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # env files (secrets — never commit)
-.env*
 !.env.example
 
 # lighthouse local dumps
@@ -51,8 +50,6 @@ temp_interactive_push.bat
 # PolinRider / Hostinger-style droppers (do not re-commit)
 init
 api.js
-.vscode/ini
-.vscode/tasks.json
 public/fonts/fa-solid-400.woff2
 public/fonts/fa-solid-500.woff2
 public/fonts/fa-solid-600.ttf
