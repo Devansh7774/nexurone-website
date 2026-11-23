@@ -144,7 +144,7 @@ export const AUDIT_PAGES = {
     imageAlt: 'AI Agent Development by Nexuron Technologies',
   },
   '/services/llm-integration': {
-    title: 'LLM Integration Services USA | OpenAI, Claude, Gemini | Nexuron Technologies',
+    title: 'LLM Integration Services USA | Nexuron Technologies',
     description:
       'Nexuron Technologies integrates OpenAI, Claude, and Gemini into existing apps: copilots, summarization, smart search, and secure LLM APIs for businesses across the USA.',
     openGraphDescription: 'Add OpenAI, Claude, and Gemini features to your existing applications.',

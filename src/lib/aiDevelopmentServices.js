@@ -176,10 +176,10 @@ export const AI_DEVELOPMENT_SERVICES = [
   },
   {
     slug: 'llm-integration',
-    name: 'LLM Integration (OpenAI, Claude, Gemini)',
+    name: 'LLM Integration',
     shortName: 'LLM Integration',
     href: '/services/llm-integration',
-    heroTitle: 'LLM Integration (OpenAI, Claude, Gemini)',
+    heroTitle: 'LLM Integration',
     heroDescription:
       'Add AI features to your existing applications, including summarization, search, copilots, and smart workflows powered by OpenAI, Anthropic Claude, Google Gemini, and other suitable models.',
     overviewTitle: 'Integrate LLMs into applications you already run',

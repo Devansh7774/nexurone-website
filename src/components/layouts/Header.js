@@ -95,7 +95,7 @@ const servicesMenu = [
 const aiSolutionMenu = [
   { name: 'AI Chatbot Development', href: '/services/ai-chatbot', iconUrl: aiIcon('chatbot') },
   { name: 'AI Agent Development', href: '/services/ai-agent', iconUrl: aiIcon('agent') },
-  { name: 'LLM Integration (OpenAI, Claude, Gemini)', href: '/services/llm-integration', iconUrl: aiIcon('llm') },
+  { name: 'LLM Integration', href: '/services/llm-integration', iconUrl: aiIcon('llm') },
   { name: 'RAG & Custom Knowledge Bots', href: '/services/rag-knowledge-bots', iconUrl: aiIcon('rag') },
   { name: 'AI Workflow Automation', href: '/services/ai-workflow-automation', iconUrl: aiIcon('workflow') },
   { name: 'Generative AI App Development', href: '/services/generative-ai', iconUrl: aiIcon('generative') },
@@ -402,7 +402,7 @@ function HeaderInner() {
                         data-open={openMenu === 'resources'}
                       >
                         <div className="pt-1">
-                          <div className="min-w-[280px] rounded-xl border border-gray-100 bg-white py-2 shadow-[0_12px_40px_rgba(0,0,0,0.08)]">
+                          <div className="min-w-[280px] rounded-t-none rounded-b-xl border border-gray-100 bg-white py-2 shadow-[0_12px_40px_rgba(0,0,0,0.08)]">
                             {resourcesMenu.map((resource) => {
                               const Icon = resource.icon;
                               const isResourceActive =
@@ -453,7 +453,7 @@ function HeaderInner() {
                         data-open={openMenu === 'ai-solution'}
                       >
                         <div className="pt-1">
-                          <div className="min-w-[320px] rounded-xl border border-gray-100 bg-white py-2 shadow-[0_12px_40px_rgba(0,0,0,0.08)]">
+                          <div className="min-w-[320px] rounded-t-none rounded-b-xl border border-gray-100 bg-white py-2 shadow-[0_12px_40px_rgba(0,0,0,0.08)]">
                             {aiSolutionMenu.map((service) => (
                               <Link
                                 key={service.href}
@@ -483,7 +483,7 @@ function HeaderInner() {
                         data-open={openMenu === 'industry'}
                       >
                         <div className="pt-1">
-                          <div className="grid grid-cols-2 grid-flow-col grid-rows-[repeat(7,auto)] gap-x-2 gap-y-1 rounded-xl border border-gray-100 bg-white p-3 shadow-[0_12px_40px_rgba(0,0,0,0.08)] min-w-[520px]">
+                          <div className="grid grid-cols-2 grid-flow-col grid-rows-[repeat(7,auto)] gap-x-2 gap-y-1 rounded-t-none rounded-b-xl border border-gray-100 bg-white p-3 shadow-[0_12px_40px_rgba(0,0,0,0.08)] min-w-[520px]">
                             {industryMenu.map((industry) => {
                               const Icon = industry.icon;
                               const isIndustryActive =
@@ -575,7 +575,7 @@ function HeaderInner() {
             data-open={openMenu === 'services'}
           >
             <div className="pt-2">
-              <div className="bg-white shadow-[0_12px_40px_rgba(0,0,0,0.08)] rounded-b-xl border border-gray-100 border-t-0">
+              <div className="bg-white shadow-[0_12px_40px_rgba(0,0,0,0.08)] rounded-t-none rounded-b-xl border border-gray-100 border-t-0">
                 <div className="flex justify-between gap-4 p-8 xl:gap-6 xl:p-10">
                   {servicesMenu.map((column) => (
                     <div key={column.title} className="flex min-w-0 flex-1 flex-col">
@@ -609,7 +609,7 @@ function HeaderInner() {
             data-open={openMenu === 'hire'}
           >
             <div className="pt-2">
-              <div className="bg-white shadow-[0_12px_40px_rgba(0,0,0,0.08)] rounded-b-xl border border-gray-100 border-t-0">
+              <div className="bg-white shadow-[0_12px_40px_rgba(0,0,0,0.08)] rounded-t-none rounded-b-xl border border-gray-100 border-t-0">
                 <div className="grid grid-cols-3 gap-x-16 p-10 xl:p-12">
                   {hireMenu.map((column, colIdx) => (
                     <div key={colIdx} className="flex flex-col gap-10 min-w-0">
