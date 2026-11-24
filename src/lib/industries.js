@@ -333,7 +333,7 @@ export const INDUSTRIES = [
 
   industry({
     slug: 'fitness',
-    name: 'Fitness',
+    name: 'Fitness & Wellness',
     description: 'Gym, coaching, and wellness apps for members and operators',
     heroTitle: 'Fitness & Wellness Technology',
     heroDescription:
@@ -422,7 +422,7 @@ export const INDUSTRIES = [
 
   industry({
     slug: 'retail-ecommerce',
-    name: 'Ecommerce',
+    name: 'Retail & Ecommerce',
     description: 'Storefronts, commerce apps, and retail operations software',
     heroTitle: 'Ecommerce & Retail Development',
     heroDescription:
@@ -956,7 +956,7 @@ export const INDUSTRIES = [
 
   industry({
     slug: 'logistics',
-    name: 'Logistics',
+    name: 'Logistics & Supply Chain',
     description: 'Fleet, warehouse, and shipment visibility platforms',
     heroTitle: 'Logistics & Supply Chain Technology',
     heroDescription:
@@ -1134,9 +1134,9 @@ export const INDUSTRIES = [
 
   industry({
     slug: 'travel-hospitality',
-    name: 'Travel & Tourism',
+    name: 'Travel & Hospitality',
     description: 'Booking, operator, and guest experience platforms for travel brands',
-    heroTitle: 'Travel & Tourism Technology',
+    heroTitle: 'Travel & Hospitality Technology',
     heroDescription:
       'Booking flows, operator tools, and traveler experience apps that keep travel businesses fast, personalized, and easy to run during peak demand.',
     overviewTitle: 'Digital experiences that match traveler expectations',

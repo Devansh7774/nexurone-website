@@ -6,11 +6,11 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import SmoothCollapse from '@/components/ui/SmoothCollapse';
 import {
-  Monitor, ChevronDown,
+  Monitor, ChevronDown, ChevronRight,
   BookOpen, Briefcase, Users,
-  HeartPulse, GraduationCap, Building2, Dumbbell, ShoppingCart,
-  Clapperboard, Car, ShieldCheck, Landmark, Compass, Truck,
-  Trophy, Plane, Shirt,
+  Stethoscope, Library, Home, Activity, Store,
+  Film, CarFront, Umbrella, WalletCards, PenTool, Boxes,
+  Medal, Luggage, Scissors,
 } from 'lucide-react';
 import { getIndustryNavItems } from '@/lib/industries';
 
@@ -126,6 +126,64 @@ const industryMenu = getIndustryNavItems().map((item) => ({
   ...item,
   icon: INDUSTRY_ICONS[item.href] ?? Briefcase,
 }));
+
+
+function IndustryNavItem({ industry, active, onNavigate, compact = false }) {
+  const Icon = industry.icon;
+
+  return (
+    <Link
+      href={industry.href}
+      onClick={onNavigate}
+      className={`group/item flex items-start gap-3 rounded-xl transition-all duration-200 ease-out ${
+        compact ? 'px-2 py-2' : 'px-3 py-2.5'
+      } ${
+        active
+          ? 'bg-blue-50 shadow-[inset_0_0_0_1px_rgba(37,99,235,0.12)]'
+          : 'hover:bg-gray-50 hover:shadow-[inset_0_0_0_1px_rgba(15,23,42,0.04)]'
+      }`}
+    >
+      <span
+        className={`inline-flex flex-shrink-0 items-center justify-center rounded-lg ring-1 ring-black/[0.04] transition-transform duration-200 ease-out group-hover/item:scale-[1.04] ${
+          compact ? 'h-8 w-8' : 'h-9 w-9'
+        } ${industry.wellClass}`}
+      >
+        <Icon
+          className={`${compact ? 'h-3.5 w-3.5' : 'h-4 w-4'} ${industry.iconClass}`}
+          strokeWidth={1.75}
+          aria-hidden
+        />
+      </span>
+      <span className="min-w-0 flex-1 pt-0.5">
+        <span
+          className={`flex items-center gap-1.5 text-[13.5px] font-semibold leading-snug tracking-[-0.01em] transition-colors duration-200 ${
+            active
+              ? 'text-blue-700'
+              : 'text-gray-900 group-hover/item:text-blue-700'
+          }`}
+        >
+          <span className="truncate">{industry.name}</span>
+          {!compact ? (
+            <ChevronRight
+              className={`h-3.5 w-3.5 flex-shrink-0 transition-all duration-200 ${
+                active
+                  ? 'translate-x-0 text-blue-600 opacity-100'
+                  : 'translate-x-[-2px] text-gray-300 opacity-0 group-hover/item:translate-x-0 group-hover/item:text-blue-500 group-hover/item:opacity-100'
+              }`}
+              strokeWidth={2}
+              aria-hidden
+            />
+          ) : null}
+        </span>
+        {!compact && industry.blurb ? (
+          <span className="mt-0.5 block text-[11.5px] leading-snug text-gray-500 line-clamp-1">
+            {industry.blurb}
+          </span>
+        ) : null}
+      </span>
+    </Link>
+  );
+}
 
 const hireMenu = [
   [
@@ -479,45 +537,42 @@ function HeaderInner() {
 
                     {item.menu === 'industry' ? (
                       <div
-                        className="nav-dropdown-panel absolute left-0 top-full z-50"
+                        className="nav-dropdown-panel absolute right-0 top-full z-50"
                         data-open={openMenu === 'industry'}
                       >
                         <div className="pt-1">
-                          <div className="grid grid-cols-2 grid-flow-col grid-rows-[repeat(7,auto)] gap-x-2 gap-y-1 rounded-t-none rounded-b-xl border border-gray-100 bg-white p-3 shadow-[0_12px_40px_rgba(0,0,0,0.08)] min-w-[520px]">
-                            {industryMenu.map((industry) => {
-                              const Icon = industry.icon;
-                              const isIndustryActive =
-                                pathname === industry.href ||
-                                pathname.startsWith(`${industry.href}/`);
-                              return (
-                                <Link
-                                  key={industry.href}
-                                  href={industry.href}
-                                  onClick={closeDropdown}
-                                  className={`group/item flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors duration-200 ${
-                                    isIndustryActive ? 'bg-blue-50' : 'hover:bg-gray-50'
+                          <div className="min-w-[640px] overflow-hidden rounded-t-none rounded-b-xl border border-gray-100 bg-white shadow-[0_12px_40px_rgba(0,0,0,0.08)]">
+                            <div className="border-b border-gray-100 bg-gradient-to-r from-slate-50/90 to-white px-4 py-2.5">
+                              <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-gray-500">
+                                Industries we serve
+                              </p>
+                            </div>
+                            <div className="flex gap-1 p-2.5">
+                              {industryMenuColumns.map((column, columnIndex) => (
+                                <div
+                                  key={columnIndex === 0 ? 'industry-col-left' : 'industry-col-right'}
+                                  className={`flex min-w-0 flex-1 flex-col gap-0.5 ${
+                                    columnIndex === 1
+                                      ? 'border-l border-gray-100 pl-1.5'
+                                      : 'pr-1.5'
                                   }`}
                                 >
-                                  <Icon
-                                    className={`h-5 w-5 flex-shrink-0 transition-colors duration-200 ${
-                                      isIndustryActive
-                                        ? 'text-blue-600'
-                                        : 'text-gray-700 group-hover/item:text-blue-600'
-                                    }`}
-                                    strokeWidth={1.5}
-                                  />
-                                  <span
-                                    className={`text-[14px] font-medium leading-snug ${
-                                      isIndustryActive
-                                        ? 'text-blue-600'
-                                        : 'text-gray-800 group-hover/item:text-blue-600'
-                                    }`}
-                                  >
-                                    {industry.name}
-                                  </span>
-                                </Link>
-                              );
-                            })}
+                                  {column.map((industry) => {
+                                    const isIndustryActive =
+                                      pathname === industry.href ||
+                                      pathname.startsWith(`${industry.href}/`);
+                                    return (
+                                      <IndustryNavItem
+                                        key={industry.href}
+                                        industry={industry}
+                                        active={isIndustryActive}
+                                        onNavigate={closeDropdown}
+                                      />
+                                    );
+                                  })}
+                                </div>
+                              ))}
+                            </div>
                           </div>
                         </div>
                       </div>
@@ -797,22 +852,22 @@ function HeaderInner() {
                       <Chevron open={open} className={open ? 'text-blue-600' : 'text-gray-500'} />
                     </button>
                     <SmoothCollapse open={open}>
-                      <ul className="pl-2 pb-2">
-                        {industryMenu.map((industry) => (
-                          <li key={industry.href}>
-                            <Link
-                              href={industry.href}
-                              onClick={() => setIsMobileMenuOpen(false)}
-                              className={`block py-2 text-[14px] transition-colors duration-200 ${
-                                pathname === industry.href || pathname.startsWith(`${industry.href}/`)
-                                  ? 'text-blue-600 font-medium'
-                                  : 'text-gray-600 hover:text-blue-600'
-                              }`}
-                            >
-                              {industry.name}
-                            </Link>
-                          </li>
-                        ))}
+                      <ul className="space-y-0.5 pb-2 pl-0.5">
+                        {industryMenu.map((industry) => {
+                          const isIndustryActive =
+                            pathname === industry.href ||
+                            pathname.startsWith(`${industry.href}/`);
+                          return (
+                            <li key={industry.href}>
+                              <IndustryNavItem
+                                industry={industry}
+                                active={isIndustryActive}
+                                onNavigate={() => setIsMobileMenuOpen(false)}
+                                compact
+                              />
+                            </li>
+                          );
+                        })}
                       </ul>
                     </SmoothCollapse>
                   </li>
