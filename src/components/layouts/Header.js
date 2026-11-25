@@ -105,28 +105,110 @@ const aiSolutionMenu = [
 
 const aiSolutionHrefs = aiSolutionMenu.map((item) => item.href);
 
-const INDUSTRY_ICONS = {
-  '/industry/healthcare': HeartPulse,
-  '/industry/education': GraduationCap,
-  '/industry/real-estate': Building2,
-  '/industry/fitness': Dumbbell,
-  '/industry/retail-ecommerce': ShoppingCart,
-  '/industry/media-entertainment': Clapperboard,
-  '/industry/automotive': Car,
-  '/industry/insurance': ShieldCheck,
-  '/industry/banking-finance': Landmark,
-  '/industry/design-architecture': Compass,
-  '/industry/logistics': Truck,
-  '/industry/sports': Trophy,
-  '/industry/travel-hospitality': Plane,
-  '/industry/apparel-fashion': Shirt,
+/** Per-industry icon, accent, and short nav blurb for the Industry dropdown. */
+const INDUSTRY_MENU_META = {
+  '/industry/healthcare': {
+    icon: Stethoscope,
+    iconClass: 'text-rose-600',
+    wellClass: 'bg-rose-50',
+    blurb: 'Clinical, pharmacy & patient systems',
+  },
+  '/industry/education': {
+    icon: Library,
+    iconClass: 'text-indigo-600',
+    wellClass: 'bg-indigo-50',
+    blurb: 'Learning platforms & campus tools',
+  },
+  '/industry/real-estate': {
+    icon: Home,
+    iconClass: 'text-amber-600',
+    wellClass: 'bg-amber-50',
+    blurb: 'Listings, brokerage & property ops',
+  },
+  '/industry/fitness': {
+    icon: Activity,
+    iconClass: 'text-emerald-600',
+    wellClass: 'bg-emerald-50',
+    blurb: 'Gyms, coaching & member apps',
+  },
+  '/industry/retail-ecommerce': {
+    icon: Store,
+    iconClass: 'text-orange-600',
+    wellClass: 'bg-orange-50',
+    blurb: 'Storefronts & retail operations',
+  },
+  '/industry/media-entertainment': {
+    icon: Film,
+    iconClass: 'text-violet-600',
+    wellClass: 'bg-violet-50',
+    blurb: 'Content, streaming & audiences',
+  },
+  '/industry/automotive': {
+    icon: CarFront,
+    iconClass: 'text-slate-600',
+    wellClass: 'bg-slate-100',
+    blurb: 'Dealer, service & ownership',
+  },
+  '/industry/insurance': {
+    icon: Umbrella,
+    iconClass: 'text-sky-600',
+    wellClass: 'bg-sky-50',
+    blurb: 'Policy, claims & partner portals',
+  },
+  '/industry/banking-finance': {
+    icon: WalletCards,
+    iconClass: 'text-blue-600',
+    wellClass: 'bg-blue-50',
+    blurb: 'Fintech, banking & payments',
+  },
+  '/industry/design-architecture': {
+    icon: PenTool,
+    iconClass: 'text-fuchsia-600',
+    wellClass: 'bg-fuchsia-50',
+    blurb: 'Studio, portfolio & project tools',
+  },
+  '/industry/logistics': {
+    icon: Boxes,
+    iconClass: 'text-cyan-600',
+    wellClass: 'bg-cyan-50',
+    blurb: 'Fleet, warehouse & visibility',
+  },
+  '/industry/sports': {
+    icon: Medal,
+    iconClass: 'text-lime-700',
+    wellClass: 'bg-lime-50',
+    blurb: 'Fan apps, clubs & events',
+  },
+  '/industry/travel-hospitality': {
+    icon: Luggage,
+    iconClass: 'text-teal-600',
+    wellClass: 'bg-teal-50',
+    blurb: 'Booking, operators & guests',
+  },
+  '/industry/apparel-fashion': {
+    icon: Scissors,
+    iconClass: 'text-pink-600',
+    wellClass: 'bg-pink-50',
+    blurb: 'Brand commerce & retail',
+  },
+};
+
+const INDUSTRY_MENU_FALLBACK = {
+  icon: Briefcase,
+  iconClass: 'text-blue-600',
+  wellClass: 'bg-blue-50',
+  blurb: 'Industry solutions',
 };
 
 const industryMenu = getIndustryNavItems().map((item) => ({
   ...item,
-  icon: INDUSTRY_ICONS[item.href] ?? Briefcase,
+  ...(INDUSTRY_MENU_META[item.href] ?? INDUSTRY_MENU_FALLBACK),
 }));
 
+const industryMenuColumns = [
+  industryMenu.slice(0, Math.ceil(industryMenu.length / 2)),
+  industryMenu.slice(Math.ceil(industryMenu.length / 2)),
+];
 
 function IndustryNavItem({ industry, active, onNavigate, compact = false }) {
   const Icon = industry.icon;
