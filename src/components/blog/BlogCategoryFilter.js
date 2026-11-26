@@ -5,10 +5,10 @@ import { useMemo } from 'react';
 import { LayoutGrid } from 'lucide-react';
 import BlogSearch from '@/components/blog/BlogSearch';
 
-function buildHref(slug, { tag, q }) {
+function buildHref(slug, { q } = {}) {
   const params = new URLSearchParams();
   if (slug) params.set('category', slug);
-  if (tag) params.set('tag', tag);
+  // Do not preserve tag here: category+tag combos create crawlable faceted duplicates.
   if (q) params.set('q', q);
   const qs = params.toString();
   return qs ? `/insights?${qs}` : '/insights';
@@ -74,7 +74,7 @@ export default function BlogCategoryFilter({
   activeQuery = null,
   totalPosts = 0,
 }) {
-  const preserve = { tag: activeTag, q: activeQuery };
+  const preserve = { q: activeQuery };
   const allActive = !activeCategory && !activeTag && !activeQuery;
 
   const featuredCategories = useMemo(
@@ -136,7 +136,7 @@ export default function BlogCategoryFilter({
         <div className="w-full shrink-0 lg:w-72">
           <BlogSearch
             defaultQuery={activeQuery || ''}
-            preserveParams={{ category: activeCategory, tag: activeTag }}
+            preserveParams={{}}
             variant="compact"
             className="w-full"
             inputClassName="border-0 bg-gray-100 focus:bg-white focus:ring-2 focus:ring-[#2667ff]/15 rounded-sm"

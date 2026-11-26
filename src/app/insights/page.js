@@ -8,11 +8,40 @@ import BlogCategoryFilter from '@/components/blog/BlogCategoryFilter';
 import { normalizeCopyDashes } from '@/lib/renderBlogMarkdown';
 import { pageMetadata } from '@/lib/seo';
 
-export const metadata = pageMetadata({
+const INSIGHTS_META = {
   title: 'Insights',
   description: 'Insights, tutorials and updates from the Nexuron Technologies team.',
   path: '/insights',
-});
+};
+
+/** Filtered / paginated listing URLs stay crawlable for link discovery, but stay out of the index. */
+export async function generateMetadata({ searchParams }) {
+  const sp = await searchParams;
+  const page = Math.max(1, parseInt(sp.page || '1', 10) || 1);
+  const isFiltered = Boolean(
+    sp.category ||
+    sp.tag ||
+    (typeof sp.q === 'string' && sp.q.trim()) ||
+    page > 1,
+  );
+
+  const base = pageMetadata(INSIGHTS_META);
+  if (!isFiltered) return base;
+
+  return {
+    ...base,
+    robots: {
+      index: false,
+      follow: true,
+      googleBot: {
+        index: false,
+        follow: true,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+      },
+    },
+  };
+}
 
 /** ISR (seconds). Must match `BLOG_REVALIDATE_SECONDS` in `@/lib/blog`. */
 export const revalidate = 60;

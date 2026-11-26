@@ -41,7 +41,7 @@ export default function BlogPostSidebar({
       <SidebarCard title="Search" icon={Search}>
         <BlogSearch
           defaultQuery={searchQuery}
-          preserveParams={{ category: activeCategorySlug, tag: activeTagSlug }}
+          preserveParams={{}}
           variant="compact"
         />
       </SidebarCard>

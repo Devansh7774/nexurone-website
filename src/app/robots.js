@@ -6,7 +6,13 @@ export default function robots() {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/shiv_admin/', '/api/', '/shiv_admin_login'],
+        disallow: [
+          '/shiv_admin/',
+          '/api/',
+          '/shiv_admin_login',
+          // Faceted Insights filters: keep them out of crawl budget (canonical + noindex also set in app).
+          '/insights?',
+        ],
       },
     ],
     sitemap: absoluteUrl('/sitemap.xml'),
