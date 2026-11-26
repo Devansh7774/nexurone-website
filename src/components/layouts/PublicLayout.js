@@ -3,6 +3,7 @@
 import Header from '@/components/layouts/Header';
 import Footer from '@/components/layouts/Footer';
 import MarketingScrollAnimator from '@/components/layouts/MarketingScrollAnimator';
+import VisitorChatWidget from '@/components/chat/VisitorChatWidget';
 
 export default function PublicLayout({ children }) {
   return (
@@ -18,6 +19,7 @@ export default function PublicLayout({ children }) {
         <MarketingScrollAnimator>{children}</MarketingScrollAnimator>
       </main>
       <Footer />
+      <VisitorChatWidget />
     </>
   );
 }

@@ -132,7 +132,8 @@ export default async function BlogPostPage({ params }) {
                   {tags.map((tag) => (
                     <Link
                       key={tag.slug}
-                      href={`/insights?tag=${tag.slug}`}
+                      href="/insights"
+                      rel="nofollow"
                       className="inline-flex items-center px-3 py-1.5 rounded-full bg-[#E5F0F9] text-[#00102A] text-sm font-medium hover:bg-[#2667ff] hover:text-white transition-colors"
                     >
                       #{tag.name}

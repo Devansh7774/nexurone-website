@@ -84,7 +84,7 @@ export default async function BlogPage({ searchParams }) {
     const params = new URLSearchParams();
     if (nextPage > 1) params.set('page', String(nextPage));
     if (category) params.set('category', category);
-    if (tag) params.set('tag', tag);
+    // Tags are redirected to /insights in proxy; never emit tag pagination URLs.
     if (q) params.set('q', q);
     const qs = params.toString();
     return qs ? `/insights?${qs}` : '/insights';
@@ -148,6 +148,7 @@ export default async function BlogPage({ searchParams }) {
             {page > 1 && (
               <Link
                 href={pageHref(page - 1)}
+                rel="nofollow"
                 className="px-4 py-2 rounded-full border border-gray-200 text-[13px] text-gray-600 hover:border-blue-500 hover:text-blue-600 transition"
               >
                 ← Previous
@@ -157,6 +158,7 @@ export default async function BlogPage({ searchParams }) {
               <Link
                 key={p}
                 href={pageHref(p)}
+                rel={p > 1 || category || q ? 'nofollow' : undefined}
                 className={`w-9 h-9 flex items-center justify-center rounded-full text-[13px] font-medium transition ${
                   p === page
                     ? 'nexuron-btn-solid w-9 h-9 shadow-sm'
@@ -169,6 +171,7 @@ export default async function BlogPage({ searchParams }) {
             {page < totalPages && (
               <Link
                 href={pageHref(page + 1)}
+                rel="nofollow"
                 className="px-4 py-2 rounded-full border border-gray-200 text-[13px] text-gray-600 hover:border-blue-500 hover:text-blue-600 transition"
               >
                 Next →

@@ -22,7 +22,9 @@ export function getRequestSiteUrl(headersList) {
   const host = headersList?.get('x-forwarded-host') || headersList?.get('host');
   if (host && !host.includes('localhost')) {
     const proto = headersList.get('x-forwarded-proto') || 'https';
-    return `${proto}://${host.split(',')[0].trim()}`;
+    // Strip internal listen ports (e.g. :3000 behind Hostinger) from canonical host.
+    const hostname = host.split(',')[0].trim().split(':')[0];
+    return `${proto}://${hostname}`;
   }
 
   return getSiteUrl();

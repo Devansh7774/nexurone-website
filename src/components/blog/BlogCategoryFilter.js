@@ -41,6 +41,7 @@ function CategoryChip({ href, active, name, count, color, variant = 'category' }
   return (
     <Link
       href={href}
+      rel="nofollow"
       className={`inline-flex shrink-0 items-center gap-1.5 px-3 py-2 text-[12px] font-semibold transition-colors rounded-sm ${
         active && !color
           ? 'nexuron-btn-solid'

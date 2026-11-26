@@ -20,8 +20,16 @@ const nextConfig = {
       },
     ];
   },
+  trailingSlash: false,
   async redirects() {
     return [
+      // Host-level www → apex (no internal port). Complements src/proxy.js.
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.nexurontechnologies.com' }],
+        destination: 'https://nexurontechnologies.com/:path*',
+        permanent: true,
+      },
       {
         source: '/login',
         destination: '/shiv_admin_login',

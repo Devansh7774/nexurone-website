@@ -36,6 +36,7 @@ export default function BlogCategoryBadges({
         <Link
           key={cat.slug || cat.name}
           href={`/insights?category=${cat.slug}`}
+          rel="nofollow"
           className={`inline-flex items-center rounded-sm border font-semibold uppercase tracking-wider transition-colors hover:opacity-90 ${sizeClasses[size] || sizeClasses.md}`}
           style={{
             borderColor: `${cat.color || '#2667ff'}44`,

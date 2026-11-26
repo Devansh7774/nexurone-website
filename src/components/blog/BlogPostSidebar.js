@@ -86,6 +86,7 @@ export default function BlogPostSidebar({
                 <li key={cat.id}>
                   <Link
                     href={`/insights?category=${cat.slug}`}
+                    rel="nofollow"
                     className={`group flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-[13px] font-medium transition-all ${
                       active
                         ? 'bg-[#2667ff] text-white shadow-md shadow-blue-500/20'
@@ -124,7 +125,8 @@ export default function BlogPostSidebar({
               return (
                 <Link
                   key={tag.id}
-                  href={`/insights?tag=${tag.slug}`}
+                  href="/insights"
+                  rel="nofollow"
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-medium transition-all ${
                     active
                       ? 'bg-[#00102A] text-white shadow-md shadow-gray-900/20'
