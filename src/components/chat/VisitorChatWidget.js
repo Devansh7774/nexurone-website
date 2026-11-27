@@ -111,6 +111,14 @@ export default function VisitorChatWidget() {
   const [messages, setMessages] = useState([{ role: 'assistant', content: WELCOME }]);
   const listRef = useRef(null);
   const inputRef = useRef(null);
+  // Synchronous lock: `pending` state alone can miss rapid Enter/click races.
+  const pendingRef = useRef(false);
+  const messagesRef = useRef(messages);
+  const requestIdRef = useRef(0);
+
+  useEffect(() => {
+    messagesRef.current = messages;
+  }, [messages]);
 
   useEffect(() => {
     if (!open) return;
@@ -121,13 +129,17 @@ export default function VisitorChatWidget() {
 
   async function sendMessage(rawText) {
     const text = String(rawText || '').trim();
-    if (!text || pending) return;
+    if (!text || pendingRef.current) return;
 
-    const nextMessages = [...messages, { role: 'user', content: text }];
-    setMessages(nextMessages);
+    pendingRef.current = true;
+    const requestId = ++requestIdRef.current;
+    setPending(true);
     setInput('');
     setError('');
-    setPending(true);
+
+    const nextMessages = [...messagesRef.current, { role: 'user', content: text }];
+    messagesRef.current = nextMessages;
+    setMessages(nextMessages);
 
     try {
       const res = await fetch('/api/public/chat', {
@@ -141,16 +153,27 @@ export default function VisitorChatWidget() {
       if (!res.ok) {
         throw new Error(data?.error || 'Something went wrong.');
       }
-      setMessages((prev) => [...prev, { role: 'assistant', content: data.reply }]);
+      // Ignore stale responses if a newer send already replaced this turn.
+      if (requestId !== requestIdRef.current) return;
+      setMessages((prev) => {
+        const updated = [...prev, { role: 'assistant', content: data.reply }];
+        messagesRef.current = updated;
+        return updated;
+      });
     } catch (err) {
+      if (requestId !== requestIdRef.current) return;
       setError(err?.message || 'Something went wrong.');
     } finally {
-      setPending(false);
+      if (requestId === requestIdRef.current) {
+        pendingRef.current = false;
+        setPending(false);
+      }
     }
   }
 
   function onSubmit(event) {
     event.preventDefault();
+    event.stopPropagation();
     void sendMessage(input);
   }
 
@@ -212,8 +235,9 @@ export default function VisitorChatWidget() {
                   <button
                     key={suggestion}
                     type="button"
+                    disabled={pending}
                     onClick={() => void sendMessage(suggestion)}
-                    className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-left text-xs font-medium text-slate-700 transition hover:border-[#0072ff]/hover:text-[#0072ff]"
+                    className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-left text-xs font-medium text-slate-700 transition hover:border-[#0072ff]/hover:text-[#0072ff] disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {suggestion}
                   </button>
@@ -237,7 +261,9 @@ export default function VisitorChatWidget() {
                 onKeyDown={(event) => {
                   if (event.key === 'Enter' && !event.shiftKey) {
                     event.preventDefault();
-                    void sendMessage(input);
+                    event.stopPropagation();
+                    if (pendingRef.current) return;
+                    void sendMessage(event.currentTarget.value);
                   }
                 }}
                 placeholder="Ask about Nexuron…"
