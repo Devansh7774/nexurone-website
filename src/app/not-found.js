@@ -1,9 +1,22 @@
 import Link from 'next/link';
 import { Home, ArrowLeft, Search } from 'lucide-react';
+import { absoluteUrl } from '@/lib/site';
 
 export const metadata = {
-  title: 'Page Not Found',
-  description: 'The page you are looking for could not be found.',
+  title: 'Page Not Found | Nexuron Technologies',
+  description: 'The page you are looking for could not be found. Explore Nexuron software, AI, and SaaS services instead.',
+  robots: {
+    index: false,
+    follow: false,
+    googleBot: {
+      index: false,
+      follow: false,
+    },
+  },
+  // Never canonicalize a missing URL to itself.
+  alternates: {
+    canonical: absoluteUrl('/'),
+  },
 };
 
 export default function NotFound() {
