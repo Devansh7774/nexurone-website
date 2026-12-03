@@ -69,6 +69,10 @@ const nextConfig = {
         destination: '/insights/:slug',
         permanent: true,
       },
+      // Old WP sitemap endpoints still submitted in Search Console.
+      { source: '/sitemap-pages.xml', destination: '/sitemap.xml', permanent: true },
+      { source: '/sitemap-posts.xml', destination: '/sitemap.xml', permanent: true },
+      { source: '/sitemap-categories.xml', destination: '/sitemap.xml', permanent: true },
     ];
   },
   images: {

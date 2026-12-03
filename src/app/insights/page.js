@@ -10,8 +10,9 @@ import { pageMetadata } from '@/lib/seo';
 import { absoluteUrl } from '@/lib/site';
 
 const INSIGHTS_META = {
-  title: 'Insights',
-  description: 'Insights, tutorials and updates from the Nexuron Technologies team.',
+  title: 'Software, AI & Digital Transformation Insights | Nexuron',
+  description:
+    'Practical guides on AI, custom software, hiring developers, and digital transformation from the Nexuron Technologies team.',
   path: '/insights',
 };
 

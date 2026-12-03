@@ -116,7 +116,7 @@ export default function HireNodejsDeveloperPage() {
         <div className="relative z-10 max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8 min-h-[560px] md:min-h-[620px] flex items-center pt-12 pb-12">
           <div className="w-full max-w-xl text-white">
             <h1 className="text-3xl md:text-4xl lg:text-[40px] font-bold italic tracking-wide leading-tight">
-              Hire Node.js Development Experts
+              Hire Node.js Developers
             </h1>
             <p className="mt-5 text-[13px] md:text-[14px] font-normal leading-7 text-gray-100">
               Build fast, scalable, and high-performance backend systems with our expert Node.js developers. We specialize in creating efficient server-side applications, real-time systems, and APIs that power modern web and mobile applications.

@@ -391,9 +391,9 @@ export const AUDIT_PAGES = {
     imageAlt: 'Hire Wix Developers from Nexuron Technologies',
   },
   '/hire/woocommerce-developer': {
-    title: 'Hire WooCommerce Developers USA | Nexuron Technologies',
+    title: 'Hire WooCommerce Developer | Dedicated Experts USA',
     description:
-      'Hire dedicated WooCommerce developers from Nexuron Technologies for custom online stores, plugin development, payment integration, migration, and WooCommerce optimization.',
+      'Hire a dedicated WooCommerce developer from Nexuron for custom stores, plugins, payments, migrations, and conversion-focused WooCommerce optimization.',
     openGraphDescription: 'Hire skilled WooCommerce developers for scalable eCommerce solutions.',
     twitterDescription: 'Hire dedicated WooCommerce developers for your online business.',
     imageAlt: 'Hire WooCommerce Developers from Nexuron Technologies',
@@ -408,9 +408,9 @@ export const AUDIT_PAGES = {
     imageAlt: 'Hire WordPress Developers from Nexuron Technologies',
   },
   '/hire/vuejs-developer': {
-    title: 'Hire Vue.js Developers USA | Nexuron Technologies',
+    title: 'Hire Vue.js Developer | Dedicated Experts USA',
     description:
-      'Hire dedicated Vue.js developers from Nexuron Technologies to build modern SPAs, enterprise dashboards, progressive web apps, and scalable frontend solutions.',
+      'Hire a dedicated Vue.js developer from Nexuron for modern SPAs, dashboards, PWAs, and scalable frontend products. Interview first, start in 48–72 hours.',
     openGraphDescription: 'Hire experienced Vue.js developers for modern frontend development.',
     twitterDescription: 'Hire dedicated Vue.js developers for scalable web applications.',
     imageAlt: 'Hire Vue.js Developers from Nexuron Technologies',
@@ -425,17 +425,17 @@ export const AUDIT_PAGES = {
     imageAlt: 'Hire React Developers from Nexuron Technologies',
   },
   '/hire/angular-developer': {
-    title: 'Hire Angular Developers USA | Nexuron Technologies',
+    title: 'Hire Angular Developer | Dedicated Experts USA',
     description:
-      'Hire Angular developers from Nexuron Technologies for enterprise applications, dashboards, SaaS products, frontend modernization, and custom web development.',
+      'Hire a dedicated Angular developer from Nexuron for enterprise apps, dashboards, and SaaS products. Vetted TypeScript talent you can interview before you hire.',
     openGraphDescription: 'Hire skilled Angular developers for enterprise-grade web applications.',
     twitterDescription: 'Hire dedicated Angular developers for scalable business applications.',
     imageAlt: 'Hire Angular Developers from Nexuron Technologies',
   },
   '/hire/javascript-developer': {
-    title: 'Hire JavaScript Developers USA | Nexuron Technologies',
+    title: 'Hire JavaScript Developer | Dedicated Experts USA',
     description:
-      'Hire experienced JavaScript developers from Nexuron Technologies for frontend, backend, full-stack development, web applications, and enterprise software projects.',
+      'Hire a dedicated JavaScript developer from Nexuron for frontend, backend, and full-stack builds. Pre-vetted talent with flexible timezone overlap.',
     openGraphDescription: 'Hire JavaScript developers for custom web and software development.',
     twitterDescription: 'Hire expert JavaScript developers for scalable web applications.',
     imageAlt: 'Hire JavaScript Developers from Nexuron Technologies',
@@ -457,17 +457,17 @@ export const AUDIT_PAGES = {
     imageAlt: 'Hire Python Developers from Nexuron Technologies',
   },
   '/hire/php-developer': {
-    title: 'Hire PHP Developers USA | Nexuron Technologies',
+    title: 'Hire PHP Developer | Dedicated Experts USA',
     description:
-      'Hire dedicated PHP developers from Nexuron Technologies for custom web applications, CMS development, API integration, enterprise portals, and legacy modernization.',
+      'Hire a dedicated PHP developer from Nexuron for custom web apps, CMS work, APIs, and legacy modernization. Flexible timezone overlap and clear delivery.',
     openGraphDescription: 'Hire experienced PHP developers for secure and scalable web development.',
     twitterDescription: 'Hire dedicated PHP developers for your custom software projects.',
     imageAlt: 'Hire PHP Developers from Nexuron Technologies',
   },
   '/hire/nodejs-developer': {
-    title: 'Hire Node.js Developers USA | Nexuron Technologies',
+    title: 'Hire Node.js Developer | Dedicated Experts USA',
     description:
-      'Hire Node.js developers from Nexuron Technologies for backend APIs, real-time applications, microservices, enterprise platforms, and scalable web development.',
+      'Hire a dedicated Node.js developer from Nexuron for APIs, real-time apps, microservices, and scalable backends. Interview candidates before onboarding.',
     openGraphDescription: 'Hire expert Node.js developers for backend development and APIs.',
     twitterDescription: 'Hire dedicated Node.js developers for scalable backend solutions.',
     imageAlt: 'Hire Node.js Developers from Nexuron Technologies',

@@ -115,7 +115,7 @@ export default function HireJavascriptDeveloperPage() {
         <div className="relative z-10 mx-auto flex min-h-[560px] max-w-[1340px] items-center px-4 pb-12 pt-12 sm:px-6 md:min-h-[620px] lg:px-8">
           <div className="w-full max-w-xl text-white">
             <h1 className="text-3xl font-bold italic leading-tight tracking-wide md:text-4xl lg:text-[40px]">
-              Hire JavaScript Development Experts
+              Hire JavaScript Developers
             </h1>
             <p className="mt-5 text-[13px] font-normal leading-7 text-gray-100 md:text-[14px]">
               Build fast, dynamic, and scalable web applications with our expert JavaScript developers.
