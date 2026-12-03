@@ -7,6 +7,7 @@ import BlogCategoryBadges from '@/components/blog/BlogCategoryBadges';
 import BlogCategoryFilter from '@/components/blog/BlogCategoryFilter';
 import { normalizeCopyDashes } from '@/lib/renderBlogMarkdown';
 import { pageMetadata } from '@/lib/seo';
+import { absoluteUrl } from '@/lib/site';
 
 const INSIGHTS_META = {
   title: 'Insights',
@@ -30,6 +31,12 @@ export async function generateMetadata({ searchParams }) {
 
   return {
     ...base,
+    // Always point filters at the clean Insights URL so Google consolidates signals.
+    alternates: { canonical: absoluteUrl('/insights') },
+    openGraph: {
+      ...base.openGraph,
+      url: absoluteUrl('/insights'),
+    },
     robots: {
       index: false,
       follow: true,

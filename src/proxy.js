@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { resolveLegacyRedirect } from '@/lib/legacyRedirects';
 
 function publicOrigin(hostname) {
   return `https://${hostname}`;
@@ -29,11 +30,24 @@ export function proxy(request) {
     return redirectTo(hostname, pathname.replace(/\/+$/, ''), qs);
   }
 
+  // Old WordPress / marketing URLs → current Next routes (fixes GSC 404s).
+  const legacy = resolveLegacyRedirect(pathname);
+  if (legacy) {
+    return redirectTo(hostname, legacy.pathname, legacy.search);
+  }
+
   // Insights faceted URLs create GSC "Alternate page with proper canonical tag" rows.
-  // Keep category / search filters for UX. Collapse tag-only and category+tag combos.
+  // Keep known category / search filters for UX. Collapse tag and junk categories.
   if (pathname === '/insights') {
     const category = searchParams.get('category');
     const tag = searchParams.get('tag');
+    const page = searchParams.get('page');
+    const q = searchParams.get('q');
+    const junkCategories = new Set(['uncategorized', 'uncategorised', 'hello', 'sdfsf', 'test']);
+
+    if (category && junkCategories.has(category.toLowerCase())) {
+      return redirectTo(hostname, '/insights');
+    }
 
     if (category && tag) {
       return redirectTo(
@@ -45,6 +59,24 @@ export function proxy(request) {
 
     if (tag && !category) {
       return redirectTo(hostname, '/insights');
+    }
+
+    // Drop empty / junk query params that create crawl variants.
+    const hasEmptyCategory = searchParams.has('category') && !(category && category.trim());
+    const hasEmptyQuery = searchParams.has('q') && !(q && q.trim());
+    const hasRedundantPage = page === '1' || page === '0';
+    // tag alone / with category already handled above; stray tag= should not remain.
+    if (hasEmptyCategory || hasEmptyQuery || hasRedundantPage || searchParams.has('tag')) {
+      const next = new URLSearchParams();
+      if (category && category.trim()) next.set('category', category.trim());
+      if (q && q.trim()) next.set('q', q.trim());
+      if (page && page !== '1' && page !== '0') next.set('page', page);
+      const qs = next.toString();
+      const currentQs = request.nextUrl.search || '';
+      const nextQs = qs ? `?${qs}` : '';
+      if (nextQs !== currentQs) {
+        return redirectTo(hostname, '/insights', nextQs);
+      }
     }
   }
 
