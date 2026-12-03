@@ -600,6 +600,176 @@ export const AI_DEVELOPMENT_SERVICES = [
     ],
   },
   {
+    slug: 'ai-assisted-delivery',
+    name: 'AI-Assisted Software Development',
+    shortName: 'AI-Assisted Delivery',
+    href: '/services/ai-assisted-delivery',
+    heroTitle: 'AI-Assisted Software Development',
+    heroDescription:
+      'Ship custom software, SaaS features, and internal tools faster with AI-assisted delivery. Senior engineers use modern AI tooling for speed, then apply reviews, tests, and architecture so releases stay production-ready.',
+    overviewTitle: 'Vibe coding speed with senior engineering control',
+    overviewHighlight: 'senior engineering control',
+    overviewDescription:
+      'We use AI coding assistants and agent workflows to accelerate delivery without skipping the parts that keep software reliable: clear requirements, architecture, code review, security checks, and measurable acceptance criteria.',
+    serviceName: 'AI-Assisted Software Development',
+    hireSubject: 'AI-Assisted Software Developer',
+    overviewItems: [
+      {
+        title: 'Faster MVPs and feature releases',
+        description: 'Compress discovery-to-demo cycles for web, SaaS, and internal tools.',
+      },
+      {
+        title: 'AI tooling in the delivery loop',
+        description: 'Cursor, Copilot, Claude, and similar tools used by engineers who own the outcome.',
+      },
+      {
+        title: 'Architecture and code review',
+        description: 'Human review for structure, security, maintainability, and edge cases.',
+      },
+      {
+        title: 'Test and quality gates',
+        description: 'Automated checks and targeted tests before production releases.',
+      },
+      {
+        title: 'Integrations that stick',
+        description: 'APIs, auth, payments, CRM, and data flows built for real operations.',
+      },
+      {
+        title: 'Handoff your team can run',
+        description: 'Docs, environments, and a backlog your internal team can continue.',
+      },
+    ],
+    solutions: [
+      {
+        title: 'Startup MVPs',
+        description: 'Validate product ideas quickly without locking into fragile prototypes.',
+        examples: ['MVP builds', 'Investor demos', 'Iteration sprints'],
+      },
+      {
+        title: 'SaaS product teams',
+        description: 'Ship roadmap features faster while keeping multi-tenant quality.',
+        examples: ['Feature delivery', 'API work', 'Admin tooling'],
+      },
+      {
+        title: 'Internal tools',
+        description: 'Ops dashboards, portals, and workflow apps built with AI-assisted speed.',
+        examples: ['Internal portals', 'Ops tools', 'Automation UIs'],
+      },
+      {
+        title: 'Legacy modernization',
+        description: 'Replace or extend older systems with AI-accelerated rebuilds.',
+        examples: ['Module rewrites', 'API layers', 'UI refresh'],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Is this just vibe coding?',
+        answer:
+          'No. AI tooling speeds implementation, but senior engineers own architecture, reviews, testing, and production readiness.',
+      },
+      {
+        question: 'How much faster is delivery?',
+        answer:
+          'Many scoped features and MVPs move faster than traditional-only delivery. Exact gains depend on clarity of requirements, integrations, and review depth.',
+      },
+      {
+        question: 'Which AI tools do you use?',
+        answer:
+          'We use modern AI coding assistants and models suited to the stack, including tools such as Cursor, Copilot, and Claude, plus project-specific LLM APIs when needed.',
+      },
+      {
+        question: 'Can you work with our existing repo?',
+        answer:
+          'Yes. We can join an existing codebase, set delivery standards, and ship features with AI-assisted workflows under your process.',
+      },
+    ],
+  },
+  {
+    slug: 'fix-ai-built-apps',
+    name: 'Fix AI-Built Apps',
+    shortName: 'Fix AI-Built Apps',
+    href: '/services/fix-ai-built-apps',
+    heroTitle: 'Fix AI-Built & Vibe-Coded Apps',
+    heroDescription:
+      'Turn AI-generated prototypes into production software. We audit security, architecture, performance, and reliability, then fix what breaks so vibe-coded demos can run as real products.',
+    overviewTitle: 'From AI demo to production-ready software',
+    overviewHighlight: 'production-ready software',
+    overviewDescription:
+      'Many teams can generate a working demo with AI. Few can harden it for users, data, and scale. We review what was generated, fix structural risks, and leave you with software your team can operate confidently.',
+    serviceName: 'Fix AI-Built Apps',
+    hireSubject: 'AI Code Audit Engineer',
+    overviewItems: [
+      {
+        title: 'AI code and architecture audit',
+        description: 'Map risks in structure, auth, data access, and hidden debt.',
+      },
+      {
+        title: 'Security hardening',
+        description: 'Close common AI-generated gaps around auth, secrets, and input handling.',
+      },
+      {
+        title: 'Reliability and performance',
+        description: 'Stabilize crashes, slow paths, race conditions, and brittle integrations.',
+      },
+      {
+        title: 'Test coverage where it matters',
+        description: 'Add targeted tests for critical flows before you scale traffic.',
+      },
+      {
+        title: 'Production readiness',
+        description: 'Environments, logging, monitoring, and release checklists.',
+      },
+      {
+        title: 'Rebuild when needed',
+        description: 'Keep what works, rewrite fragile modules, and document the path forward.',
+      },
+    ],
+    solutions: [
+      {
+        title: 'Founder prototypes',
+        description: 'Investor demos and vibe-coded MVPs that need a path to real users.',
+        examples: ['MVP hardening', 'Auth fixes', 'Data model cleanup'],
+      },
+      {
+        title: 'SaaS early products',
+        description: 'Multi-user apps that must handle billing, roles, and tenant boundaries.',
+        examples: ['Tenant isolation', 'Billing flows', 'Admin controls'],
+      },
+      {
+        title: 'Internal AI tools',
+        description: 'Ops tools generated quickly that now need auditability and access control.',
+        examples: ['Access control', 'Audit logs', 'API hardening'],
+      },
+      {
+        title: 'Agency handoffs',
+        description: 'Codebases that look finished but fail under real traffic or security review.',
+        examples: ['Code audit', 'Stabilization sprint', 'Handoff docs'],
+      },
+    ],
+    faqs: [
+      {
+        question: 'What kinds of AI-built apps do you fix?',
+        answer:
+          'Web apps, SaaS MVPs, internal tools, and API backends that were largely generated with AI coding tools and need production hardening.',
+      },
+      {
+        question: 'Do you rewrite everything?',
+        answer:
+          'Not by default. We keep solid parts, fix high-risk areas first, and only rebuild modules when that is the safer path.',
+      },
+      {
+        question: 'How long does an audit take?',
+        answer:
+          'A focused audit often takes about one to two weeks, depending on codebase size, documentation, and access. Stabilization work follows from the findings.',
+      },
+      {
+        question: 'Can you continue building after the fix?',
+        answer:
+          'Yes. Many teams start with an audit and stabilization sprint, then continue feature delivery with AI-assisted engineering under clearer standards.',
+      },
+    ],
+  },
+  {
     slug: 'ai-consulting',
     name: 'AI Consulting & Integration',
     shortName: 'AI Consulting & Integration',

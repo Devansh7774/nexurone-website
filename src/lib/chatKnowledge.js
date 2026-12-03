@@ -58,6 +58,9 @@ Contact: ${absoluteUrl('/contact')}
 About: ${absoluteUrl('/about-us')}
 Insights: ${absoluteUrl('/insights')}
 Careers: ${absoluteUrl('/career')}
+AI services hub: ${absoluteUrl('/services/ai')}
+AI-assisted delivery: ${absoluteUrl('/services/ai-assisted-delivery')}
+Fix AI-built apps: ${absoluteUrl('/services/fix-ai-built-apps')}
 AI chatbot service: ${absoluteUrl('/services/ai-chatbot')}
 AI agents: ${absoluteUrl('/services/ai-agent')}
 

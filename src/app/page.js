@@ -24,7 +24,7 @@ const localBusinessJsonLd = {
   email: "info@nexurontechnologies.com",
   priceRange: "$$",
   description:
-    "Custom software development, AI agent development, AI-powered SaaS products, and AI mobile app development for startups and enterprises.",
+    "AI-assisted custom software development, AI agent development, AI-powered SaaS products, and AI mobile app development for startups and enterprises.",
   areaServed: ["US", "CA", "IN"],
   address: [
     {
@@ -44,12 +44,14 @@ const localBusinessJsonLd = {
     },
   ],
   knowsAbout: [
+    "AI-assisted software development",
     "Custom software development",
     "AI development",
     "AI agent development",
     "AI mobile app development",
     "SaaS product development",
     "Generative AI",
+    "Fix AI-built applications",
   ],
   sameAs: [
     "https://www.facebook.com/nexuron.tech",
@@ -66,10 +68,10 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
       />
       <Hero />
+      <Services />
       <AboutUs />
       <Features />
       <WhyChooseUs />
-      <Services />
       <ExpertiseCommitment />
       <CaseStudies />
       <Testimonials />

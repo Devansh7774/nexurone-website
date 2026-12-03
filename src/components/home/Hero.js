@@ -10,12 +10,12 @@ export default function Hero() {
       imageAlt="Nexuron team building AI-powered software and digital products"
       title={
         <>
-          Turn Business Logic Into<br />
-          AI-Powered Software
+          AI-Assisted Custom Software<br />
+          Development Company
         </>
       }
-      description="Nexuron is a custom software and AI development company for startups and enterprises. We build AI agents, AI-powered SaaS products, AI mobile apps, and cloud platforms that turn your business logic into production software."
-      primaryCta={{ href: "/contact", label: "Start Your Project" }}
+      description="Nexuron builds production software with AI in the loop: custom platforms, AI agents, AI-powered SaaS products, and AI mobile apps for startups and enterprises across the USA and Canada."
+      primaryCta={{ href: "/contact", label: "Book an AI Discovery Call" }}
       primaryCtaAnimated
       // secondaryCta={{ href: "/about-us", label: "Learn About Us" }}
     />

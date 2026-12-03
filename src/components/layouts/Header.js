@@ -93,8 +93,11 @@ const servicesMenu = [
 ];
 
 const aiSolutionMenu = [
-  { name: 'AI Chatbot Development', href: '/services/ai-chatbot', iconUrl: aiIcon('chatbot') },
+  { name: 'AI Services Hub', href: '/services/ai', iconUrl: aiIcon('ai-ml') },
+  { name: 'AI-Assisted Delivery', href: '/services/ai-assisted-delivery', iconUrl: aiIcon('generative') },
   { name: 'AI Agent Development', href: '/services/ai-agent', iconUrl: aiIcon('agent') },
+  { name: 'AI Chatbot Development', href: '/services/ai-chatbot', iconUrl: aiIcon('chatbot') },
+  { name: 'Fix AI-Built Apps', href: '/services/fix-ai-built-apps', iconUrl: aiIcon('consulting') },
   { name: 'LLM Integration', href: '/services/llm-integration', iconUrl: aiIcon('llm') },
   { name: 'RAG & Custom Knowledge Bots', href: '/services/rag-knowledge-bots', iconUrl: aiIcon('rag') },
   { name: 'AI Workflow Automation', href: '/services/ai-workflow-automation', iconUrl: aiIcon('workflow') },
@@ -103,7 +106,10 @@ const aiSolutionMenu = [
   { name: 'AI Consulting & Integration', href: '/services/ai-consulting', iconUrl: aiIcon('consulting') },
 ];
 
-const aiSolutionHrefs = aiSolutionMenu.map((item) => item.href);
+const aiSolutionHrefs = [
+  ...aiSolutionMenu.map((item) => item.href),
+  '/services/ai-ml',
+];
 
 /** Per-industry icon, accent, and short nav blurb for the Industry dropdown. */
 const INDUSTRY_MENU_META = {
@@ -445,7 +451,7 @@ function HeaderInner() {
 
   const navItems = [
     { name: 'Services', href: '/services', menu: 'services' },
-    { name: 'AI Solution', href: '/services/ai-chatbot', menu: 'ai-solution' },
+    { name: 'AI Solution', href: '/services/ai', menu: 'ai-solution' },
     { name: 'Hire Developer', href: '/hire', menu: 'hire' },
     { name: 'Industry', href: '/industry/healthcare', menu: 'industry' },
     { name: 'Resources', href: '/case-study', menu: 'resources' },
@@ -459,7 +465,8 @@ function HeaderInner() {
       pathname.startsWith('/services') &&
       !aiSolutionHrefs.some((href) => pathname === href || pathname.startsWith(`${href}/`))) ||
     (item.name === 'AI Solution' &&
-      aiSolutionHrefs.some((href) => pathname === href || pathname.startsWith(`${href}/`))) ||
+      (pathname === '/services/ai' ||
+        aiSolutionHrefs.some((href) => pathname === href || pathname.startsWith(`${href}/`)))) ||
     (item.name === 'Hire Developer' && pathname.startsWith('/hire')) ||
     (item.name === 'Industry' && pathname.startsWith('/industry')) ||
     (item.name === 'Resources' &&

@@ -16,15 +16,15 @@ const CASE_STUDY_OG_IMAGE =
 /** @type {Record<string, AuditEntry>} */
 export const AUDIT_PAGES = {
   '/': {
-    title: 'Custom Software & AI Development Company USA | Nexuron Technologies',
+    title: 'AI-Assisted Custom Software Development Company | Nexuron',
     description:
-      'Nexuron Technologies builds custom software, AI agents, AI-powered SaaS products, and AI mobile apps for startups and enterprises across the USA and Canada.',
+      'Nexuron is an AI-assisted custom software development company. We build AI agents, AI-powered SaaS products, and AI mobile apps for startups and enterprises across the USA and Canada.',
     openGraphDescription:
-      'Custom software, AI agents, SaaS products, and AI mobile app development by Nexuron Technologies.',
+      'AI-assisted software, AI agents, SaaS products, and AI mobile app development by Nexuron Technologies.',
     twitterDescription:
-      'Hire Nexuron for software development, AI agents, SaaS products, and AI mobile apps.',
+      'Hire Nexuron for AI-assisted software, AI agents, SaaS products, and AI mobile apps.',
     image: HOME_OG_IMAGE,
-    imageAlt: 'Custom Software and AI Development Services by Nexuron Technologies',
+    imageAlt: 'AI-Assisted Custom Software Development by Nexuron Technologies',
   },
   '/services/mean-mern': {
     title: 'SaaS & Custom Software Development Company USA | Nexuron',
@@ -116,6 +116,16 @@ export const AUDIT_PAGES = {
     twitterDescription: 'Build AI mobile apps with Flutter and Nexuron Technologies.',
     imageAlt: 'AI Mobile App Development with Flutter by Nexuron Technologies',
   },
+  '/services/ai': {
+    title: 'AI Development Services USA | Agents, SaaS & Mobile | Nexuron',
+    description:
+      'Nexuron AI development services: AI agents, chatbots, LLM integration, AI-assisted software delivery, and productionizing AI-built apps for USA and Canada businesses.',
+    openGraphDescription:
+      'Full AI development services: agents, SaaS, mobile, AI-assisted delivery, and AI code hardening.',
+    twitterDescription:
+      'Explore Nexuron AI services for agents, SaaS, mobile apps, and AI-assisted delivery.',
+    imageAlt: 'AI Development Services by Nexuron Technologies',
+  },
   '/services/ai-ml': {
     title: 'AI Development Company USA | Machine Learning & LLM Solutions',
     description:
@@ -125,6 +135,26 @@ export const AUDIT_PAGES = {
     twitterDescription:
       'Partner with Nexuron for AI development, ML systems, and intelligent automation.',
     imageAlt: 'AI and Machine Learning Development by Nexuron Technologies',
+  },
+  '/services/ai-assisted-delivery': {
+    title: 'AI-Assisted Software Development USA | Vibe Coding Teams | Nexuron',
+    description:
+      'Ship custom software faster with AI-assisted delivery. Nexuron pairs senior engineers with modern AI tooling for MVPs, SaaS features, and production releases.',
+    openGraphDescription:
+      'AI-assisted software development and vibe coding delivery with senior engineering oversight.',
+    twitterDescription:
+      'Build faster with AI-assisted delivery and production-ready engineering from Nexuron.',
+    imageAlt: 'AI-Assisted Software Development by Nexuron Technologies',
+  },
+  '/services/fix-ai-built-apps': {
+    title: 'Fix AI-Built Apps USA | Productionize Vibe-Coded Software | Nexuron',
+    description:
+      'Nexuron hardens AI-built and vibe-coded apps for production: security, architecture, tests, performance, and clean handoff so demos become reliable software.',
+    openGraphDescription:
+      'Fix and productionize AI-built apps with security, architecture, and reliability upgrades.',
+    twitterDescription:
+      'Turn AI-generated prototypes into production-ready software with Nexuron.',
+    imageAlt: 'Fix AI-Built Apps and Productionize Vibe-Coded Software',
   },
   '/services/ai-chatbot': {
     title: 'AI Chatbot Development Company USA | Nexuron Technologies',

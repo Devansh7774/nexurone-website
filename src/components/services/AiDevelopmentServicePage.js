@@ -17,6 +17,7 @@ import {
   ShoppingBag,
   Factory,
   Headphones,
+  Wrench,
 } from 'lucide-react';
 import PageHero from '@/components/ui/PageHero';
 import ServiceInquirySection from '@/components/services/ServiceInquirySection';
@@ -38,6 +39,8 @@ const SLUG_ICONS = {
   'ai-workflow-automation': Workflow,
   'generative-ai': Wand2,
   'ai-voice-assistants': Mic,
+  'ai-assisted-delivery': Code2,
+  'fix-ai-built-apps': Wrench,
   'ai-consulting': Lightbulb,
 };
 
