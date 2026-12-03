@@ -3,9 +3,11 @@
 import { useState } from 'react';
 import ServiceFaqShell from '@/components/services/ServiceFaqShell';
 import { Plus, Minus } from 'lucide-react';
+import { buildFaqPageJsonLd } from '@/lib/seoJsonLd';
 
 export default function AiDevelopmentFaqSection({ serviceName, faqs, description }) {
   const [openIndex, setOpenIndex] = useState(0);
+  const faqSchema = buildFaqPageJsonLd(faqs);
 
   return (
     <ServiceFaqShell
@@ -14,6 +16,12 @@ export default function AiDevelopmentFaqSection({ serviceName, faqs, description
         `Common questions about our ${serviceName} services, from scope and timeline to integrations and safety.`
       }
     >
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
       {faqs.map((faq, index) => {
         const isOpen = openIndex === index;
 

@@ -6,28 +6,28 @@ import Link from "next/link";
 
 const services = [
   {
-    title: "Web & App Development",
+    title: "Custom Software & SaaS Development",
     description:
-      "Scalable websites, e-commerce platforms, and cross platform mobile apps built with MEAN/MERN, Laravel, .NET, Flutter, and React Native. Designed for speed, security, and seamless user experiences.",
+      "AI-ready SaaS products, web platforms, and enterprise software with MEAN/MERN, Laravel, and .NET. Built for speed, security, and long-term scale.",
     icon: "https://pub-010e8de3204a4ed28c74880b1d5e91d3.r2.dev/new_unique_home/16.png",
-    tags: ["Web", "Mobile"],
+    tags: ["SaaS", "Software"],
     href: "/services/mean-mern",
   },
   {
-    title: "Software, Cloud & Automation",
+    title: "AI Agents & Generative AI",
     description:
-      "Custom ERP/CRM systems, enterprise software, and cloud solutions powered by DevOps, AI, and IoT. We help automate workflows, improve security, and scale with confidence.",
+      "Production AI agents, chatbots, LLM integrations, and generative AI apps that automate real workflows across sales, support, and operations.",
     icon: "https://pub-010e8de3204a4ed28c74880b1d5e91d3.r2.dev/new_unique_home/17.png",
-    tags: ["Software", "Cloud"],
-    href: "/services/devops",
+    tags: ["AI Agents", "LLM"],
+    href: "/services/ai-agent",
   },
   {
-    title: "UI/UX & Product Design",
+    title: "AI Mobile App Development",
     description:
-      "User-centered interface design, wireframes, prototypes, and visual design for web and mobile products. We create intuitive experiences that improve usability, engagement, and conversion.",
+      "Flutter and React Native apps with AI features for iOS and Android. Launch intelligent mobile products faster with a single high-quality codebase.",
     icon: "https://pub-010e8de3204a4ed28c74880b1d5e91d3.r2.dev/new_unique_home/18.png",
-    tags: ["UI/UX", "Design"],
-    href: "/services/ui-ux",
+    tags: ["Mobile", "AI"],
+    href: "/services/flutter",
   },
 ];
 

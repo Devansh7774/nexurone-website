@@ -16,23 +16,23 @@ const CASE_STUDY_OG_IMAGE =
 /** @type {Record<string, AuditEntry>} */
 export const AUDIT_PAGES = {
   '/': {
-    title: 'Custom Software Development Company in USA | Nexuron Technologies',
+    title: 'Custom Software & AI Development Company USA | Nexuron Technologies',
     description:
-      'Nexuron Technologies is a leading custom software development company in the USA offering web development, mobile app development, AI solutions, cloud applications, and enterprise software for startups and businesses.',
+      'Nexuron Technologies builds custom software, AI agents, AI-powered SaaS products, and AI mobile apps for startups and enterprises across the USA and Canada.',
     openGraphDescription:
-      'Nexuron Technologies delivers custom software, web applications, mobile apps, AI solutions, cloud development, and enterprise software across the USA.',
+      'Custom software, AI agents, SaaS products, and AI mobile app development by Nexuron Technologies.',
     twitterDescription:
-      'Build scalable software, web apps, AI solutions, and mobile applications with Nexuron Technologies.',
+      'Hire Nexuron for software development, AI agents, SaaS products, and AI mobile apps.',
     image: HOME_OG_IMAGE,
-    imageAlt: 'Custom Software Development Services by Nexuron Technologies',
+    imageAlt: 'Custom Software and AI Development Services by Nexuron Technologies',
   },
   '/services/mean-mern': {
-    title: 'MEAN & MERN Stack Development Company USA | Nexuron Technologies',
+    title: 'SaaS & Custom Software Development Company USA | Nexuron',
     description:
-      'Nexuron Technologies provides MEAN and MERN stack development services in the USA, building scalable SaaS applications, enterprise software, APIs, and custom web solutions.',
+      'Nexuron Technologies builds AI-ready SaaS products and custom software with MEAN/MERN: scalable web apps, APIs, dashboards, and multi-tenant platforms for USA businesses.',
     openGraphDescription:
-      'Hire Nexuron Technologies for MEAN and MERN stack development services to build secure, scalable, and high-performance web applications.',
-    twitterDescription: 'Build scalable MERN and MEAN applications with Nexuron Technologies.',
+      'SaaS product development and custom software engineering with MEAN/MERN by Nexuron Technologies.',
+    twitterDescription: 'Build AI-ready SaaS and custom software with Nexuron Technologies.',
     imageAlt: 'MEAN and MERN Stack Development by Nexuron Technologies',
   },
   '/services/frontend': {
@@ -98,9 +98,9 @@ export const AUDIT_PAGES = {
     imageAlt: 'Android App Development Services by Nexuron Technologies',
   },
   '/services/react-native': {
-    title: 'React Native App Development Company USA | Nexuron Technologies',
+    title: 'AI Mobile App Development USA | React Native | Nexuron',
     description:
-      'Nexuron Technologies builds high-performance React Native applications for iOS and Android, helping startups and enterprises launch cross-platform mobile apps faster.',
+      'Nexuron builds AI-powered React Native mobile apps for iOS and Android: chat, agents, personalization, and scalable cross-platform products for USA startups and enterprises.',
     openGraphDescription:
       'Cross-platform React Native app development services by Nexuron Technologies.',
     twitterDescription:
@@ -108,22 +108,22 @@ export const AUDIT_PAGES = {
     imageAlt: 'React Native App Development by Nexuron Technologies',
   },
   '/services/flutter': {
-    title: 'Flutter App Development Company USA | Nexuron Technologies',
+    title: 'AI Mobile App Development Company USA | Flutter | Nexuron',
     description:
-      'Nexuron Technologies provides Flutter app development services in the USA, building high-performance cross-platform mobile applications for startups, enterprises, and growing businesses.',
+      'Nexuron builds Flutter AI mobile apps for iOS and Android: intelligent features, offline-ready UX, and fast cross-platform delivery for startups and enterprises.',
     openGraphDescription:
-      'Build scalable Flutter applications for iOS and Android with Nexuron Technologies.',
-    twitterDescription: 'Cross-platform Flutter app development services for businesses across the USA.',
-    imageAlt: 'Flutter App Development Services by Nexuron Technologies',
+      'AI-powered Flutter mobile app development for iOS and Android by Nexuron Technologies.',
+    twitterDescription: 'Build AI mobile apps with Flutter and Nexuron Technologies.',
+    imageAlt: 'AI Mobile App Development with Flutter by Nexuron Technologies',
   },
   '/services/ai-ml': {
-    title: 'AI & Machine Learning Development Company USA | Nexuron Technologies',
+    title: 'AI Development Company USA | Machine Learning & LLM Solutions',
     description:
-      'Nexuron Technologies delivers AI and machine learning development services, Generative AI solutions, LLM integration, AI automation, computer vision, and predictive analytics for businesses across the USA.',
+      'Nexuron is an AI development company for businesses that need ML models, LLM features, AI automation, computer vision, and production-ready AI software across the USA.',
     openGraphDescription:
-      'Build intelligent AI-powered applications and automation solutions with Nexuron Technologies.',
+      'Custom AI development, machine learning, and LLM solutions by Nexuron Technologies.',
     twitterDescription:
-      'Custom AI development, LLM integration, and machine learning solutions by Nexuron Technologies.',
+      'Partner with Nexuron for AI development, ML systems, and intelligent automation.',
     imageAlt: 'AI and Machine Learning Development by Nexuron Technologies',
   },
   '/services/ai-chatbot': {
@@ -136,11 +136,11 @@ export const AUDIT_PAGES = {
     imageAlt: 'AI Chatbot Development by Nexuron Technologies',
   },
   '/services/ai-agent': {
-    title: 'AI Agent Development Company USA | Nexuron Technologies',
+    title: 'AI Agent Development Company USA | Custom AI Agents | Nexuron',
     description:
-      'Nexuron Technologies develops AI agents that take actions: booking appointments, updating CRM, handling orders, and running multi-step business workflows.',
-    openGraphDescription: 'Custom AI agents that book, update CRM, and handle orders.',
-    twitterDescription: 'Build action-taking AI agents with Nexuron Technologies.',
+      'Hire Nexuron for AI agent development: agents that book appointments, update CRM, handle orders, and run multi-step workflows with approvals and audit logs.',
+    openGraphDescription: 'Custom AI agent development for sales, support, and operations workflows.',
+    twitterDescription: 'Build production AI agents that take real business actions with Nexuron.',
     imageAlt: 'AI Agent Development by Nexuron Technologies',
   },
   '/services/llm-integration': {
@@ -168,12 +168,12 @@ export const AUDIT_PAGES = {
     imageAlt: 'AI Workflow Automation by Nexuron Technologies',
   },
   '/services/generative-ai': {
-    title: 'Generative AI App Development USA | Nexuron Technologies',
+    title: 'AI SaaS Product Development USA | Generative AI Apps | Nexuron',
     description:
-      'Nexuron Technologies builds generative AI apps for content, image, and document generation with brand controls and human review workflows.',
-    openGraphDescription: 'Custom generative AI apps for content, images, and documents.',
-    twitterDescription: 'Generative AI application development by Nexuron Technologies.',
-    imageAlt: 'Generative AI App Development by Nexuron Technologies',
+      'Nexuron builds generative AI SaaS products and apps for content, documents, and image workflows with brand controls, review loops, and multi-tenant architecture.',
+    openGraphDescription: 'AI SaaS product development and generative AI apps by Nexuron Technologies.',
+    twitterDescription: 'Launch AI-powered SaaS products with Nexuron Technologies.',
+    imageAlt: 'AI SaaS and Generative AI App Development by Nexuron Technologies',
   },
   '/services/ai-voice-assistants': {
     title: 'AI Voice Assistants & Call Handling USA | Nexuron Technologies',

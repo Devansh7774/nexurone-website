@@ -24,9 +24,11 @@ import ServiceOverview from '@/components/services/ServiceOverview';
 import ServiceSolutionsGrid from '@/components/services/ServiceSolutionsGrid';
 import ServiceProcessSection from '@/components/services/ServiceProcessSection';
 import ServiceDifferentiators from '@/components/services/ServiceDifferentiators';
+import Link from 'next/link';
 import AiDevelopmentFaqSection from '@/components/services/AiDevelopmentFaqSection';
-import { getAiDevelopmentService } from '@/lib/aiDevelopmentServices';
+import { AI_DEVELOPMENT_SERVICES, getAiDevelopmentService } from '@/lib/aiDevelopmentServices';
 import { getServiceHeroImage, getServiceOverviewImage } from '@/lib/serviceHeroImages';
+import { buildServiceJsonLd } from '@/lib/seoJsonLd';
 
 const SLUG_ICONS = {
   'ai-chatbot': MessageSquare,
@@ -118,8 +120,21 @@ export default function AiDevelopmentServicePage({ slug }) {
     icon: SOLUTION_ICONS[index % SOLUTION_ICONS.length],
   }));
 
+  const serviceSchema = buildServiceJsonLd({
+    name: service.serviceName,
+    description: service.heroDescription,
+    path: service.href,
+    serviceType: service.shortName,
+  });
+
+  const relatedServices = AI_DEVELOPMENT_SERVICES.filter((item) => item.slug !== slug).slice(0, 6);
+
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
       <PageHero
         image={heroImage}
         imageAlt={`${service.heroTitle} illustration`}
@@ -153,7 +168,7 @@ export default function AiDevelopmentServicePage({ slug }) {
         bg="white"
         eyebrow="Delivery process"
         title="How we deliver AI projects"
-        description="Discover and scope → Build and validate → Launch and improve."
+        description="Discover and scope, build and validate, then launch and improve."
         steps={PROCESS_STEPS}
       />
 
@@ -164,6 +179,49 @@ export default function AiDevelopmentServicePage({ slug }) {
         description="Practical delivery focused on real business needs, appropriate safeguards, and ongoing improvement after launch."
         items={DIFFERENTIATORS}
       />
+
+      {relatedServices.length > 0 && (
+        <section className="bg-white py-14 lg:py-16">
+          <div className="mx-auto max-w-[1340px] px-4 sm:px-6 lg:px-8">
+            <p className="text-sm font-semibold uppercase tracking-wide text-[#2667ff]">
+              Related AI services
+            </p>
+            <h2 className="mt-3 text-2xl font-semibold text-[#111827] md:text-3xl">
+              Explore more AI development capabilities
+            </h2>
+            <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-gray-600">
+              Pair {service.shortName.toLowerCase()} with chatbots, LLM integration, automation, and generative AI apps for a full product stack.
+            </p>
+            <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {relatedServices.map((item) => (
+                <li key={item.slug}>
+                  <Link
+                    href={item.href}
+                    className="block rounded-[10px] border border-gray-200 bg-[#f8faff] px-4 py-4 text-[15px] font-semibold text-[#111827] transition-colors hover:border-[#2667ff] hover:text-[#2667ff]"
+                  >
+                    {item.shortName}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-[14px] text-gray-600">
+              Looking for mobile or SaaS delivery too? See{' '}
+              <Link href="/services/flutter" className="font-semibold text-[#2667ff] hover:underline">
+                Flutter app development
+              </Link>
+              ,{' '}
+              <Link href="/services/react-native" className="font-semibold text-[#2667ff] hover:underline">
+                React Native
+              </Link>
+              , and{' '}
+              <Link href="/services/mean-mern" className="font-semibold text-[#2667ff] hover:underline">
+                SaaS and custom software
+              </Link>
+              .
+            </p>
+          </div>
+        </section>
+      )}
 
       <ServiceInquirySection
         bg="white"

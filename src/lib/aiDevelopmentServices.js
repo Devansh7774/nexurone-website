@@ -96,7 +96,7 @@ export const AI_DEVELOPMENT_SERVICES = [
     href: '/services/ai-agent',
     heroTitle: 'AI Agent Development',
     heroDescription:
-      'AI agents that help carry out defined business tasks, from booking appointments and updating CRM records to coordinating multi-step workflows, with human oversight where needed.',
+      'Custom AI agent development for businesses that need software to take action: booking appointments, updating CRM, handling orders, and coordinating multi-step workflows with human oversight where needed.',
     overviewTitle: 'Agents that work with your systems and rules',
     overviewHighlight: 'your systems and rules',
     overviewDescription:

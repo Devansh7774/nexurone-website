@@ -14,7 +14,7 @@ export default function Hero() {
           AI-Powered Software
         </>
       }
-      description="Nexuron delivers AI-accelerated software engineering for startups and enterprises ready to move faster. Custom web apps, mobile products, cloud infrastructure, and AI integrations, built by a team that treats your growth as the metric that matters."
+      description="Nexuron is a custom software and AI development company for startups and enterprises. We build AI agents, AI-powered SaaS products, AI mobile apps, and cloud platforms that turn your business logic into production software."
       primaryCta={{ href: "/contact", label: "Start Your Project" }}
       primaryCtaAnimated
       // secondaryCta={{ href: "/about-us", label: "Learn About Us" }}
