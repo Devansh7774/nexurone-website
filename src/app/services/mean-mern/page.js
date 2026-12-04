@@ -23,6 +23,7 @@ import ServiceProcessSection from '@/components/services/ServiceProcessSection';
 import ServiceDifferentiators from '@/components/services/ServiceDifferentiators';
 import { serviceAuditMetadata } from '@/lib/auditMetadata';
 import { getServiceHeroImage, getServiceOverviewImage } from '@/lib/serviceHeroImages';
+import { buildServiceJsonLd } from '@/lib/seoJsonLd';
 
 const HERO_IMAGE = getServiceHeroImage('mean-mern');
 const OVERVIEW_IMAGE = getServiceOverviewImage('mean-mern');
@@ -154,14 +155,26 @@ const DIFFERENTIATORS = [
 export const metadata = serviceAuditMetadata('mean-mern');
 
 export default function MeanMernPage() {
+  const serviceSchema = buildServiceJsonLd({
+    name: 'SaaS and Custom Software Development',
+    description:
+      'AI-ready SaaS products and custom software with MEAN/MERN for startups and enterprises.',
+    path: '/services/mean-mern',
+    serviceType: 'Custom Software Development',
+  });
+
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
       <PageHero
         image={HERO_IMAGE}
         imageAlt="MEAN and MERN stack development illustration"
         imagePosition="object-right"
-        title="MEAN & MERN App Development Company"
-        description="Build fast, scalable web and mobile applications with MongoDB, Express, React or Angular, and Node.js, tailored for startups and enterprises."
+        title="SaaS & Custom Software Development"
+        description="Build AI-ready SaaS products and custom software with MongoDB, Express, React or Angular, and Node.js. Designed for startups and enterprises that need scalable multi-tenant platforms."
         hireForm
         align="left"
       />

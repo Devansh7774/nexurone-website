@@ -15,25 +15,48 @@ export const metadata = auditPageMetadata("/");
 
 const localBusinessJsonLd = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
+  "@type": "ProfessionalService",
   name: "Nexuron Technologies",
   image: "https://nexurontechnologies.com/logo-dark-t-e1756917561911.png",
-  "@id": "",
+  "@id": "https://nexurontechnologies.com/#organization",
   url: "https://nexurontechnologies.com",
-  telephone: "+91-75-67576896",
-  priceRange: "$",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "F-70-71, Hanumant Plaza, nr. Vadvala Hanumandada Temple, Balapir",
-    addressLocality: "Kadi",
-    postalCode: "384440",
-    addressCountry: "IN",
-  },
+  telephone: "+1-437-366-6896",
+  email: "info@nexurontechnologies.com",
+  priceRange: "$$",
+  description:
+    "AI-assisted custom software development, AI agent development, AI-powered SaaS products, and AI mobile app development for startups and enterprises.",
+  areaServed: ["US", "CA", "IN"],
+  address: [
+    {
+      "@type": "PostalAddress",
+      streetAddress: "2230 Brightoncrest Common SE",
+      addressLocality: "Calgary",
+      addressRegion: "AB",
+      addressCountry: "CA",
+    },
+    {
+      "@type": "PostalAddress",
+      streetAddress: "FF-70,71 Hanumant Plaza, Nr. Vadvala Hanumandada Temple",
+      addressLocality: "Kadi",
+      addressRegion: "GJ",
+      postalCode: "384440",
+      addressCountry: "IN",
+    },
+  ],
+  knowsAbout: [
+    "AI-assisted software development",
+    "Custom software development",
+    "AI development",
+    "AI agent development",
+    "AI mobile app development",
+    "SaaS product development",
+    "Generative AI",
+    "Fix AI-built applications",
+  ],
   sameAs: [
     "https://www.facebook.com/nexuron.tech",
     "https://www.instagram.com/nexuron.technologies/",
     "https://ca.linkedin.com/company/nexuron-technologies",
-    "https://nexurontechnologies.com",
   ],
 };
 
@@ -45,10 +68,10 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
       />
       <Hero />
+      <Services />
       <AboutUs />
       <Features />
       <WhyChooseUs />
-      <Services />
       <ExpertiseCommitment />
       <CaseStudies />
       <Testimonials />

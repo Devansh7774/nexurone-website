@@ -6,28 +6,36 @@ import Link from "next/link";
 
 const services = [
   {
-    title: "Web & App Development",
+    title: "AI Software Development",
     description:
-      "Scalable websites, e-commerce platforms, and cross platform mobile apps built with MEAN/MERN, Laravel, .NET, Flutter, and React Native. Designed for speed, security, and seamless user experiences.",
-    icon: "https://pub-010e8de3204a4ed28c74880b1d5e91d3.r2.dev/new_unique_home/16.png",
-    tags: ["Web", "Mobile"],
-    href: "/services/mean-mern",
-  },
-  {
-    title: "Software, Cloud & Automation",
-    description:
-      "Custom ERP/CRM systems, enterprise software, and cloud solutions powered by DevOps, AI, and IoT. We help automate workflows, improve security, and scale with confidence.",
+      "AI-assisted delivery for custom software, copilots, and intelligent platforms. Senior engineers ship faster with AI tooling, then harden for production.",
     icon: "https://pub-010e8de3204a4ed28c74880b1d5e91d3.r2.dev/new_unique_home/17.png",
-    tags: ["Software", "Cloud"],
-    href: "/services/devops",
+    tags: ["AI Software", "Delivery"],
+    href: "/services/ai",
   },
   {
-    title: "UI/UX & Product Design",
+    title: "AI Agents & Automation",
     description:
-      "User-centered interface design, wireframes, prototypes, and visual design for web and mobile products. We create intuitive experiences that improve usability, engagement, and conversion.",
+      "Production AI agents, chatbots, RAG knowledge bots, and workflow automation that take real actions across CRM, support, and operations.",
+    icon: "https://pub-010e8de3204a4ed28c74880b1d5e91d3.r2.dev/new_unique_home/16.png",
+    tags: ["AI Agents", "LLM"],
+    href: "/services/ai-agent",
+  },
+  {
+    title: "AI Mobile Apps",
+    description:
+      "Flutter and React Native apps with AI features for iOS and Android. Launch intelligent mobile products faster with one high-quality codebase.",
     icon: "https://pub-010e8de3204a4ed28c74880b1d5e91d3.r2.dev/new_unique_home/18.png",
-    tags: ["UI/UX", "Design"],
-    href: "/services/ui-ux",
+    tags: ["Mobile", "AI"],
+    href: "/services/flutter",
+  },
+  {
+    title: "AI-Powered SaaS Products",
+    description:
+      "Multi-tenant SaaS and generative AI products with billing-ready architecture, brand controls, review loops, and room to scale.",
+    icon: "https://pub-010e8de3204a4ed28c74880b1d5e91d3.r2.dev/new_unique_home/16.png",
+    tags: ["SaaS", "GenAI"],
+    href: "/services/generative-ai",
   },
 ];
 
@@ -54,7 +62,7 @@ export default function Services() {
   }, []);
 
   const headingWords = useMemo(
-    () => "Empower your business with our services.".split(" "),
+    () => "AI software, agents, mobile apps, and SaaS built for production.".split(" "),
     []
   );
 
@@ -89,7 +97,7 @@ export default function Services() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
           {services.map((item, index) => {
             return (
               <article

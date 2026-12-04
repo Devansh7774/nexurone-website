@@ -253,8 +253,14 @@ export function resolveLegacyRedirect(pathname) {
     if (LEGACY_SLUG_TO_INSIGHT[key]) {
       return dest(`/insights/${LEGACY_SLUG_TO_INSIGHT[key]}`);
     }
-    // Abandoned draft / junk paths from old WP
-    if (key === 'final-1' || key === 'final' || key === 'test' || key === 'hello') {
+    // Abandoned draft / junk paths from old WP / old marketing microsites
+    if (
+      key === 'final-1' ||
+      key === 'final' ||
+      key === 'test' ||
+      key === 'hello' ||
+      key === 'nexuron-tech-green-valley-palace'
+    ) {
       return dest('/');
     }
   }
@@ -322,5 +328,10 @@ export function getLegacyConfigRedirects() {
     { source: '/wp-login.php', destination: '/', permanent: true },
     { source: '/xmlrpc.php', destination: '/', permanent: true },
     { source: '/final-1', destination: '/', permanent: true },
+    {
+      source: '/nexuron-tech-green-valley-palace',
+      destination: '/',
+      permanent: true,
+    },
   ];
 }

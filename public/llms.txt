@@ -66,6 +66,12 @@ UI/UX design with user research, wireframing, and interactive prototyping. Graph
 - Flutter Development (iOS, Android & Web): https://nexurontechnologies.com/services/flutter
 
 ### Emerging Technology Services
+- AI Development Services Hub: https://nexurontechnologies.com/services/ai
+- AI-Assisted Software Development: https://nexurontechnologies.com/services/ai-assisted-delivery
+- Fix AI-Built Apps / Productionize Vibe-Coded Software: https://nexurontechnologies.com/services/fix-ai-built-apps
+- AI Agent Development: https://nexurontechnologies.com/services/ai-agent
+- AI Chatbot Development: https://nexurontechnologies.com/services/ai-chatbot
+- Generative AI & AI SaaS Products: https://nexurontechnologies.com/services/generative-ai
 - AI & Machine Learning Development: https://nexurontechnologies.com/services/ai-ml
 - DevOps Services (CI/CD, Terraform, Ansible, Prometheus): https://nexurontechnologies.com/services/devops
 - IoT Development (connected devices, smart systems, cloud dashboards): https://nexurontechnologies.com/services/iot

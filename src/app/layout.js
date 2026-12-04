@@ -66,13 +66,11 @@ export async function generateMetadata() {
     twitter: {
       card: "summary_large_image",
     },
-    robots: {
-      index: true,
-      follow: true,
-    },
   };
 
-  if (!isAdmin && !isGreenvelly) {
+  // Only set home canonical here. Other pages set their own so not-found is not
+  // forced to index with a self-referencing canonical of the missing URL.
+  if (!isAdmin && !isGreenvelly && pathname === "/") {
     metadata.alternates = { canonical };
     metadata.openGraph.url = canonical;
   }

@@ -23,6 +23,7 @@ import ServiceProcessSection from '@/components/services/ServiceProcessSection';
 import ServiceDifferentiators from '@/components/services/ServiceDifferentiators';
 import { serviceAuditMetadata } from '@/lib/auditMetadata';
 import { getServiceHeroImage, getServiceOverviewImage } from '@/lib/serviceHeroImages';
+import { buildServiceJsonLd } from '@/lib/seoJsonLd';
 
 const HERO_IMAGE = getServiceHeroImage('ai-ml');
 const OVERVIEW_IMAGE = getServiceOverviewImage('ai-ml');
@@ -154,14 +155,26 @@ const DIFFERENTIATORS = [
 export const metadata = serviceAuditMetadata('ai-ml');
 
 export default function AiMlPage() {
+  const serviceSchema = buildServiceJsonLd({
+    name: 'AI Development Services',
+    description:
+      'Custom AI development, machine learning, LLM features, and intelligent automation for startups and enterprises.',
+    path: '/services/ai-ml',
+    serviceType: 'AI Development',
+  });
+
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
       <PageHero
         image={HERO_IMAGE}
         imageAlt="AI and machine learning illustration with neural networks, data analytics, and automation"
         imagePosition="object-right"
-        title="AI & ML Development Services"
-        description="Harness AI and machine learning for predictive analytics, NLP, computer vision, and intelligent automation, tailored for startups and enterprises."
+        title="AI Development Company"
+        description="Custom AI development for predictive analytics, NLP, computer vision, LLM features, and intelligent automation. Built for startups and enterprises that need production-ready AI software."
         hireForm
         align="left"
       />

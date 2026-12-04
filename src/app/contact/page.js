@@ -3,9 +3,9 @@ import ContactMap from "@/components/contact/ContactMap";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Contact Nexuron Technologies | Software & AI Experts",
+  title: "Contact Nexuron | Software, AI Agents & SaaS Experts",
   description:
-    "Talk to Nexuron Technologies about custom software, mobile apps, cloud, and AI. Call +1 (437) 366-6896 or email info@nexurontechnologies.com.",
+    "Talk to Nexuron about custom software, AI agent development, AI mobile apps, and AI-powered SaaS products. Call +1 (437) 366-6896 or email info@nexurontechnologies.com.",
   path: "/contact",
 });
 
