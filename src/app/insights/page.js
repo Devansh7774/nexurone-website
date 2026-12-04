@@ -7,10 +7,12 @@ import BlogCategoryBadges from '@/components/blog/BlogCategoryBadges';
 import BlogCategoryFilter from '@/components/blog/BlogCategoryFilter';
 import { normalizeCopyDashes } from '@/lib/renderBlogMarkdown';
 import { pageMetadata } from '@/lib/seo';
+import { absoluteUrl } from '@/lib/site';
 
 const INSIGHTS_META = {
-  title: 'Insights',
-  description: 'Insights, tutorials and updates from the Nexuron Technologies team.',
+  title: 'Software, AI & Digital Transformation Insights | Nexuron',
+  description:
+    'Practical guides on AI, custom software, hiring developers, and digital transformation from the Nexuron Technologies team.',
   path: '/insights',
 };
 
@@ -30,6 +32,12 @@ export async function generateMetadata({ searchParams }) {
 
   return {
     ...base,
+    // Always point filters at the clean Insights URL so Google consolidates signals.
+    alternates: { canonical: absoluteUrl('/insights') },
+    openGraph: {
+      ...base.openGraph,
+      url: absoluteUrl('/insights'),
+    },
     robots: {
       index: false,
       follow: true,

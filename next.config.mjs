@@ -1,3 +1,5 @@
+import { getLegacyConfigRedirects } from './src/lib/legacyRedirects.js';
+
 /** @type {import('next').NextConfig} */
 const securityHeaders = [
   { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
@@ -59,6 +61,18 @@ const nextConfig = {
       { source: '/project', destination: '/contact', permanent: true },
       { source: '/services', destination: '/services/mean-mern', permanent: true },
       { source: '/hire', destination: '/hire/javascript-developer', permanent: true },
+      // WordPress-era URLs reported in GSC as Not found (404).
+      ...getLegacyConfigRedirects(),
+      // Brand-suffixed root posts: /{slug}-nexuron-technologies → /insights/{slug}
+      {
+        source: '/:slug(.*)-nexuron-technologies',
+        destination: '/insights/:slug',
+        permanent: true,
+      },
+      // Old WP sitemap endpoints still submitted in Search Console.
+      { source: '/sitemap-pages.xml', destination: '/sitemap.xml', permanent: true },
+      { source: '/sitemap-posts.xml', destination: '/sitemap.xml', permanent: true },
+      { source: '/sitemap-categories.xml', destination: '/sitemap.xml', permanent: true },
     ];
   },
   images: {

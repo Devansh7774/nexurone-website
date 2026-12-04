@@ -10,6 +10,21 @@ import {
   HIRE_BG,
 } from '@/components/hire/layout/hirePageTokens';
 
+function buildFaqSchema(faqs) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  };
+}
+
 export default function HireFaqAccordion({
   bg = 'white',
   badge = 'FAQ',
@@ -18,9 +33,16 @@ export default function HireFaqAccordion({
   faqs = [],
 }) {
   const [openIndex, setOpenIndex] = useState(0);
+  const faqSchema = faqs.length > 0 ? buildFaqSchema(faqs) : null;
 
   return (
     <section className={`${HIRE_SECTION} ${HIRE_BG[bg] ?? HIRE_BG.white}`}>
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
       <div className={HIRE_SHELL}>
         <div className="mb-10 max-w-2xl">
           <span className={HIRE_BADGE}>{badge}</span>

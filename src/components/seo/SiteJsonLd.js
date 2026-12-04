@@ -34,6 +34,19 @@ const websiteSchema = {
   '@type': 'WebSite',
   name: 'Nexuron Technologies',
   url: absoluteUrl('/'),
+  publisher: {
+    '@type': 'Organization',
+    name: 'Nexuron Technologies',
+    logo: {
+      '@type': 'ImageObject',
+      url: absoluteUrl('/logo-dark-t-e1756917561911.png'),
+    },
+  },
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${absoluteUrl('/insights')}?q={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
 };
 
 export default function SiteJsonLd() {
