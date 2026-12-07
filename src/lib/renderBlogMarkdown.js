@@ -108,7 +108,7 @@ function containsHtmlMarkup(content) {
  */
 export function normalizeCopyDashes(text) {
   if (!text || typeof text !== 'string') return text || '';
-  return text
+  return normalizeLegacyBrandCopy(text)
     .replace(/\s*—\s*/g, ': ')
     .replace(/—/g, ': ')
     .replace(/\s+--\s+/g, ': ')
@@ -117,11 +117,21 @@ export function normalizeCopyDashes(text) {
     .replace(/ {2,}/g, ' ');
 }
 
-/** Apply dash normalization only to text nodes, leave tags/attributes alone. */
+/** Rewrite leftover Green Velly brand mentions to Nexuron. */
+export function normalizeLegacyBrandCopy(text) {
+  if (!text || typeof text !== 'string') return text || '';
+  return text
+    .replace(/Green\s*Velly\s+Technologies/gi, 'Nexuron Technologies')
+    .replace(/Greenvelly\s+Technologies/gi, 'Nexuron Technologies')
+    .replace(/Green\s*Velly/gi, 'Nexuron')
+    .replace(/Greenvelly/gi, 'Nexuron');
+}
+
+/** Apply dash + brand normalization only to text nodes, leave tags/attributes alone. */
 function normalizeHtmlCopyDashes(html) {
   return html.replace(/(^|>)([^<]*)/g, (match, prefix, text) => {
     if (!text) return match;
-    return prefix + normalizeCopyDashes(text);
+    return prefix + normalizeCopyDashes(normalizeLegacyBrandCopy(text));
   });
 }
 
@@ -130,7 +140,7 @@ function normalizeHtmlCopyDashes(html) {
  */
 export function renderBlogMarkdown(markdown) {
   if (!markdown || typeof markdown !== 'string') return '';
-  const trimmed = markdown.trim();
+  const trimmed = normalizeLegacyBrandCopy(markdown.trim());
   if (!trimmed) return '';
 
   // Visual editor + design blocks: sanitize HTML directly (do not run through marked)

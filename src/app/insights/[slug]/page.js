@@ -125,6 +125,32 @@ export default async function BlogPostPage({ params }) {
               dangerouslySetInnerHTML={{ __html: renderBlogMarkdown(post.content) }}
             />
 
+            <div className="mt-10 pt-8 border-t border-gray-100">
+              <p className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">
+                Build this with Nexuron
+              </p>
+              <p className="text-[15px] leading-relaxed text-gray-600 mb-4">
+                Nexuron Technologies builds custom software, AI agents, AI-powered SaaS products, and AI mobile apps for startups and enterprises.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <Link href="/services/ai" className="inline-flex items-center px-3 py-1.5 rounded-full bg-[#E5F0F9] text-[#00102A] text-sm font-medium hover:bg-[#2667ff] hover:text-white transition-colors">
+                  AI development services
+                </Link>
+                <Link href="/services/mean-mern" className="inline-flex items-center px-3 py-1.5 rounded-full bg-[#E5F0F9] text-[#00102A] text-sm font-medium hover:bg-[#2667ff] hover:text-white transition-colors">
+                  SaaS and custom software
+                </Link>
+                <Link href="/services/flutter" className="inline-flex items-center px-3 py-1.5 rounded-full bg-[#E5F0F9] text-[#00102A] text-sm font-medium hover:bg-[#2667ff] hover:text-white transition-colors">
+                  AI mobile apps
+                </Link>
+                <Link href="/case-study" className="inline-flex items-center px-3 py-1.5 rounded-full bg-[#E5F0F9] text-[#00102A] text-sm font-medium hover:bg-[#2667ff] hover:text-white transition-colors">
+                  Case studies
+                </Link>
+                <Link href="/contact" className="inline-flex items-center px-3 py-1.5 rounded-full bg-[#2667ff] text-white text-sm font-medium hover:bg-[#1d4ed8] transition-colors">
+                  Book a discovery call
+                </Link>
+              </div>
+            </div>
+
             {tags.length > 0 && (
               <div className="mt-10 pt-8 border-t border-gray-100">
                 <p className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">Tagged in</p>

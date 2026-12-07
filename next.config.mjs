@@ -57,6 +57,7 @@ const nextConfig = {
       { source: '/our-work', destination: '/case-study', permanent: true },
       { source: '/our-work/:slug', destination: '/case-study/:slug', permanent: true },
       { source: '/blogs', destination: '/insights', permanent: true },
+      { source: '/blogs/page/:page', destination: '/insights', permanent: true },
       { source: '/blogs/:slug', destination: '/insights/:slug', permanent: true },
       { source: '/project', destination: '/contact', permanent: true },
       { source: '/services', destination: '/services/mean-mern', permanent: true },
