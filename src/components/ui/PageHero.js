@@ -36,15 +36,9 @@ export default function PageHero({
       {isCentered ? (
         <div className="absolute inset-0 bg-[#0b1220]/42" />
       ) : isRight ? (
-        <>
-          <div className="absolute inset-y-0 right-0 w-full bg-[linear-gradient(to_left,rgba(11,18,32,0.92)_0%,rgba(15,23,42,0.55)_38%,rgba(15,23,42,0.15)_58%,transparent_75%)]" />
-          <div className="absolute bottom-0 right-0 h-40 w-[55%] bg-gradient-to-t from-[#0f172a]/35 to-transparent" />
-        </>
+        <div className="absolute inset-y-0 right-0 w-full bg-[linear-gradient(to_left,rgba(11,18,32,0.92)_0%,rgba(15,23,42,0.55)_38%,rgba(15,23,42,0.15)_58%,transparent_75%)]" />
       ) : (
-        <>
-          <div className="absolute inset-y-0 left-0 w-full bg-[linear-gradient(to_right,rgba(11,18,32,0.92)_0%,rgba(15,23,42,0.55)_38%,rgba(15,23,42,0.15)_58%,transparent_75%)]" />
-          <div className="absolute bottom-0 left-0 h-40 w-[55%] bg-gradient-to-t from-[#0f172a]/35 to-transparent" />
-        </>
+        <div className="absolute inset-y-0 left-0 w-full bg-[linear-gradient(to_right,rgba(11,18,32,0.92)_0%,rgba(15,23,42,0.55)_38%,rgba(15,23,42,0.15)_58%,transparent_75%)]" />
       )}
 
       <div className="relative z-10 mx-auto w-full max-w-[1340px] px-4 sm:px-6 lg:px-8">
