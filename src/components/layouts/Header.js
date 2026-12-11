@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
@@ -362,9 +362,11 @@ function HeaderInner() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [mobileOpenSection, setMobileOpenSection] = useState(null);
   const [openMenu, setOpenMenu] = useState(null);
+  const [industryPanelAlign, setIndustryPanelAlign] = useState('left');
   const closeTimerRef = useRef(null);
   const scrolledRef = useRef(false);
   const resizeTimerRef = useRef(null);
+  const industryTriggerRef = useRef(null);
 
   const SCROLL_SHRINK = 32;
   const SCROLL_EXPAND = 12;
@@ -439,6 +441,28 @@ function HeaderInner() {
   useEffect(() => () => {
     if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
   }, []);
+
+  // Prefer left-aligned under the trigger (like AI Solution); flip to right only if it would overflow.
+  useLayoutEffect(() => {
+    if (openMenu !== 'industry') {
+      setIndustryPanelAlign('left');
+      return undefined;
+    }
+
+    const updateAlign = () => {
+      const trigger = industryTriggerRef.current;
+      if (!trigger) return;
+      const rect = trigger.getBoundingClientRect();
+      const gutter = 16;
+      const panelWidth = Math.min(640, window.innerWidth - gutter * 2);
+      const fitsLeft = rect.left + panelWidth <= window.innerWidth - gutter;
+      setIndustryPanelAlign(fitsLeft ? 'left' : 'right');
+    };
+
+    updateAlign();
+    window.addEventListener('resize', updateAlign, { passive: true });
+    return () => window.removeEventListener('resize', updateAlign);
+  }, [openMenu]);
 
   useEffect(() => {
     if (!isMobileMenuOpen) return undefined;
@@ -528,6 +552,7 @@ function HeaderInner() {
                 return (
                   <div
                     key={item.name}
+                    ref={item.menu === 'industry' ? industryTriggerRef : undefined}
                     className={`h-full flex items-center ${isNestedPanel ? 'relative' : ''}`}
                     onMouseEnter={() => openDropdown(item.menu)}
                     onMouseLeave={scheduleCloseDropdown}
@@ -626,11 +651,13 @@ function HeaderInner() {
 
                     {item.menu === 'industry' ? (
                       <div
-                        className="nav-dropdown-panel absolute right-0 top-full z-50"
+                        className={`nav-dropdown-panel absolute top-full z-50 ${
+                          industryPanelAlign === 'right' ? 'right-0' : 'left-0'
+                        }`}
                         data-open={openMenu === 'industry'}
                       >
                         <div className="pt-1">
-                          <div className="min-w-[640px] overflow-hidden rounded-t-none rounded-b-xl border border-gray-100 bg-white shadow-[0_12px_40px_rgba(0,0,0,0.08)]">
+                          <div className="w-[min(640px,calc(100vw-2rem))] overflow-hidden rounded-t-none rounded-b-xl border border-gray-100 bg-white shadow-[0_12px_40px_rgba(0,0,0,0.08)]">
                             <div className="border-b border-gray-100 bg-gradient-to-r from-slate-50/90 to-white px-4 py-2.5">
                               <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-gray-500">
                                 Industries we serve
