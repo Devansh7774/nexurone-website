@@ -135,6 +135,28 @@ export const LEGACY_SLUG_TO_INSIGHT = {
     'chatgpt-vs-claude-vs-gemini-comparison-2025',
 };
 
+/**
+ * Common marketing / WP aliases that still 404 in Search Console.
+ * Keep destinations as real indexed routes only.
+ */
+export const LEGACY_ALIAS_PATHS = {
+  blog: '/insights',
+  portfolio: '/case-study',
+  'case-studies': '/case-study',
+  industries: '/industry/healthcare',
+  industry: '/industry/healthcare',
+  home: '/',
+  'index.php': '/',
+  'contact-us': '/contact',
+  careers: '/career',
+  privacy: '/',
+  'privacy-policy': '/',
+  terms: '/',
+  'terms-of-service': '/',
+  sitemap: '/sitemap.xml',
+  'sitemap_index.xml': '/sitemap.xml',
+};
+
 /** App route prefixes that must never be treated as legacy root posts. */
 export const RESERVED_ROOT_SEGMENTS = new Set([
   'insights',
@@ -197,6 +219,29 @@ export function resolveLegacyRedirect(pathname) {
     return dest('/insights');
   }
 
+  // Old WP pagination and comment feeds
+  if (path === '/page' || /^\/page\/\d+$/i.test(path)) {
+    return dest('/insights');
+  }
+  if (path === '/insights/page' || /^\/insights\/page\/\d+$/i.test(path)) {
+    return dest('/insights');
+  }
+  if (path === '/comments/feed' || /^\/comments\/feed\//i.test(path)) {
+    return dest('/insights');
+  }
+
+  // Abandoned WP filesystem / API endpoints → home (stop soft-404 crawl waste)
+  if (
+    path === '/wp-content' ||
+    path === '/wp-includes' ||
+    path === '/wp-json' ||
+    /^\/wp-content\//i.test(path) ||
+    /^\/wp-includes\//i.test(path) ||
+    /^\/wp-json\//i.test(path)
+  ) {
+    return dest('/');
+  }
+
   // /tag/:slug → insight or insights index
   const tagMatch = path.match(/^\/tag\/([^/]+)(?:\/.*)?$/i);
   if (tagMatch) {
@@ -223,6 +268,21 @@ export function resolveLegacyRedirect(pathname) {
     return dest('/insights');
   }
 
+  // Prefixed legacy landers still crawled as /services/*-development and /hire/*-experts.
+  // Skip when the map target is already this path (e.g. /services/mean-mern).
+  const servicesLegacy = path.match(/^\/services\/([^/]+)(?:\/.*)?$/i);
+  if (servicesLegacy) {
+    const key = decodeURIComponent(servicesLegacy[1]).toLowerCase();
+    const target = LEGACY_SERVICE_PATHS[key];
+    if (target && target !== path) return dest(target);
+  }
+  const hireLegacy = path.match(/^\/hire\/([^/]+)(?:\/.*)?$/i);
+  if (hireLegacy) {
+    const key = decodeURIComponent(hireLegacy[1]).toLowerCase();
+    const target = LEGACY_HIRE_EXPERT_PATHS[key];
+    if (target && target !== path) return dest(target);
+  }
+
   // Root WP posts with brand suffix: /{slug}-nexuron-technologies
   const brandSuffix = path.match(/^\/([^/]+)-nexuron-technologies$/i);
   if (brandSuffix) {
@@ -238,6 +298,9 @@ export function resolveLegacyRedirect(pathname) {
   if (single) {
     const key = decodeURIComponent(single[1]).toLowerCase();
 
+    if (LEGACY_ALIAS_PATHS[key]) {
+      return dest(LEGACY_ALIAS_PATHS[key]);
+    }
     if (LEGACY_HIRE_EXPERT_PATHS[key]) {
       return dest(LEGACY_HIRE_EXPERT_PATHS[key]);
     }
@@ -287,6 +350,7 @@ export function getLegacyConfigRedirects() {
   const entries = [
     ...Object.entries(LEGACY_SERVICE_PATHS),
     ...Object.entries(LEGACY_HIRE_EXPERT_PATHS),
+    ...Object.entries(LEGACY_ALIAS_PATHS),
   ];
 
   const insightRoots = [...KNOWN_INSIGHT_SLUGS].map((slug) => ({
@@ -307,12 +371,31 @@ export function getLegacyConfigRedirects() {
     permanent: true,
   }));
 
+  // Prefixed copies: /services/mean-mern-development, /hire/react-development-experts
+  // Omit identity redirects (e.g. mean-mern → /services/mean-mern).
+  const servicesPrefixed = Object.entries(LEGACY_SERVICE_PATHS)
+    .filter(([source, destination]) => destination !== `/services/${source}`)
+    .map(([source, destination]) => ({
+      source: `/services/${source}`,
+      destination,
+      permanent: true,
+    }));
+  const hirePrefixed = Object.entries(LEGACY_HIRE_EXPERT_PATHS)
+    .filter(([source, destination]) => destination !== `/hire/${source}`)
+    .map(([source, destination]) => ({
+      source: `/hire/${source}`,
+      destination,
+      permanent: true,
+    }));
+
   return [
     ...entries.map(([source, destination]) => ({
       source: `/${source}`,
       destination,
       permanent: true,
     })),
+    ...servicesPrefixed,
+    ...hirePrefixed,
     ...insightRoots,
     ...caseStudyRoots,
     ...renamed,
@@ -323,8 +406,20 @@ export function getLegacyConfigRedirects() {
     { source: '/author', destination: '/insights', permanent: true },
     { source: '/feed', destination: '/insights', permanent: true },
     { source: '/feed/:path*', destination: '/insights', permanent: true },
+    { source: '/page', destination: '/insights', permanent: true },
+    { source: '/page/:page', destination: '/insights', permanent: true },
+    { source: '/insights/page', destination: '/insights', permanent: true },
+    { source: '/insights/page/:page', destination: '/insights', permanent: true },
+    { source: '/comments/feed', destination: '/insights', permanent: true },
+    { source: '/comments/feed/:path*', destination: '/insights', permanent: true },
     { source: '/wp-admin', destination: '/', permanent: true },
     { source: '/wp-admin/:path*', destination: '/', permanent: true },
+    { source: '/wp-content', destination: '/', permanent: true },
+    { source: '/wp-content/:path*', destination: '/', permanent: true },
+    { source: '/wp-includes', destination: '/', permanent: true },
+    { source: '/wp-includes/:path*', destination: '/', permanent: true },
+    { source: '/wp-json', destination: '/', permanent: true },
+    { source: '/wp-json/:path*', destination: '/', permanent: true },
     { source: '/wp-login.php', destination: '/', permanent: true },
     { source: '/xmlrpc.php', destination: '/', permanent: true },
     { source: '/final-1', destination: '/', permanent: true },

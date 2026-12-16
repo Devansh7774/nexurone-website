@@ -36,6 +36,14 @@ export function proxy(request) {
     return redirectTo(hostname, legacy.pathname, legacy.search);
   }
 
+  // Collapse leftover WordPress query URLs that resolve to the homepage as soft duplicates.
+  if (pathname === '/') {
+    const wpKeys = ['p', 'page_id', 'rest_route', 'attachment_id', 'preview'];
+    if (wpKeys.some((key) => searchParams.has(key))) {
+      return redirectTo(hostname, '/');
+    }
+  }
+
   // Insights faceted URLs create GSC "Alternate page with proper canonical tag" rows.
   // Keep known category / search filters for UX. Collapse tag and junk categories.
   if (pathname === '/insights') {
