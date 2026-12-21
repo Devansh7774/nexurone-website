@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { resolveLegacyRedirect } from '@/lib/legacyRedirects';
+import { resolveConfigRedirect, resolveLegacyRedirect } from '@/lib/legacyRedirects';
 
 function publicOrigin(hostname) {
   return `https://${hostname}`;
@@ -53,28 +53,35 @@ export function proxy(request) {
   // Build the Location from hostname + path only. Never reuse request.url: on
   // Hostinger that URL includes the internal :3000 port and creates alternate
   // URLs Google reports as "Alternate page with proper canonical tag".
-  if (hostname.startsWith('www.')) {
-    const apex = hostname.slice(4);
-    if (isInsightsPath(pathname) && hasInsightsFilter(searchParams)) {
-      return redirectTo(apex, '/insights', withoutInsightsFilters(searchParams), insightsFilterHash(searchParams));
-    }
-    const qs = request.nextUrl.search || '';
-    return redirectTo(apex, pathname, qs);
-  }
+  const isWww = hostname.startsWith('www.');
+  const targetHost = isWww ? hostname.slice(4) : hostname;
+  const hasTrailingSlash = pathname.length > 1 && pathname.endsWith('/');
+  const normalizedPath = hasTrailingSlash ? pathname.replace(/\/+$/, '') || '/' : pathname;
+  const qs = request.nextUrl.search || '';
 
-  // Normalize trailing slashes (except site root) to the non-slash canonical.
-  if (pathname.length > 1 && pathname.endsWith('/')) {
-    if (isInsightsPath(pathname) && hasInsightsFilter(searchParams)) {
-      return redirectTo(hostname, '/insights', withoutInsightsFilters(searchParams), insightsFilterHash(searchParams));
-    }
-    const qs = request.nextUrl.search || '';
-    return redirectTo(hostname, pathname.replace(/\/+$/, ''), qs);
+  // Insights query URLs create GSC "Alternate page with proper canonical tag" rows.
+  // Redirect every category, tag, search, and pagination variant to the canonical listing.
+  // Category and search state moves into the fragment so visitors keep the same filter.
+  if (isInsightsPath(normalizedPath) && hasInsightsFilter(searchParams)) {
+    return redirectTo(
+      targetHost,
+      '/insights',
+      withoutInsightsFilters(searchParams),
+      insightsFilterHash(searchParams),
+    );
   }
 
   // Old WordPress / marketing URLs → current Next routes (fixes GSC 404s).
-  const legacy = resolveLegacyRedirect(pathname);
+  // Resolve these before the trailing-slash redirect so slash variants go
+  // directly to the final page.
+  const legacy = resolveLegacyRedirect(normalizedPath) || resolveConfigRedirect(normalizedPath);
   if (legacy) {
-    return redirectTo(hostname, legacy.pathname, legacy.search, legacy.hash || '');
+    const legacySearch = legacy.search || qs;
+    return redirectTo(targetHost, legacy.pathname, legacySearch, legacy.hash || '');
+  }
+
+  if (isWww || hasTrailingSlash) {
+    return redirectTo(targetHost, normalizedPath, qs);
   }
 
   // Collapse leftover WordPress query URLs that resolve to the homepage as soft duplicates.
@@ -83,13 +90,6 @@ export function proxy(request) {
     if (wpKeys.some((key) => searchParams.has(key))) {
       return redirectTo(hostname, '/');
     }
-  }
-
-  // Insights query URLs create GSC "Alternate page with proper canonical tag" rows.
-  // Redirect every category, tag, search, and pagination variant to the canonical listing.
-  // Category and search state moves into the fragment so visitors keep the same filter.
-  if (pathname === '/insights' && hasInsightsFilter(searchParams)) {
-    return redirectTo(hostname, '/insights', withoutInsightsFilters(searchParams), insightsFilterHash(searchParams));
   }
 
   const response = NextResponse.next();

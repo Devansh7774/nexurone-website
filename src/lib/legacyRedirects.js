@@ -197,6 +197,60 @@ function dest(pathname, search = '', hash = '') {
   return { pathname, search, hash };
 }
 
+/** Redirects that previously lived in next.config redirects(). */
+export function resolveConfigRedirect(pathname) {
+  if (!pathname) return null;
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') || '/' : pathname;
+
+  const exact = {
+    '/login': '/shiv_admin_login',
+    '/admin/login': '/shiv_admin_login',
+    '/admin': '/shiv_admin',
+    '/about': '/about-us',
+    '/our-works': '/case-study',
+    '/our-work': '/case-study',
+    '/blogs': '/insights',
+    '/project': '/contact',
+    '/services': '/services/mean-mern',
+    '/hire': '/hire/javascript-developer',
+    '/sitemap-pages.xml': '/sitemap.xml',
+    '/sitemap-posts.xml': '/sitemap.xml',
+    '/sitemap-categories.xml': '/sitemap.xml',
+  };
+  if (exact[path]) return dest(exact[path]);
+
+  if (path.startsWith('/admin/')) return dest(`/shiv_admin/${path.slice('/admin/'.length)}`);
+
+  const ourWork = path.match(/^\/our-work\/(.+)$/);
+  if (ourWork) return dest(`/case-study/${ourWork[1]}`);
+
+  if (/^\/blogs\/page\/[^/]+$/.test(path)) return dest('/insights');
+  const blog = path.match(/^\/blogs\/([^/]+)$/);
+  if (blog) return dest(`/insights/${blog[1]}`);
+
+  const brand = path.match(/^\/(.+)-nexuron-technologies$/);
+  if (brand) return dest(`/insights/${brand[1]}`);
+
+  for (const rule of getLegacyConfigRedirects()) {
+    if (!rule.source.includes(':') && rule.source === path) return dest(rule.destination);
+  }
+
+  const nestedFeed = [
+    ['/feed/', '/insights'],
+    ['/comments/feed/', '/insights'],
+    ['/wp-admin/', '/'],
+    ['/wp-content/', '/'],
+    ['/wp-includes/', '/'],
+    ['/wp-json/', '/'],
+  ];
+  for (const [prefix, target] of nestedFeed) {
+    if (path.startsWith(prefix)) return dest(target);
+  }
+  if (/^\/page\/[^/]+$/.test(path) || /^\/insights\/page\/[^/]+$/.test(path)) return dest('/insights');
+
+  return null;
+}
+
 /**
  * Resolve a legacy pathname (no trailing slash) to a destination path+search,
  * or null when this request is not a known legacy URL.
