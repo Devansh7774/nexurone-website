@@ -1,4 +1,7 @@
+'use client';
+
 import Link from 'next/link';
+import { insightsFilterHref, isPlainLeftClick, setInsightsFilter } from '@/lib/insightsFilters';
 
 export default function BlogCategoryBadges({
   categories = [],
@@ -35,8 +38,13 @@ export default function BlogCategoryBadges({
       {visible.map((cat) => (
         <Link
           key={cat.slug || cat.name}
-          href={`/insights?category=${cat.slug}`}
-          rel="nofollow"
+          href={insightsFilterHref({ category: cat.slug })}
+          onClick={(event) => {
+            if (!isPlainLeftClick(event)) return;
+            if (window.location.pathname.replace(/\/+$/, '') !== '/insights') return;
+            event.preventDefault();
+            setInsightsFilter(insightsFilterHref({ category: cat.slug }));
+          }}
           className={`inline-flex items-center rounded-sm border font-semibold uppercase tracking-wider transition-colors hover:opacity-90 ${sizeClasses[size] || sizeClasses.md}`}
           style={{
             borderColor: `${cat.color || '#2667ff'}44`,

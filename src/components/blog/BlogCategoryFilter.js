@@ -4,14 +4,17 @@ import Link from 'next/link';
 import { useMemo } from 'react';
 import { LayoutGrid } from 'lucide-react';
 import BlogSearch from '@/components/blog/BlogSearch';
+import { insightsFilterHref, isPlainLeftClick, setInsightsFilter } from '@/lib/insightsFilters';
 
 function buildHref(slug, { q } = {}) {
-  const params = new URLSearchParams();
-  if (slug) params.set('category', slug);
-  // Do not preserve tag here: category+tag combos create crawlable faceted duplicates.
-  if (q) params.set('q', q);
-  const qs = params.toString();
-  return qs ? `/insights?${qs}` : '/insights';
+  return insightsFilterHref({ category: slug, q });
+}
+
+function followFilterLink(event, href) {
+  if (!isPlainLeftClick(event)) return;
+  if (typeof window !== 'undefined' && window.location.pathname.replace(/\/+$/, '') !== '/insights') return;
+  event.preventDefault();
+  setInsightsFilter(href);
 }
 
 function CategoryChip({ href, active, name, count, color, variant = 'category' }) {
@@ -19,6 +22,7 @@ function CategoryChip({ href, active, name, count, color, variant = 'category' }
     return (
       <Link
         href={href}
+        onClick={(event) => followFilterLink(event, href)}
         className={`inline-flex shrink-0 items-center gap-2 px-3.5 py-2 text-[13px] font-semibold transition-colors rounded-sm ${
           active
             ? 'bg-[#00102A] text-white'
@@ -41,7 +45,7 @@ function CategoryChip({ href, active, name, count, color, variant = 'category' }
   return (
     <Link
       href={href}
-      rel="nofollow"
+      onClick={(event) => followFilterLink(event, href)}
       className={`inline-flex shrink-0 items-center gap-1.5 px-3 py-2 text-[12px] font-semibold transition-colors rounded-sm ${
         active && !color
           ? 'nexuron-btn-solid'
@@ -127,7 +131,11 @@ export default function BlogCategoryFilter({
                   &ldquo;{activeQuery}&rdquo;
                 </span>
               )}
-              <Link href="/insights" className="text-[12px] font-medium text-[#2667ff] hover:underline">
+              <Link
+                href="/insights"
+                onClick={(event) => followFilterLink(event, '/insights')}
+                className="text-[12px] font-medium text-[#2667ff] hover:underline"
+              >
                 Clear all
               </Link>
             </div>
@@ -136,8 +144,9 @@ export default function BlogCategoryFilter({
 
         <div className="w-full shrink-0 lg:w-72">
           <BlogSearch
+            key={activeQuery || ''}
             defaultQuery={activeQuery || ''}
-            preserveParams={{}}
+            preserveParams={{ category: activeCategory }}
             variant="compact"
             className="w-full"
             inputClassName="border-0 bg-gray-100 focus:bg-white focus:ring-2 focus:ring-[#2667ff]/15 rounded-sm"

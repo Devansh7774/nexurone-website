@@ -1,8 +1,8 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Search, X } from 'lucide-react';
+import { insightsFilterHref, setInsightsFilter } from '@/lib/insightsFilters';
 
 export default function BlogSearch({
   defaultQuery = '',
@@ -12,7 +12,6 @@ export default function BlogSearch({
   placeholder = 'Search articles…',
   variant = 'default',
 }) {
-  const router = useRouter();
   const [query, setQuery] = useState(defaultQuery);
   const compact = variant === 'compact';
   const inputSurface =
@@ -22,25 +21,20 @@ export default function BlogSearch({
     }`;
 
   function buildHref(nextQuery) {
-    const params = new URLSearchParams();
-    const trimmed = nextQuery.trim();
-
-    if (trimmed) params.set('q', trimmed);
-    if (preserveParams.category) params.set('category', preserveParams.category);
-    if (preserveParams.tag) params.set('tag', preserveParams.tag);
-
-    const qs = params.toString();
-    return qs ? `/insights?${qs}` : '/insights';
+    return insightsFilterHref({
+      category: preserveParams.category,
+      q: nextQuery,
+    });
   }
 
   function handleSubmit(e) {
     e.preventDefault();
-    router.push(buildHref(query));
+    setInsightsFilter(buildHref(query));
   }
 
   function clearSearch() {
     setQuery('');
-    router.push(buildHref(''));
+    setInsightsFilter(buildHref(''));
   }
 
   return (

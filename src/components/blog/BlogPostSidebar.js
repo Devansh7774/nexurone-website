@@ -85,8 +85,7 @@ export default function BlogPostSidebar({
               return (
                 <li key={cat.id}>
                   <Link
-                    href={`/insights?category=${cat.slug}`}
-                    rel="nofollow"
+                    href={`/insights#category=${encodeURIComponent(cat.slug)}`}
                     className={`group flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-[13px] font-medium transition-all ${
                       active
                         ? 'bg-[#2667ff] text-white shadow-md shadow-blue-500/20'

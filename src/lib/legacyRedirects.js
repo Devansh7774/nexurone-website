@@ -193,8 +193,8 @@ export const RESERVED_ROOT_SEGMENTS = new Set([
   '_next',
 ]);
 
-function dest(pathname, search = '') {
-  return { pathname, search };
+function dest(pathname, search = '', hash = '') {
+  return { pathname, search, hash };
 }
 
 /**
@@ -252,12 +252,12 @@ export function resolveLegacyRedirect(pathname) {
   }
   if (path === '/tag') return dest('/insights');
 
-  // /category/:slug(/junk) → insights category filter when known
+  // /category/:slug(/junk) → insights, with the category kept in the fragment.
   const categoryMatch = path.match(/^\/category\/([^/]+)(?:\/.*)?$/i);
   if (categoryMatch) {
     const slug = decodeURIComponent(categoryMatch[1]).toLowerCase();
     if (KNOWN_INSIGHT_CATEGORY_SLUGS.has(slug)) {
-      return dest('/insights', `?category=${encodeURIComponent(slug)}`);
+      return dest('/insights', '', `#category=${encodeURIComponent(slug)}`);
     }
     return dest('/insights');
   }
@@ -400,7 +400,7 @@ export function getLegacyConfigRedirects() {
     ...caseStudyRoots,
     ...renamed,
     // Pattern archives (/tag/*, /category/*, /author/*, /20xx/*) are handled in
-    // src/proxy.js so category slugs can keep ?category= when known.
+    // src/proxy.js so category slugs can keep the category in a URL fragment.
     { source: '/tag', destination: '/insights', permanent: true },
     { source: '/category', destination: '/insights', permanent: true },
     { source: '/author', destination: '/insights', permanent: true },

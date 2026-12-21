@@ -165,7 +165,7 @@ export default function BlogCategoriesManager({ initialCategories = [] }) {
               />
               <p className="mt-1.5 text-xs text-slate-500">
                 Blog filter URL:{' '}
-                <span className="font-mono text-slate-600">/insights?category={slugPreview}</span>
+                <span className="font-mono text-slate-600">/insights#category={slugPreview}</span>
               </p>
             </div>
 
