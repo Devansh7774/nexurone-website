@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import SmoothCollapse from '@/components/ui/SmoothCollapse';
+import FillHoverLink from '@/components/ui/FillHoverLink';
 import {
   Monitor, ChevronDown, ChevronRight,
   BookOpen, Briefcase, Users,
@@ -475,68 +476,74 @@ function HeaderInner() {
 
   const navItems = [
     { name: 'Services', href: '/services', menu: 'services' },
-    { name: 'AI Solution', href: '/services/ai', menu: 'ai-solution' },
-    { name: 'Hire Developer', href: '/hire', menu: 'hire' },
-    { name: 'Industry', href: '/industry/healthcare', menu: 'industry' },
+    { name: 'AI Solutions', href: '/services/ai', menu: 'ai-solution' },
+    { name: 'Industries', href: '/industry/healthcare', menu: 'industry' },
+    { name: 'Hire Developers', href: '/hire', menu: 'hire' },
     { name: 'Resources', href: '/case-study', menu: 'resources' },
-    { name: 'About', href: '/about-us' },
-    { name: 'Contact', href: '/contact' },
+    { name: 'Company', href: '/about-us' },
   ];
 
   const isNavItemActive = (item) =>
     pathname === item.href ||
-    (item.name === 'Services' &&
+    (item.menu === 'services' &&
       pathname.startsWith('/services') &&
       !aiSolutionHrefs.some((href) => pathname === href || pathname.startsWith(`${href}/`))) ||
-    (item.name === 'AI Solution' &&
+    (item.menu === 'ai-solution' &&
       (pathname === '/services/ai' ||
         aiSolutionHrefs.some((href) => pathname === href || pathname.startsWith(`${href}/`)))) ||
-    (item.name === 'Hire Developer' && pathname.startsWith('/hire')) ||
-    (item.name === 'Industry' && pathname.startsWith('/industry')) ||
-    (item.name === 'Resources' &&
+    (item.menu === 'hire' && pathname.startsWith('/hire')) ||
+    (item.menu === 'industry' && pathname.startsWith('/industry')) ||
+    (item.menu === 'resources' &&
       (pathname.startsWith('/case-study') ||
         pathname.startsWith('/insights') ||
         pathname.startsWith('/career'))) ||
-    (item.name === 'About' && pathname.startsWith('/about-us'));
+    (item.name === 'Company' && pathname.startsWith('/about-us'));
 
   const linkColor = (active) =>
-    active ? 'text-blue-600' : 'text-gray-800 hover:text-blue-600';
+    active ? 'text-blue-600' : 'text-slate-700 hover:text-blue-600';
 
   const chevronColor = (active, open) => {
     if (open || active) return 'text-blue-600';
-    return 'text-gray-500';
+    return 'text-slate-500';
   };
 
   function toggleMobileSection(section) {
     setMobileOpenSection((prev) => (prev === section ? null : section));
   }
 
-  const motionClass = isResizing ? '' : 'transition-[box-shadow,border-color,transform] duration-300 ease-out';
+  const motionClass = isResizing
+    ? ''
+    : 'transition-[box-shadow,background-color,border-color] duration-300 ease-out';
+
+  const pillSurface = scrolled
+    ? 'bg-white/95 border-black/[0.08] shadow-[0_12px_44px_rgba(15,23,42,0.12)]'
+    : 'bg-white/95 border-black/[0.06] shadow-[0_10px_40px_rgba(15,23,42,0.10)]';
 
   return (
-    <header
-      className={`sticky top-0 left-0 right-0 z-50 w-full border-b bg-white ${motionClass} ${
-        scrolled ? 'border-gray-200/80 shadow-md' : 'border-gray-100 shadow-sm'
-      }`}
-    >
-      <div className="max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <div className="relative flex h-20 items-center justify-between lg:h-[72px]">
-          <div className="flex-shrink-0 flex items-center relative z-20">
-            <Link href="/" className="flex items-center -ml-2 sm:-ml-4">
+    <header className="sticky top-0 z-50 w-full bg-transparent">
+      <div className="relative mx-auto w-full max-w-[1680px] px-3 pt-3 sm:px-5 sm:pt-4 lg:px-8 xl:px-10 2xl:px-12">
+        <div
+          className={`relative flex h-14 w-full items-center justify-between rounded-[20px] border backdrop-blur-xl pl-4 pr-1.5 sm:h-16 sm:rounded-[24px] sm:pl-5 sm:pr-2 lg:h-[72px] lg:rounded-[28px] lg:pl-6 lg:pr-2.5 xl:h-[76px] xl:rounded-[30px] xl:pl-7 2xl:h-20 2xl:rounded-[32px] ${motionClass} ${pillSurface}`}
+        >
+          <div className="relative z-20 flex flex-shrink-0 items-center">
+            <Link href="/" className="flex items-center">
               <Image
                 src="/logo-dark-t-e1756917561911.png"
                 alt="Nexuron Logo"
                 width={180}
                 height={48}
-                className={`h-10 w-auto object-contain sm:h-11 lg:h-12 origin-left ${
+                className={`h-8 w-auto object-contain origin-left sm:h-9 lg:h-10 xl:h-11 2xl:h-12 ${
                   isResizing ? '' : 'transition-transform duration-300 ease-out'
-                } ${scrolled ? 'scale-[0.88] sm:scale-[0.9]' : 'scale-100'}`}
+                } ${scrolled ? 'scale-[0.96]' : 'scale-100'}`}
                 priority
               />
             </Link>
           </div>
 
-          <nav className="hidden lg:flex flex-1 items-center justify-center space-x-5 lg:space-x-7 h-full" aria-label="Primary">
+          <nav
+            className="hidden h-full flex-1 items-center justify-center gap-4 lg:flex lg:gap-5 xl:gap-6 2xl:gap-7"
+            aria-label="Primary"
+          >
             {navItems.map((item) => {
               const isActive = isNavItemActive(item);
               const hasMenu = Boolean(item.menu);
@@ -553,19 +560,22 @@ function HeaderInner() {
                   <div
                     key={item.name}
                     ref={item.menu === 'industry' ? industryTriggerRef : undefined}
-                    className={`h-full flex items-center ${isNestedPanel ? 'relative' : ''}`}
+                    className={`flex h-full items-center ${isNestedPanel ? 'relative' : ''}`}
                     onMouseEnter={() => openDropdown(item.menu)}
                     onMouseLeave={scheduleCloseDropdown}
                   >
                     <button
                       type="button"
                       onClick={() => (isOpen ? closeDropdown() : openDropdown(item.menu))}
-                      className={`flex items-center gap-1.5 h-full text-[16px] font-medium lg:text-[17px] ${linkColor(isActive)}`}
+                      className={`flex h-full items-center gap-1 text-[13px] font-medium lg:text-[14px] xl:text-[15px] 2xl:text-[16px] ${linkColor(isActive)}`}
                       aria-expanded={isOpen}
                       aria-haspopup="true"
                     >
                       {item.name}
-                      <Chevron open={isOpen} className={chevronColor(isActive, isOpen)} />
+                      <Chevron
+                        open={isOpen}
+                        className={`h-3.5 w-3.5 xl:h-4 xl:w-4 ${chevronColor(isActive, isOpen)}`}
+                      />
                     </button>
 
                     {item.menu === 'resources' ? (
@@ -573,8 +583,8 @@ function HeaderInner() {
                         className="nav-dropdown-panel absolute left-0 top-full z-50"
                         data-open={openMenu === 'resources'}
                       >
-                        <div className="pt-1">
-                          <div className="min-w-[280px] rounded-t-none rounded-b-xl border border-gray-100 bg-white py-2 shadow-[0_12px_40px_rgba(0,0,0,0.08)]">
+                        <div className="pt-3">
+                          <div className="min-w-[280px] rounded-2xl border border-gray-100/90 bg-white py-2 shadow-[0_16px_48px_rgba(15,23,42,0.12)]">
                             {resourcesMenu.map((resource) => {
                               const Icon = resource.icon;
                               const isResourceActive =
@@ -624,8 +634,8 @@ function HeaderInner() {
                         className="nav-dropdown-panel absolute left-0 top-full z-50"
                         data-open={openMenu === 'ai-solution'}
                       >
-                        <div className="pt-1">
-                          <div className="min-w-[320px] rounded-t-none rounded-b-xl border border-gray-100 bg-white py-2 shadow-[0_12px_40px_rgba(0,0,0,0.08)]">
+                        <div className="pt-3">
+                          <div className="min-w-[320px] rounded-2xl border border-gray-100/90 bg-white py-2 shadow-[0_16px_48px_rgba(15,23,42,0.12)]">
                             {aiSolutionMenu.map((service) => (
                               <Link
                                 key={service.href}
@@ -656,8 +666,8 @@ function HeaderInner() {
                         }`}
                         data-open={openMenu === 'industry'}
                       >
-                        <div className="pt-1">
-                          <div className="w-[min(640px,calc(100vw-2rem))] overflow-hidden rounded-t-none rounded-b-xl border border-gray-100 bg-white shadow-[0_12px_40px_rgba(0,0,0,0.08)]">
+                        <div className="pt-3">
+                          <div className="w-[min(640px,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-gray-100/90 bg-white shadow-[0_16px_48px_rgba(15,23,42,0.12)]">
                             <div className="border-b border-gray-100 bg-gradient-to-r from-slate-50/90 to-white px-4 py-2.5">
                               <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-gray-500">
                                 Industries we serve
@@ -701,7 +711,7 @@ function HeaderInner() {
                 <Link
                   key={item.name}
                   href={item.href}
-                  className={`flex items-center h-full text-[16px] font-medium lg:text-[17px] ${linkColor(isActive)}`}
+                  className={`flex h-full items-center text-[13px] font-medium lg:text-[14px] xl:text-[15px] 2xl:text-[16px] ${linkColor(isActive)}`}
                 >
                   {item.name}
                 </Link>
@@ -709,229 +719,99 @@ function HeaderInner() {
             })}
           </nav>
 
-          <div className="flex lg:hidden">
+          <div className="relative z-20 flex flex-shrink-0 items-center gap-1">
+            <FillHoverLink
+              href="/contact"
+              label="Let's Talk"
+              className="hidden items-center justify-center rounded-[12px] px-4 py-2 text-[13px] font-medium shadow-sm sm:rounded-[14px] sm:px-5 sm:py-2.5 lg:inline-flex lg:rounded-[16px] lg:px-6 lg:py-3 lg:text-[14px] xl:px-7 xl:text-[15px]"
+              iconClassName="h-4 w-4 xl:h-[18px] xl:w-[18px]"
+            />
+
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen((prev) => !prev)}
               aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={isMobileMenuOpen}
               aria-controls={MOBILE_NAV_ID}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md text-gray-700 transition-colors duration-200 hover:text-blue-600"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-slate-700 transition-colors duration-200 hover:text-blue-600 lg:hidden"
             >
               {isMobileMenuOpen ? (
-                <svg className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
                 </svg>
               ) : (
-                <svg className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
               )}
             </button>
           </div>
-        </div>
 
-        {/* Desktop mega menus (Services, Hire): full container width */}
-        <div
-          className="hidden lg:block absolute left-0 right-0 top-full z-50"
-          onMouseEnter={() => openMenu && openDropdown(openMenu)}
-          onMouseLeave={scheduleCloseDropdown}
-        >
-          {/* Invisible bridge so the cursor can reach the panel without closing the menu */}
-          <div className="h-3" aria-hidden="true" />
-
-          {/* Services mega menu */}
+          {/* Desktop mega menus (Services, Hire): span pill width */}
           <div
-            className="nav-dropdown-panel absolute left-0 right-0 top-0"
-            data-open={openMenu === 'services'}
+            className="absolute left-0 right-0 top-full z-50 hidden lg:block"
+            onMouseEnter={() => openMenu && openDropdown(openMenu)}
+            onMouseLeave={scheduleCloseDropdown}
           >
-            <div className="pt-2">
-              <div className="bg-white shadow-[0_12px_40px_rgba(0,0,0,0.08)] rounded-t-none rounded-b-xl border border-gray-100 border-t-0">
-                <div className="flex justify-between gap-4 p-8 xl:gap-6 xl:p-10">
-                  {servicesMenu.map((column) => (
-                    <div key={column.title} className="flex min-w-0 flex-1 flex-col">
-                      <h3 className="mb-5 text-[13px] font-bold uppercase tracking-wider text-gray-900 xl:text-[14px] leading-snug">
-                        {column.title}
-                      </h3>
-                      <ul className="space-y-3.5">
-                        {column.items.map((service) => (
-                          <li key={service.href}>
-                            <Link
-                              href={service.href}
-                              onClick={closeDropdown}
-                              className="group/item flex items-center gap-2.5 text-gray-600 transition-colors duration-200 hover:text-blue-600"
-                            >
-                              <ServiceMenuIcon icon={service.icon} iconUrl={service.iconUrl} name={service.name} size="sm" />
-                              <span className="text-[13px] font-medium leading-snug xl:text-[14px]">{service.name}</span>
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
+            {/* Invisible bridge so the cursor can reach the panel without closing the menu */}
+            <div className="h-3" aria-hidden="true" />
+
+            {/* Services mega menu */}
+            <div
+              className="nav-dropdown-panel absolute left-0 right-0 top-0"
+              data-open={openMenu === 'services'}
+            >
+              <div className="pt-3">
+                <div className="rounded-2xl border border-gray-100/90 bg-white shadow-[0_16px_48px_rgba(15,23,42,0.12)]">
+                  <div className="flex justify-between gap-4 p-8 xl:gap-6 xl:p-10">
+                    {servicesMenu.map((column) => (
+                      <div key={column.title} className="flex min-w-0 flex-1 flex-col">
+                        <h3 className="mb-5 text-[13px] font-bold uppercase tracking-wider text-gray-900 xl:text-[14px] leading-snug">
+                          {column.title}
+                        </h3>
+                        <ul className="space-y-3.5">
+                          {column.items.map((service) => (
+                            <li key={service.href}>
+                              <Link
+                                href={service.href}
+                                onClick={closeDropdown}
+                                className="group/item flex items-center gap-2.5 text-gray-600 transition-colors duration-200 hover:text-blue-600"
+                              >
+                                <ServiceMenuIcon icon={service.icon} iconUrl={service.iconUrl} name={service.name} size="sm" />
+                                <span className="text-[13px] font-medium leading-snug xl:text-[14px]">{service.name}</span>
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          {/* Hire mega menu */}
-          <div
-            className="nav-dropdown-panel absolute left-0 right-0 top-0"
-            data-open={openMenu === 'hire'}
-          >
-            <div className="pt-2">
-              <div className="bg-white shadow-[0_12px_40px_rgba(0,0,0,0.08)] rounded-t-none rounded-b-xl border border-gray-100 border-t-0">
-                <div className="grid grid-cols-3 gap-x-16 p-10 xl:p-12">
-                  {hireMenu.map((column, colIdx) => (
-                    <div key={colIdx} className="flex flex-col gap-10 min-w-0">
-                      {column.map((section) => (
-                        <div key={section.title}>
-                          <h3 className="text-[15px] font-bold text-gray-900 mb-5 uppercase tracking-wide leading-snug">
-                            {section.title}
-                          </h3>
-                          <ul className="space-y-3.5">
-                            {section.items.map((hireItem) => (
-                              <li key={`${section.title}-${hireItem.href}-${hireItem.name}`}>
-                                <Link
-                                  href={hireItem.href}
-                                  onClick={closeDropdown}
-                                  className="flex items-center gap-2 text-gray-600 hover:text-blue-600 transition-colors duration-200 group/item"
-                                >
-                                  <ServiceMenuIcon
-                                    icon={hireItem.icon}
-                                    iconUrl={hireItem.iconUrl}
-                                    name={hireItem.name}
-                                    size="sm"
-                                  />
-                                  <span className="text-[14px] font-medium leading-snug">{hireItem.name}</span>
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      ))}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      {/* Mobile menu */}
-      <SmoothCollapse open={isMobileMenuOpen} className="lg:hidden border-t border-gray-100 bg-white">
-        <nav id={MOBILE_NAV_ID} aria-label="Mobile" className="max-h-[min(80vh,32rem)] overflow-y-auto px-4 py-4 sm:px-6">
-          <ul className="space-y-1">
-            {navItems.map((item) => {
-              const isActive = isNavItemActive(item);
-
-              if (item.menu === 'services') {
-                const open = mobileOpenSection === 'services';
-                return (
-                  <li key={item.name} className="border-b border-gray-100 pb-1">
-                    <button
-                      type="button"
-                      onClick={() => toggleMobileSection('services')}
-                      className={`flex min-h-[44px] w-full items-center justify-between py-3 text-left text-[16px] font-medium transition-colors duration-200 ${
-                        isActive ? 'text-blue-600' : 'text-gray-800 hover:text-blue-600'
-                      }`}
-                      aria-expanded={open}
-                    >
-                      <span>Services</span>
-                      <Chevron open={open} className={open ? 'text-blue-600' : 'text-gray-500'} />
-                    </button>
-                    <SmoothCollapse open={open}>
-                      <ul className="pl-2 pb-2">
-                        {servicesMenu.flatMap((column) => column.items).map((service) => (
-                          <li key={service.href}>
-                            <Link
-                              href={service.href}
-                              onClick={() => setIsMobileMenuOpen(false)}
-                              className={`flex items-center gap-2.5 py-2 text-[14px] transition-colors duration-200 ${
-                                pathname === service.href ? 'text-blue-600 font-medium' : 'text-gray-600 hover:text-blue-600'
-                              }`}
-                            >
-                              <ServiceMenuIcon icon={service.icon} iconUrl={service.iconUrl} name={service.name} />
-                              {service.name}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </SmoothCollapse>
-                  </li>
-                );
-              }
-
-              if (item.menu === 'ai-solution') {
-                const open = mobileOpenSection === 'ai-solution';
-                return (
-                  <li key={item.name} className="border-b border-gray-100 pb-1">
-                    <button
-                      type="button"
-                      onClick={() => toggleMobileSection('ai-solution')}
-                      className={`flex min-h-[44px] w-full items-center justify-between py-3 text-left text-[16px] font-medium transition-colors duration-200 ${
-                        isActive ? 'text-blue-600' : 'text-gray-800 hover:text-blue-600'
-                      }`}
-                      aria-expanded={open}
-                    >
-                      <span>AI Solution</span>
-                      <Chevron open={open} className={open ? 'text-blue-600' : 'text-gray-500'} />
-                    </button>
-                    <SmoothCollapse open={open}>
-                      <ul className="pl-2 pb-2">
-                        {aiSolutionMenu.map((service) => (
-                          <li key={service.href}>
-                            <Link
-                              href={service.href}
-                              onClick={() => setIsMobileMenuOpen(false)}
-                              className={`flex items-center gap-2.5 py-2 text-[14px] transition-colors duration-200 ${
-                                pathname === service.href ? 'text-blue-600 font-medium' : 'text-gray-600 hover:text-blue-600'
-                              }`}
-                            >
-                              <ServiceMenuIcon icon={service.icon} iconUrl={service.iconUrl} name={service.name} />
-                              {service.name}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </SmoothCollapse>
-                  </li>
-                );
-              }
-
-              if (item.menu === 'hire') {
-                const open = mobileOpenSection === 'hire';
-                return (
-                  <li key={item.name} className="border-b border-gray-100 pb-1">
-                    <button
-                      type="button"
-                      onClick={() => toggleMobileSection('hire')}
-                      className={`flex min-h-[44px] w-full items-center justify-between py-3 text-left text-[16px] font-medium transition-colors duration-200 ${
-                        isActive ? 'text-blue-600' : 'text-gray-800 hover:text-blue-600'
-                      }`}
-                      aria-expanded={open}
-                    >
-                      <span>Hire Developer</span>
-                      <Chevron open={open} className={open ? 'text-blue-600' : 'text-gray-500'} />
-                    </button>
-                    <SmoothCollapse open={open}>
-                      <div className="pl-2 pb-2 space-y-4">
-                        {hireMenu.flatMap((column) => column).map((section) => (
+            {/* Hire mega menu */}
+            <div
+              className="nav-dropdown-panel absolute left-0 right-0 top-0"
+              data-open={openMenu === 'hire'}
+            >
+              <div className="pt-3">
+                <div className="rounded-2xl border border-gray-100/90 bg-white shadow-[0_16px_48px_rgba(15,23,42,0.12)]">
+                  <div className="grid grid-cols-3 gap-x-16 p-10 xl:p-12">
+                    {hireMenu.map((column, colIdx) => (
+                      <div key={colIdx} className="flex min-w-0 flex-col gap-10">
+                        {column.map((section) => (
                           <div key={section.title}>
-                            <h4 className="text-[13px] font-bold text-gray-900 uppercase tracking-wider mb-2">
+                            <h3 className="mb-5 text-[15px] font-bold uppercase tracking-wide leading-snug text-gray-900">
                               {section.title}
-                            </h4>
-                            <ul className="space-y-1">
+                            </h3>
+                            <ul className="space-y-3.5">
                               {section.items.map((hireItem) => (
                                 <li key={`${section.title}-${hireItem.href}-${hireItem.name}`}>
                                   <Link
                                     href={hireItem.href}
-                                    onClick={() => setIsMobileMenuOpen(false)}
-                                    className={`flex items-center gap-2 py-2 text-[14px] transition-colors duration-200 ${
-                                      pathname === hireItem.href ? 'text-blue-600 font-medium' : 'text-gray-600 hover:text-blue-600'
-                                    }`}
+                                    onClick={closeDropdown}
+                                    className="group/item flex items-center gap-2 text-gray-600 transition-colors duration-200 hover:text-blue-600"
                                   >
                                     <ServiceMenuIcon
                                       icon={hireItem.icon}
@@ -939,7 +819,7 @@ function HeaderInner() {
                                       name={hireItem.name}
                                       size="sm"
                                     />
-                                    {hireItem.name}
+                                    <span className="text-[14px] font-medium leading-snug">{hireItem.name}</span>
                                   </Link>
                                 </li>
                               ))}
@@ -947,104 +827,257 @@ function HeaderInner() {
                           </div>
                         ))}
                       </div>
-                    </SmoothCollapse>
-                  </li>
-                );
-              }
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
 
-              if (item.menu === 'industry') {
-                const open = mobileOpenSection === 'industry';
-                return (
-                  <li key={item.name} className="border-b border-gray-100 pb-1">
-                    <button
-                      type="button"
-                      onClick={() => toggleMobileSection('industry')}
-                      className={`flex min-h-[44px] w-full items-center justify-between py-3 text-left text-[16px] font-medium transition-colors duration-200 ${
-                        isActive ? 'text-blue-600' : 'text-gray-800 hover:text-blue-600'
-                      }`}
-                      aria-expanded={open}
-                    >
-                      <span>Industry</span>
-                      <Chevron open={open} className={open ? 'text-blue-600' : 'text-gray-500'} />
-                    </button>
-                    <SmoothCollapse open={open}>
-                      <ul className="space-y-0.5 pb-2 pl-0.5">
-                        {industryMenu.map((industry) => {
-                          const isIndustryActive =
-                            pathname === industry.href ||
-                            pathname.startsWith(`${industry.href}/`);
-                          return (
-                            <li key={industry.href}>
-                              <IndustryNavItem
-                                industry={industry}
-                                active={isIndustryActive}
-                                onNavigate={() => setIsMobileMenuOpen(false)}
-                                compact
-                              />
+        {/* Mobile menu: rounded card below the pill */}
+        <SmoothCollapse
+          open={isMobileMenuOpen}
+          className="mt-2 overflow-hidden rounded-2xl border border-white/70 bg-white/95 shadow-[0_16px_48px_rgba(15,23,42,0.12)] backdrop-blur-xl lg:hidden"
+        >
+          <nav
+            id={MOBILE_NAV_ID}
+            aria-label="Mobile"
+            className="max-h-[min(80vh,32rem)] overflow-y-auto px-4 py-3 sm:px-5"
+          >
+            <ul className="space-y-1">
+              {navItems.map((item) => {
+                const isActive = isNavItemActive(item);
+
+                if (item.menu === 'services') {
+                  const open = mobileOpenSection === 'services';
+                  return (
+                    <li key={item.name} className="border-b border-gray-100/80 pb-1">
+                      <button
+                        type="button"
+                        onClick={() => toggleMobileSection('services')}
+                        className={`flex min-h-[44px] w-full items-center justify-between py-3 text-left text-[15px] font-medium transition-colors duration-200 ${
+                          isActive ? 'text-blue-600' : 'text-slate-800 hover:text-blue-600'
+                        }`}
+                        aria-expanded={open}
+                      >
+                        <span>{item.name}</span>
+                        <Chevron open={open} className={open ? 'text-blue-600' : 'text-slate-500'} />
+                      </button>
+                      <SmoothCollapse open={open}>
+                        <ul className="pb-2 pl-2">
+                          {servicesMenu.flatMap((column) => column.items).map((service) => (
+                            <li key={service.href}>
+                              <Link
+                                href={service.href}
+                                onClick={() => setIsMobileMenuOpen(false)}
+                                className={`flex items-center gap-2.5 py-2 text-[14px] transition-colors duration-200 ${
+                                  pathname === service.href ? 'font-medium text-blue-600' : 'text-gray-600 hover:text-blue-600'
+                                }`}
+                              >
+                                <ServiceMenuIcon icon={service.icon} iconUrl={service.iconUrl} name={service.name} />
+                                {service.name}
+                              </Link>
                             </li>
-                          );
-                        })}
-                      </ul>
-                    </SmoothCollapse>
-                  </li>
-                );
-              }
+                          ))}
+                        </ul>
+                      </SmoothCollapse>
+                    </li>
+                  );
+                }
 
-              if (item.menu === 'resources') {
-                const open = mobileOpenSection === 'resources';
+                if (item.menu === 'ai-solution') {
+                  const open = mobileOpenSection === 'ai-solution';
+                  return (
+                    <li key={item.name} className="border-b border-gray-100/80 pb-1">
+                      <button
+                        type="button"
+                        onClick={() => toggleMobileSection('ai-solution')}
+                        className={`flex min-h-[44px] w-full items-center justify-between py-3 text-left text-[15px] font-medium transition-colors duration-200 ${
+                          isActive ? 'text-blue-600' : 'text-slate-800 hover:text-blue-600'
+                        }`}
+                        aria-expanded={open}
+                      >
+                        <span>{item.name}</span>
+                        <Chevron open={open} className={open ? 'text-blue-600' : 'text-slate-500'} />
+                      </button>
+                      <SmoothCollapse open={open}>
+                        <ul className="pb-2 pl-2">
+                          {aiSolutionMenu.map((service) => (
+                            <li key={service.href}>
+                              <Link
+                                href={service.href}
+                                onClick={() => setIsMobileMenuOpen(false)}
+                                className={`flex items-center gap-2.5 py-2 text-[14px] transition-colors duration-200 ${
+                                  pathname === service.href ? 'font-medium text-blue-600' : 'text-gray-600 hover:text-blue-600'
+                                }`}
+                              >
+                                <ServiceMenuIcon icon={service.icon} iconUrl={service.iconUrl} name={service.name} />
+                                {service.name}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </SmoothCollapse>
+                    </li>
+                  );
+                }
+
+                if (item.menu === 'hire') {
+                  const open = mobileOpenSection === 'hire';
+                  return (
+                    <li key={item.name} className="border-b border-gray-100/80 pb-1">
+                      <button
+                        type="button"
+                        onClick={() => toggleMobileSection('hire')}
+                        className={`flex min-h-[44px] w-full items-center justify-between py-3 text-left text-[15px] font-medium transition-colors duration-200 ${
+                          isActive ? 'text-blue-600' : 'text-slate-800 hover:text-blue-600'
+                        }`}
+                        aria-expanded={open}
+                      >
+                        <span>{item.name}</span>
+                        <Chevron open={open} className={open ? 'text-blue-600' : 'text-slate-500'} />
+                      </button>
+                      <SmoothCollapse open={open}>
+                        <div className="space-y-4 pb-2 pl-2">
+                          {hireMenu.flatMap((column) => column).map((section) => (
+                            <div key={section.title}>
+                              <h4 className="mb-2 text-[13px] font-bold uppercase tracking-wider text-gray-900">
+                                {section.title}
+                              </h4>
+                              <ul className="space-y-1">
+                                {section.items.map((hireItem) => (
+                                  <li key={`${section.title}-${hireItem.href}-${hireItem.name}`}>
+                                    <Link
+                                      href={hireItem.href}
+                                      onClick={() => setIsMobileMenuOpen(false)}
+                                      className={`flex items-center gap-2 py-2 text-[14px] transition-colors duration-200 ${
+                                        pathname === hireItem.href ? 'font-medium text-blue-600' : 'text-gray-600 hover:text-blue-600'
+                                      }`}
+                                    >
+                                      <ServiceMenuIcon
+                                        icon={hireItem.icon}
+                                        iconUrl={hireItem.iconUrl}
+                                        name={hireItem.name}
+                                        size="sm"
+                                      />
+                                      {hireItem.name}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))}
+                        </div>
+                      </SmoothCollapse>
+                    </li>
+                  );
+                }
+
+                if (item.menu === 'industry') {
+                  const open = mobileOpenSection === 'industry';
+                  return (
+                    <li key={item.name} className="border-b border-gray-100/80 pb-1">
+                      <button
+                        type="button"
+                        onClick={() => toggleMobileSection('industry')}
+                        className={`flex min-h-[44px] w-full items-center justify-between py-3 text-left text-[15px] font-medium transition-colors duration-200 ${
+                          isActive ? 'text-blue-600' : 'text-slate-800 hover:text-blue-600'
+                        }`}
+                        aria-expanded={open}
+                      >
+                        <span>{item.name}</span>
+                        <Chevron open={open} className={open ? 'text-blue-600' : 'text-slate-500'} />
+                      </button>
+                      <SmoothCollapse open={open}>
+                        <ul className="space-y-0.5 pb-2 pl-0.5">
+                          {industryMenu.map((industry) => {
+                            const isIndustryActive =
+                              pathname === industry.href ||
+                              pathname.startsWith(`${industry.href}/`);
+                            return (
+                              <li key={industry.href}>
+                                <IndustryNavItem
+                                  industry={industry}
+                                  active={isIndustryActive}
+                                  onNavigate={() => setIsMobileMenuOpen(false)}
+                                  compact
+                                />
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </SmoothCollapse>
+                    </li>
+                  );
+                }
+
+                if (item.menu === 'resources') {
+                  const open = mobileOpenSection === 'resources';
+                  return (
+                    <li key={item.name} className="border-b border-gray-100/80 pb-1">
+                      <button
+                        type="button"
+                        onClick={() => toggleMobileSection('resources')}
+                        className={`flex min-h-[44px] w-full items-center justify-between py-3 text-left text-[15px] font-medium transition-colors duration-200 ${
+                          isActive ? 'text-blue-600' : 'text-slate-800 hover:text-blue-600'
+                        }`}
+                        aria-expanded={open}
+                      >
+                        <span>{item.name}</span>
+                        <Chevron open={open} className={open ? 'text-blue-600' : 'text-slate-500'} />
+                      </button>
+                      <SmoothCollapse open={open}>
+                        <ul className="pb-2 pl-2">
+                          {resourcesMenu.map((resource) => (
+                            <li key={resource.href}>
+                              <Link
+                                href={resource.href}
+                                onClick={() => setIsMobileMenuOpen(false)}
+                                className={`block py-2 text-[14px] transition-colors duration-200 ${
+                                  pathname === resource.href || pathname.startsWith(`${resource.href}/`)
+                                    ? 'font-medium text-blue-600'
+                                    : 'text-gray-600 hover:text-blue-600'
+                                }`}
+                              >
+                                {resource.name}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </SmoothCollapse>
+                    </li>
+                  );
+                }
+
                 return (
-                  <li key={item.name} className="border-b border-gray-100 pb-1">
-                    <button
-                      type="button"
-                      onClick={() => toggleMobileSection('resources')}
-                      className={`flex min-h-[44px] w-full items-center justify-between py-3 text-left text-[16px] font-medium transition-colors duration-200 ${
-                        isActive ? 'text-blue-600' : 'text-gray-800 hover:text-blue-600'
+                  <li key={item.name} className="border-b border-gray-100/80">
+                    <Link
+                      href={item.href}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className={`block min-h-[44px] py-3 text-[15px] font-medium transition-colors duration-200 ${
+                        isActive ? 'text-blue-600' : 'text-slate-800 hover:text-blue-600'
                       }`}
-                      aria-expanded={open}
                     >
-                      <span>Resources</span>
-                      <Chevron open={open} className={open ? 'text-blue-600' : 'text-gray-500'} />
-                    </button>
-                    <SmoothCollapse open={open}>
-                      <ul className="pl-2 pb-2">
-                        {resourcesMenu.map((resource) => (
-                          <li key={resource.href}>
-                            <Link
-                              href={resource.href}
-                              onClick={() => setIsMobileMenuOpen(false)}
-                              className={`block py-2 text-[14px] transition-colors duration-200 ${
-                                pathname === resource.href || pathname.startsWith(`${resource.href}/`)
-                                  ? 'text-blue-600 font-medium'
-                                  : 'text-gray-600 hover:text-blue-600'
-                              }`}
-                            >
-                              {resource.name}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </SmoothCollapse>
+                      {item.name}
+                    </Link>
                   </li>
                 );
-              }
+              })}
+            </ul>
 
-              return (
-                <li key={item.name} className="border-b border-gray-100">
-                  <Link
-                    href={item.href}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className={`block min-h-[44px] py-3 text-[16px] font-medium transition-colors duration-200 ${
-                      isActive ? 'text-blue-600' : 'text-gray-800 hover:text-blue-600'
-                    }`}
-                  >
-                    {item.name}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-      </SmoothCollapse>
+            <div className="pb-2 pt-4">
+              <FillHoverLink
+                href="/contact"
+                label="Let's Talk"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="inline-flex w-full items-center justify-center rounded-[12px] px-4 py-2 text-[13px] font-medium shadow-sm sm:rounded-[14px] sm:px-5 sm:py-2.5 lg:rounded-[16px] lg:px-6 lg:py-3 lg:text-[14px] xl:px-7 xl:text-[15px]"
+                iconClassName="h-4 w-4 xl:h-[18px] xl:w-[18px]"
+              />
+            </div>
+          </nav>
+        </SmoothCollapse>
+      </div>
     </header>
   );
 }

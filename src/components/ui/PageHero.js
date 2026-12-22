@@ -14,14 +14,19 @@ export default function PageHero({
   hireForm = false,
   imagePosition = "object-center",
   align = "left",
+  bleedUnderHeader = false,
 }) {
   const isCentered = align === "center";
   const isRight = align === "right";
 
+  const bleedClasses = bleedUnderHeader
+    ? " -mt-[4.25rem] pt-[4.25rem] sm:-mt-20 sm:pt-20 lg:-mt-[5.5rem] lg:pt-[5.5rem] xl:-mt-[5.75rem] xl:pt-[5.75rem] 2xl:-mt-24 2xl:pt-24"
+    : "";
+
   return (
     <section
       data-no-scroll-reveal
-      className="relative flex min-h-[480px] w-full items-center justify-center overflow-hidden sm:min-h-[560px] md:min-h-[620px] lg:min-h-[680px]"
+      className={`relative flex min-h-[480px] w-full items-center justify-center overflow-hidden sm:min-h-[560px] md:min-h-[620px] lg:min-h-[680px]${bleedClasses}`}
     >
       <Image
         src={image}
@@ -30,7 +35,7 @@ export default function PageHero({
         className={`object-cover ${isCentered ? "object-center" : imagePosition}`}
         priority
         fetchPriority="high"
-        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 1340px"
+        sizes="100vw"
       />
 
       {isCentered ? (
@@ -38,7 +43,14 @@ export default function PageHero({
       ) : isRight ? (
         <div className="absolute inset-y-0 right-0 w-full bg-[linear-gradient(to_left,rgba(11,18,32,0.92)_0%,rgba(15,23,42,0.55)_38%,rgba(15,23,42,0.15)_58%,transparent_75%)]" />
       ) : (
-        <div className="absolute inset-y-0 left-0 w-full bg-[linear-gradient(to_right,rgba(11,18,32,0.92)_0%,rgba(15,23,42,0.55)_38%,rgba(15,23,42,0.15)_58%,transparent_75%)]" />
+        <>
+          {/* Soft top vignette so bright sky doesn't wash under the floating navbar */}
+          {bleedUnderHeader && (
+            <div className="absolute inset-x-0 top-0 h-28 bg-[linear-gradient(to_bottom,rgba(11,18,32,0.28)_0%,transparent_100%)] sm:h-32" />
+          )}
+          {/* Stronger left scrim for readability on bright sky/wave */}
+          <div className="absolute inset-y-0 left-0 w-full bg-[linear-gradient(to_right,rgba(11,18,32,0.94)_0%,rgba(15,23,42,0.62)_36%,rgba(15,23,42,0.22)_56%,transparent_74%)]" />
+        </>
       )}
 
       <div className="relative z-10 mx-auto w-full max-w-[1340px] px-4 sm:px-6 lg:px-8">
