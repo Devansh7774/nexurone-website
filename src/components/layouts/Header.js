@@ -56,56 +56,80 @@ function ServiceMenuIcon({ icon: Icon, iconUrl, name, size = 'md' }) {
 
 const servicesMenu = [
   {
-    title: 'WEB DEVELOPMENT',
+    id: 'web',
+    title: 'Web Development',
+    iconUrl: serviceOrHireIcon('javascript'),
     items: [
-      { name: 'MEAN/MERN', href: '/services/mean-mern', iconUrl: serviceOrHireIcon('javascript') },
-      { name: '.Net Development', href: '/services/dot-net', iconUrl: serviceIcon('dot-net') },
-      { name: 'Laravel Development', href: '/services/laravel', iconUrl: serviceOrHireIcon('laravel') },
-      { name: 'PHP Development', href: '/services/php', iconUrl: serviceOrHireIcon('php') },
-      { name: 'WordPress Development', href: '/services/wordpress', iconUrl: serviceOrHireIcon('wordpress') },
-      { name: 'Frontend Development', href: '/services/frontend', iconUrl: serviceIcon('frontend') },
-    ]
+      { name: 'MEAN/MERN', href: '/services/mean-mern', iconUrl: serviceOrHireIcon('javascript'), description: 'SaaS products, APIs, dashboards, and custom web apps.' },
+      { name: '.Net Development', href: '/services/dot-net', iconUrl: serviceIcon('dot-net'), description: 'Enterprise software, cloud apps, and APIs on .NET.' },
+      { name: 'Laravel Development', href: '/services/laravel', iconUrl: serviceOrHireIcon('laravel'), description: 'Scalable SaaS platforms, REST APIs, and custom web apps.' },
+      { name: 'PHP Development', href: '/services/php', iconUrl: serviceOrHireIcon('php'), description: 'Business apps, enterprise portals, and custom CMS platforms.' },
+      { name: 'WordPress Development', href: '/services/wordpress', iconUrl: serviceOrHireIcon('wordpress'), description: 'Custom themes, plugins, and WooCommerce sites.' },
+      { name: 'Frontend Development', href: '/services/frontend', iconUrl: serviceIcon('frontend'), description: 'Responsive interfaces with React, Angular, and Vue.' },
+    ],
   },
   {
-    title: 'APP DEVELOPMENT',
+    id: 'apps',
+    title: 'App Development',
+    iconUrl: serviceIcon('flutter'),
     items: [
-      { name: 'Flutter Development', href: '/services/flutter', iconUrl: serviceIcon('flutter') },
-      { name: 'React Native Development', href: '/services/react-native', iconUrl: serviceOrHireIcon('react-native') },
-      { name: 'Android Development', href: '/services/android', iconUrl: serviceIcon('android') },
-      { name: 'IOS Development', href: '/services/ios', iconUrl: serviceIcon('ios') },
-    ]
+      { name: 'Flutter Development', href: '/services/flutter', iconUrl: serviceIcon('flutter'), description: 'AI mobile apps for iOS and Android from one codebase.' },
+      { name: 'React Native Development', href: '/services/react-native', iconUrl: serviceOrHireIcon('react-native'), description: 'Cross platform apps with AI features for iOS and Android.' },
+      { name: 'Android Development', href: '/services/android', iconUrl: serviceIcon('android'), description: 'Secure Kotlin and Java apps for phones and tablets.' },
+      { name: 'IOS Development', href: '/services/ios', iconUrl: serviceIcon('ios'), description: 'Custom iPhone and iPad apps with Swift and SwiftUI.' },
+    ],
   },
   {
-    title: 'EMERGING TECHNOLOGY',
+    id: 'emerging',
+    title: 'Emerging Technology',
+    iconUrl: serviceIcon('iot'),
     items: [
-      { name: 'IOT Development', href: '/services/iot', iconUrl: serviceIcon('iot') },
-      { name: 'DevOps', href: '/services/devops', iconUrl: serviceIcon('devops') },
-      { name: 'AI/ML', href: '/services/ai-ml', iconUrl: aiIcon('ai-ml') },
-    ]
+      { name: 'IOT Development', href: '/services/iot', iconUrl: serviceIcon('iot'), description: 'Smart devices, connected platforms, and remote monitoring.' },
+      { name: 'DevOps', href: '/services/devops', iconUrl: serviceIcon('devops'), description: 'CI/CD, cloud setup, containers, and reliable releases.' },
+      { name: 'AI/ML', href: '/services/ai-ml', iconUrl: aiIcon('ai-ml'), description: 'Machine learning, LLM features, and production AI software.' },
+    ],
   },
   {
-    title: 'DESIGN',
+    id: 'design',
+    title: 'Design',
+    icon: Monitor,
     items: [
-      { name: 'UI/UX Development', href: '/services/ui-ux', icon: Monitor },
-      { name: 'Graphic Design', href: '/services/graphic', iconUrl: serviceIcon('graphic') },
-      { name: '3D Design', href: '/services/3d', iconUrl: serviceIcon('3d') },
-    ]
-  }
+      { name: 'UI/UX Development', href: '/services/ui-ux', icon: Monitor, description: 'Research, prototypes, dashboards, and product interfaces.' },
+      { name: 'Graphic Design', href: '/services/graphic', iconUrl: serviceIcon('graphic'), description: 'Branding, marketing assets, and campaign visuals.' },
+      { name: '3D Design', href: '/services/3d', iconUrl: serviceIcon('3d'), description: 'Product renders, visualization, and 3D modeling.' },
+    ],
+  },
 ];
 
-const aiSolutionMenu = [
-  { name: 'AI Services Hub', href: '/services/ai', iconUrl: aiIcon('ai-ml') },
-  { name: 'AI-Assisted Delivery', href: '/services/ai-assisted-delivery', iconUrl: aiIcon('generative') },
-  { name: 'AI Agent Development', href: '/services/ai-agent', iconUrl: aiIcon('agent') },
-  { name: 'AI Chatbot Development', href: '/services/ai-chatbot', iconUrl: aiIcon('chatbot') },
-  { name: 'Fix AI-Built Apps', href: '/services/fix-ai-built-apps', iconUrl: aiIcon('consulting') },
-  { name: 'LLM Integration', href: '/services/llm-integration', iconUrl: aiIcon('llm') },
-  { name: 'RAG & Custom Knowledge Bots', href: '/services/rag-knowledge-bots', iconUrl: aiIcon('rag') },
-  { name: 'AI Workflow Automation', href: '/services/ai-workflow-automation', iconUrl: aiIcon('workflow') },
-  { name: 'Generative AI App Development', href: '/services/generative-ai', iconUrl: aiIcon('generative') },
-  { name: 'AI Voice Assistants', href: '/services/ai-voice-assistants', iconUrl: aiIcon('voice') },
-  { name: 'AI Consulting & Integration', href: '/services/ai-consulting', iconUrl: aiIcon('consulting') },
+const aiSolutionGroups = [
+  {
+    id: 'ai-development',
+    title: 'AI Development',
+    iconUrl: aiIcon('agent'),
+    items: [
+      { name: 'AI Agent Development', href: '/services/ai-agent', iconUrl: aiIcon('agent'), description: 'Agents that book, update CRM, and run workflows.' },
+      { name: 'Generative AI App Development', href: '/services/generative-ai', iconUrl: aiIcon('generative'), description: 'AI SaaS for content, documents, and review loops.' },
+      { name: 'AI Chatbot Development', href: '/services/ai-chatbot', iconUrl: aiIcon('chatbot'), description: 'Support and lead chatbots trained on your business.' },
+      { name: 'RAG & Custom Knowledge Bots', href: '/services/rag-knowledge-bots', iconUrl: aiIcon('rag'), description: 'Answers grounded in your documents, with citations.' },
+      { name: 'AI Workflow Automation', href: '/services/ai-workflow-automation', iconUrl: aiIcon('workflow'), description: 'n8n, Make, and Zapier flows across CRM and ops.' },
+      { name: 'AI Voice Assistants', href: '/services/ai-voice-assistants', iconUrl: aiIcon('voice'), description: 'Call handling, booking, and lead qualification.' },
+    ],
+  },
+  {
+    id: 'ai-enablement',
+    title: 'AI Enablement',
+    iconUrl: aiIcon('consulting'),
+    items: [
+      { name: 'AI Services Hub', href: '/services/ai', iconUrl: aiIcon('ai-ml'), description: 'Overview of AI agents, SaaS, mobile, and delivery.' },
+      { name: 'AI-Assisted Delivery', href: '/services/ai-assisted-delivery', iconUrl: aiIcon('generative'), description: 'Senior engineers ship faster with AI tooling.' },
+      { name: 'Fix AI-Built Apps', href: '/services/fix-ai-built-apps', iconUrl: aiIcon('consulting'), description: 'Harden AI-built apps for security and production.' },
+      { name: 'LLM Integration', href: '/services/llm-integration', iconUrl: aiIcon('llm'), description: 'Add OpenAI, Claude, and Gemini to existing apps.' },
+      { name: 'AI Consulting & Integration', href: '/services/ai-consulting', iconUrl: aiIcon('consulting'), description: 'Use cases, roadmaps, and hands-on integration.' },
+    ],
+  },
 ];
+
+const aiSolutionMenu = aiSolutionGroups.flatMap((group) => group.items);
 
 const aiSolutionHrefs = [
   ...aiSolutionMenu.map((item) => item.href),
@@ -351,6 +375,188 @@ function Chevron({ open, className = '' }) {
   );
 }
 
+function ServicesShowcase({ active, onNavigate }) {
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return undefined;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!active || reduceMotion) {
+      video.pause();
+      if (!active) video.currentTime = 0;
+      return undefined;
+    }
+
+    video.muted = true;
+    const playPromise = video.play();
+    if (playPromise) playPromise.catch(() => {});
+
+    return () => {
+      video.pause();
+    };
+  }, [active]);
+
+  return (
+    <Link
+      href="/services"
+      className="services-showcase"
+      aria-label="Watch the smartphone product film and view all services"
+      onClick={onNavigate}
+    >
+      <span className="services-showcase-frame">
+        <video
+          ref={videoRef}
+          poster="/videos/services-product-film-poster.jpg"
+          muted
+          loop
+          playsInline
+          preload="none"
+          aria-hidden="true"
+        >
+          <source src="/videos/services-product-film.mp4" type="video/mp4" />
+        </video>
+      </span>
+      <span className="services-showcase-caption">
+        <span className="services-showcase-kicker">Product film</span>
+        <span className="services-showcase-copy">View all services</span>
+      </span>
+    </Link>
+  );
+}
+
+function DynamicMegaMenu({
+  menuId,
+  railLabel,
+  groups,
+  viewAllHref,
+  viewAllLabel,
+  active,
+  onNavigate,
+  showcase,
+  panelClassName = '',
+}) {
+  const [activeGroupId, setActiveGroupId] = useState(groups[0].id);
+
+  useEffect(() => {
+    if (!active) setActiveGroupId(groups[0].id);
+  }, [active, groups]);
+
+  const activeGroup = groups.find((group) => group.id === activeGroupId) || groups[0];
+
+  return (
+    <div className={`mega-panel${panelClassName ? ` ${panelClassName}` : ''}`}>
+      <div className="mega-rail" role="tablist" aria-label={railLabel}>
+        <p className="mega-rail-label">{railLabel}</p>
+        {groups.map((group) => {
+          const selected = group.id === activeGroup.id;
+          return (
+            <button
+              key={group.id}
+              type="button"
+              role="tab"
+              id={`${menuId}-tab-${group.id}`}
+              aria-selected={selected}
+              aria-controls={`${menuId}-panel`}
+              className={`mega-rail-item group/item${selected ? ' is-active' : ''}`}
+              onMouseEnter={() => setActiveGroupId(group.id)}
+              onFocus={() => setActiveGroupId(group.id)}
+              onClick={() => setActiveGroupId(group.id)}
+            >
+              <ServiceMenuIcon icon={group.icon} iconUrl={group.iconUrl} name={group.title} size="sm" />
+              <span>{group.title}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div
+        className="mega-panel-main"
+        role="tabpanel"
+        id={`${menuId}-panel`}
+        aria-labelledby={`${menuId}-tab-${activeGroup.id}`}
+      >
+        <h3 className="mega-panel-heading">{activeGroup.title}</h3>
+        <div className="mega-panel-grid">
+          {activeGroup.items.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={onNavigate}
+              className="mega-panel-link group/item"
+            >
+              <ServiceMenuIcon icon={item.icon} iconUrl={item.iconUrl} name={item.name} size="sm" />
+              <span className="mega-panel-link-copy">
+                <span className="mega-panel-link-name">{item.name}</span>
+                <span className="mega-panel-link-desc">{item.description}</span>
+              </span>
+            </Link>
+          ))}
+        </div>
+        <Link href={viewAllHref} onClick={onNavigate} className="mega-panel-viewall">
+          {viewAllLabel}
+          <ChevronRight className="h-4 w-4" aria-hidden />
+        </Link>
+      </div>
+
+      <div className="mega-panel-media">{showcase}</div>
+    </div>
+  );
+}
+
+function AiSolutionsShowcase({ active, onNavigate }) {
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return undefined;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!active || reduceMotion) {
+      video.pause();
+      if (!active) video.currentTime = 0;
+      return undefined;
+    }
+
+    video.muted = true;
+    const playPromise = video.play();
+    if (playPromise) playPromise.catch(() => {});
+
+    return () => {
+      video.pause();
+    };
+  }, [active]);
+
+  return (
+    <Link
+      href="/services/ai"
+      className="ai-showcase"
+      aria-label="Watch the AI smartphone film and view AI solutions"
+      onClick={onNavigate}
+    >
+      <span className="ai-showcase-frame">
+        <video
+          ref={videoRef}
+          poster="/videos/ai-solutions-film-poster.jpg"
+          muted
+          loop
+          playsInline
+          preload="none"
+          aria-hidden="true"
+        >
+          <source src="/videos/ai-solutions-film.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+      </span>
+      <span className="ai-showcase-caption">
+        <span className="ai-showcase-kicker">AI product film</span>
+        <span className="ai-showcase-copy">Explore AI solutions</span>
+      </span>
+    </Link>
+  );
+}
+
 export default function Header() {
   const pathname = usePathname();
   return <HeaderInner key={pathname} />;
@@ -553,7 +759,6 @@ function HeaderInner() {
                 // Compact panels sit under their trigger; mega menus use the shared strip below.
                 const isNestedPanel =
                   item.menu === 'resources' ||
-                  item.menu === 'ai-solution' ||
                   item.menu === 'industry';
 
                 return (
@@ -624,36 +829,6 @@ function HeaderInner() {
                                 </Link>
                               );
                             })}
-                          </div>
-                        </div>
-                      </div>
-                    ) : null}
-
-                    {item.menu === 'ai-solution' ? (
-                      <div
-                        className="nav-dropdown-panel absolute left-0 top-full z-50"
-                        data-open={openMenu === 'ai-solution'}
-                      >
-                        <div className="pt-3">
-                          <div className="min-w-[320px] rounded-2xl border border-gray-100/90 bg-white py-2 shadow-[0_16px_48px_rgba(15,23,42,0.12)]">
-                            {aiSolutionMenu.map((service) => (
-                              <Link
-                                key={service.href}
-                                href={service.href}
-                                onClick={closeDropdown}
-                                className="group/item flex items-center gap-2.5 px-4 py-2.5 text-gray-600 transition-colors duration-200 hover:bg-gray-50 hover:text-blue-600"
-                              >
-                                <ServiceMenuIcon
-                                  icon={service.icon}
-                                  iconUrl={service.iconUrl}
-                                  name={service.name}
-                                  size="sm"
-                                />
-                                <span className="text-[14px] font-medium leading-snug">
-                                  {service.name}
-                                </span>
-                              </Link>
-                            ))}
                           </div>
                         </div>
                       </div>
@@ -747,7 +922,7 @@ function HeaderInner() {
             </button>
           </div>
 
-          {/* Desktop mega menus (Services, Hire): span pill width */}
+          {/* Desktop mega menus (Services, AI Solutions, Hire): span pill width */}
           <div
             className="absolute left-0 right-0 top-full z-50 hidden lg:block"
             onMouseEnter={() => openMenu && openDropdown(openMenu)}
@@ -763,29 +938,38 @@ function HeaderInner() {
             >
               <div className="pt-3">
                 <div className="rounded-2xl border border-gray-100/90 bg-white shadow-[0_16px_48px_rgba(15,23,42,0.12)]">
-                  <div className="flex justify-between gap-4 p-8 xl:gap-6 xl:p-10">
-                    {servicesMenu.map((column) => (
-                      <div key={column.title} className="flex min-w-0 flex-1 flex-col">
-                        <h3 className="mb-5 text-[13px] font-bold uppercase tracking-wider text-gray-900 xl:text-[14px] leading-snug">
-                          {column.title}
-                        </h3>
-                        <ul className="space-y-3.5">
-                          {column.items.map((service) => (
-                            <li key={service.href}>
-                              <Link
-                                href={service.href}
-                                onClick={closeDropdown}
-                                className="group/item flex items-center gap-2.5 text-gray-600 transition-colors duration-200 hover:text-blue-600"
-                              >
-                                <ServiceMenuIcon icon={service.icon} iconUrl={service.iconUrl} name={service.name} size="sm" />
-                                <span className="text-[13px] font-medium leading-snug xl:text-[14px]">{service.name}</span>
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
+                  <DynamicMegaMenu
+                    menuId="services"
+                    railLabel="Services"
+                    groups={servicesMenu}
+                    viewAllHref="/services"
+                    viewAllLabel="View all services"
+                    active={openMenu === 'services'}
+                    onNavigate={closeDropdown}
+                    showcase={<ServicesShowcase active={openMenu === 'services'} onNavigate={closeDropdown} />}
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* AI Solutions mega menu */}
+            <div
+              className="nav-dropdown-panel absolute left-0 right-0 top-0"
+              data-open={openMenu === 'ai-solution'}
+            >
+              <div className="pt-3">
+                <div className="rounded-2xl border border-gray-100/90 bg-white shadow-[0_16px_48px_rgba(15,23,42,0.12)]">
+                  <DynamicMegaMenu
+                    menuId="ai-solution"
+                    railLabel="AI"
+                    groups={aiSolutionGroups}
+                    viewAllHref="/services/ai"
+                    viewAllLabel="View all AI solutions"
+                    active={openMenu === 'ai-solution'}
+                    onNavigate={closeDropdown}
+                    showcase={<AiSolutionsShowcase active={openMenu === 'ai-solution'} onNavigate={closeDropdown} />}
+                    panelClassName="mega-panel-ai"
+                  />
                 </div>
               </div>
             </div>

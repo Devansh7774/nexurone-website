@@ -823,6 +823,152 @@
   }
 
   /* Use `translate` (not `transform`) so Tailwind utilities like -translate-x-1/2 stay intact */
+  .services-mega-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 22px 22px 20px;
+  }
+
+  .services-mega-columns {
+    display: flex;
+    min-width: 0;
+    flex: 1 1 auto;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .services-showcase {
+    display: none;
+  }
+
+  .services-showcase-frame {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 9 / 16;
+    border-radius: 16px;
+    background: #071422;
+    box-shadow: 0 12px 28px rgba(7, 20, 34, 0.16);
+    outline: 1px solid rgba(15, 23, 42, 0.08);
+  }
+
+  .services-showcase-frame video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+  }
+
+  .services-showcase-caption {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 8px 2px 0;
+  }
+
+  .services-showcase-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #0f172a;
+  }
+
+  .services-showcase-copy {
+    font-size: 12px;
+    font-weight: 600;
+    color: #2563eb;
+  }
+
+  .services-showcase:hover .services-showcase-frame,
+  .services-showcase:focus-visible .services-showcase-frame {
+    outline-color: rgba(37, 99, 235, 0.45);
+    box-shadow: 0 16px 32px rgba(7, 20, 34, 0.2);
+  }
+
+  @media (min-width: 1024px) {
+    .services-showcase {
+      display: block;
+      flex: 0 0 132px;
+      width: 132px;
+    }
+  }
+
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .services-mega-layout {
+      gap: 14px;
+      padding: 18px 18px 16px;
+    }
+
+    .services-mega-columns {
+      gap: 10px;
+    }
+
+    .services-mega-columns h3 {
+      margin-bottom: 14px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .services-mega-columns a {
+      align-items: flex-start;
+    }
+
+    .services-mega-columns a span {
+      font-size: 12.5px;
+    }
+  }
+
+  @media (min-width: 1180px) and (max-width: 1279px) {
+    .services-showcase {
+      flex-basis: 156px;
+      width: 156px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .services-mega-layout {
+      gap: 28px;
+      padding: 28px 28px 24px;
+    }
+
+    .services-mega-columns {
+      gap: 22px;
+    }
+
+    .services-showcase {
+      flex-basis: 188px;
+      width: 188px;
+    }
+
+    .services-showcase-frame {
+      border-radius: 18px;
+    }
+  }
+
+  @media (min-width: 1440px) {
+    .services-showcase {
+      flex-basis: 208px;
+      width: 208px;
+    }
+  }
+
+  @media (min-width: 1536px) {
+    .services-mega-layout {
+      gap: 32px;
+      padding: 32px 32px 28px;
+    }
+
+    .services-showcase {
+      flex-basis: 220px;
+      width: 220px;
+    }
+  }
+
   .nav-dropdown-panel {
     transition:
       opacity 300ms ease,
@@ -1455,5 +1601,376 @@
   .hero-review-panel {
     gap: 0.45rem 0.55rem;
     padding: 0.5rem 0.6rem;
+  }
+}
+
+/* AI Solutions hover film stays unlayered so the 16:9 frame is not overridden. */
+.ai-mega-layout {
+  display: none;
+}
+
+.ai-showcase {
+  display: none;
+}
+
+.ai-showcase-frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  background: #101114;
+  box-shadow: 0 18px 40px rgba(12, 14, 18, 0.2);
+  outline: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.ai-showcase-frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.ai-showcase-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 10px 2px 0;
+}
+
+.ai-showcase-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #0f172a;
+}
+
+.ai-showcase-copy {
+  font-size: 12px;
+  font-weight: 600;
+  color: #2563eb;
+}
+
+.ai-showcase:hover .ai-showcase-frame,
+.ai-showcase:focus-visible .ai-showcase-frame {
+  outline-color: rgba(37, 99, 235, 0.45);
+  box-shadow: 0 20px 44px rgba(12, 14, 18, 0.24);
+}
+
+@media (min-width: 1024px) {
+  .ai-mega-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 48%);
+    align-items: center;
+    gap: 22px;
+    padding: 20px 20px 18px;
+  }
+
+  .ai-mega-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: center;
+    gap: 2px 10px;
+    min-width: 0;
+  }
+
+  .ai-showcase {
+    display: block;
+    min-width: 0;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .ai-mega-layout {
+    grid-template-columns: minmax(0, 1.2fr) minmax(300px, 40%);
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .ai-mega-links a {
+    gap: 8px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .ai-mega-links a span {
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+
+  .ai-showcase-frame {
+    border-radius: 16px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .ai-mega-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(440px, 50%);
+    gap: 28px;
+    padding: 26px 26px 22px;
+  }
+
+  .ai-showcase-frame {
+    border-radius: 20px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .ai-mega-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(540px, 52%);
+    gap: 32px;
+    padding: 30px 30px 26px;
+  }
+}
+
+/* Shared Services and AI Solutions mega menus. Unlayered so panel size stays equal. */
+.mega-panel {
+  display: none;
+}
+
+.mega-rail-item.is-active .mega-rail-item span,
+.mega-rail-item.is-active span {
+  color: #1d4ed8;
+}
+
+@media (min-width: 1024px) {
+  .mega-panel {
+    display: grid;
+    grid-template-columns: 188px minmax(0, 1fr) 280px;
+    align-items: stretch;
+    min-height: 448px;
+    overflow: hidden;
+    border-radius: 16px;
+  }
+
+  .mega-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 18px 12px;
+    background: #f8fafc;
+    border-right: 1px solid #eef2f7;
+  }
+
+  .mega-rail-label {
+    margin: 0 8px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #64748b;
+  }
+
+  .mega-rail-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 42px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #334155;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .mega-rail-item span {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .mega-rail-item:hover,
+  .mega-rail-item:focus-visible,
+  .mega-rail-item.is-active {
+    background: #eff6ff;
+    color: #1d4ed8;
+  }
+
+  .mega-rail-item:focus-visible {
+    outline: 2px solid #93c5fd;
+    outline-offset: 1px;
+  }
+
+  .mega-panel-main {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding: 20px 18px 16px;
+  }
+
+  .mega-panel-heading {
+    margin: 0 0 14px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #0f172a;
+  }
+
+  .mega-panel-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+    gap: 6px 12px;
+    flex: 1 1 auto;
+  }
+
+  .mega-panel-link {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+    padding: 8px 8px;
+    border-radius: 10px;
+    color: #334155;
+  }
+
+  .mega-panel-link:hover,
+  .mega-panel-link:focus-visible {
+    background: #f8fafc;
+    color: #1d4ed8;
+  }
+
+  .mega-panel-link-copy {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .mega-panel-link-name {
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #0f172a;
+  }
+
+  .mega-panel-link:hover .mega-panel-link-name,
+  .mega-panel-link:focus-visible .mega-panel-link-name {
+    color: #1d4ed8;
+  }
+
+  .mega-panel-link-desc {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #64748b;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .mega-panel-viewall {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #2563eb;
+  }
+
+  .mega-panel-viewall:hover,
+  .mega-panel-viewall:focus-visible {
+    color: #1d4ed8;
+  }
+
+  .mega-panel-media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 16px 16px 16px 8px;
+    border-left: 1px solid #eef2f7;
+    background: #fbfdff;
+  }
+
+  .mega-panel-media .services-showcase,
+  .mega-panel-media .ai-showcase {
+    display: block;
+    width: 100%;
+  }
+
+  .mega-panel-media .services-showcase {
+    width: 156px;
+  }
+
+  .mega-panel-media .ai-showcase {
+    width: 100%;
+  }
+
+  .mega-panel-media .ai-showcase-caption,
+  .mega-panel-media .services-showcase-caption {
+    padding-top: 8px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .mega-panel {
+    grid-template-columns: 236px minmax(0, 1fr) 420px;
+    min-height: 492px;
+  }
+
+  .mega-rail {
+    padding: 22px 14px;
+  }
+
+  .mega-rail-item span {
+    font-size: 14px;
+  }
+
+  .mega-panel-main {
+    padding: 24px 22px 20px;
+  }
+
+  .mega-panel-heading {
+    margin-bottom: 16px;
+    font-size: 13px;
+  }
+
+  .mega-panel-grid {
+    gap: 8px 16px;
+  }
+
+  .mega-panel-link-name {
+    font-size: 14.5px;
+  }
+
+  .mega-panel-link-desc {
+    font-size: 12.5px;
+  }
+
+  .mega-panel-media {
+    padding: 20px 20px 20px 12px;
+  }
+
+  .mega-panel-media .services-showcase {
+    width: 188px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .mega-panel {
+    grid-template-columns: 228px minmax(0, 1fr) 480px;
+    min-height: 520px;
+  }
+
+  .mega-panel-media .services-showcase {
+    width: 204px;
+  }
+}
+
+/* Keep the AI film at its original column size. The panel follows the links and film instead of the taller Services height. */
+@media (min-width: 1024px) {
+  .mega-panel-ai {
+    min-height: 0;
   }
 }
