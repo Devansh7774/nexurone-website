@@ -1077,3 +1077,383 @@
     }
   }
 }
+
+.hero-stats-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.45);
+  padding: 0.7rem;
+  box-shadow: 0 16px 48px rgba(15, 23, 42, 0.12);
+  backdrop-filter: blur(18px);
+}
+
+.hero-stat-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  margin: 0;
+  padding: 0.15rem 0;
+  list-style: none;
+}
+
+.hero-stat-item {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0.4rem;
+  padding: 0.35rem 0.4rem;
+}
+
+.hero-stat-item + .hero-stat-item {
+  border-left: 1px solid rgba(148, 163, 184, 0.55);
+}
+
+.hero-stat-icon {
+  width: 1.35rem;
+  height: 1.35rem;
+  flex-shrink: 0;
+  color: #0072ff;
+}
+
+.hero-stat-copy {
+  min-width: 0;
+}
+
+.hero-stat-value {
+  margin: 0;
+  color: #0b1220;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-stat-label {
+  margin: 0.28rem 0 0;
+  color: #475569;
+  font-size: 0.64rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.hero-review-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 0.65rem 0.75rem;
+  border-radius: 16px;
+  background: rgba(11, 18, 32, 0.78);
+  padding: 0.7rem 0.8rem;
+  color: #fff;
+}
+
+.hero-review-badge {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  border-radius: 12px;
+  padding: 0.15rem 0.1rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.hero-review-badge:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.hero-review-logo {
+  display: block;
+  width: auto;
+  height: 16px;
+}
+
+.hero-review-logo-google {
+  height: 18px;
+}
+
+.hero-review-meta {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.45rem;
+}
+
+.hero-review-score {
+  min-width: 2.5rem;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.hero-review-stars {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.hero-review-star {
+  width: 0.7rem;
+  height: 0.7rem;
+}
+
+.hero-review-fallback {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.hero-review-divider {
+  display: none;
+}
+
+.hero-verified-badge {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.hero-verified-icon {
+  display: inline-flex;
+  width: 1.15rem;
+  height: 1.15rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #0072ff;
+}
+
+.hero-verified-icon svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .hero-stats-bar {
+    gap: 0.85rem;
+    border-radius: 28px;
+    padding: 0.85rem;
+  }
+
+  .hero-stat-list {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+  }
+
+  .hero-stat-item {
+    flex: 0 0 auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.45rem 1.15rem;
+  }
+
+  .hero-stat-icon {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+
+  .hero-stat-value {
+    font-size: 1.25rem;
+  }
+
+  .hero-stat-label {
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .hero-review-panel {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 1rem;
+    border-radius: 20px;
+    padding: 0.75rem 1rem;
+  }
+
+  .hero-review-badge {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .hero-review-logo {
+    height: 18px;
+  }
+
+  .hero-review-logo-google {
+    height: 20px;
+  }
+
+  .hero-review-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.28rem;
+  }
+
+  .hero-review-score {
+    font-size: 0.9rem;
+  }
+
+  .hero-review-star {
+    width: 0.78rem;
+    height: 0.78rem;
+  }
+
+  .hero-review-divider {
+    display: block;
+    width: 1px;
+    height: 2.1rem;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .hero-verified-badge {
+    grid-column: auto;
+    justify-content: flex-start;
+    white-space: nowrap;
+    font-size: 0.875rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero-stats-bar {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.35rem;
+    padding: 0.75rem 0.85rem 0.75rem 0.6rem;
+  }
+
+  .hero-stat-list {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .hero-stat-item {
+    gap: 0.7rem;
+    padding: 0.4rem 1rem;
+  }
+
+  .hero-review-panel {
+    flex: 0 0 auto;
+    gap: 1.15rem;
+    padding: 0.72rem 1.15rem;
+  }
+
+  .hero-review-badge {
+    gap: 0.8rem;
+  }
+
+  .hero-review-logo {
+    height: 19px;
+  }
+
+  .hero-review-logo-google {
+    height: 21px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .hero-stat-item {
+    padding-inline: 1.35rem;
+  }
+
+  .hero-stat-value {
+    font-size: 1.35rem;
+  }
+
+  .hero-review-panel {
+    gap: 1.2rem;
+    padding-inline: 1.2rem;
+  }
+
+  .hero-review-logo {
+    height: 20px;
+  }
+
+  .hero-review-logo-google {
+    height: 22px;
+  }
+}
+
+@media (max-width: 359px) {
+  .hero-stat-item {
+    padding-inline: 0.28rem;
+  }
+
+  .hero-stat-label {
+    font-size: 0.62rem;
+    white-space: normal;
+  }
+
+  .hero-review-star {
+    width: 0.62rem;
+    height: 0.62rem;
+  }
+
+  .hero-stats-wrap {
+    padding-right: 5.35rem;
+  }
+}
+
+@media (max-width: 767px) and (max-height: 700px) {
+  .home-hero {
+    min-height: 0;
+  }
+
+  .home-hero h1 {
+    margin-top: 0.65rem;
+    font-size: 26px;
+  }
+
+  .home-hero h1 + p {
+    margin-top: 0.65rem;
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
+
+  .home-hero h1 + p + div {
+    margin-top: 0.85rem;
+    gap: 0.5rem;
+  }
+
+  .home-hero h1 + p + div a {
+    min-height: 44px;
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+  }
+
+  .hero-stats-wrap {
+    padding-bottom: 5.85rem;
+  }
+
+  .hero-stats-bar {
+    gap: 0.4rem;
+    padding: 0.45rem;
+  }
+
+  .hero-stat-item {
+    padding-block: 0.15rem;
+  }
+
+  .hero-review-panel {
+    gap: 0.45rem 0.55rem;
+    padding: 0.5rem 0.6rem;
+  }
+}

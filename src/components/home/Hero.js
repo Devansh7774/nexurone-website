@@ -13,7 +13,7 @@ export default async function Hero() {
   return (
     <section
       data-no-scroll-reveal
-      className="relative isolate flex min-h-[100svh] w-full flex-col overflow-hidden -mt-[4.25rem] pt-[4.25rem] sm:-mt-20 sm:pt-20 lg:-mt-[5.5rem] lg:pt-[5.5rem] xl:-mt-[5.75rem] xl:pt-[5.75rem] 2xl:-mt-24 2xl:pt-24"
+      className="home-hero relative isolate flex min-h-[100svh] w-full flex-col overflow-hidden -mt-[4.25rem] pt-[4.25rem] sm:-mt-20 sm:pt-20 lg:-mt-[5.5rem] lg:pt-[5.5rem] xl:-mt-[5.75rem] xl:pt-[5.75rem] 2xl:-mt-24 2xl:pt-24"
     >
       <Image
         src={HERO_IMAGE}
@@ -64,7 +64,7 @@ export default async function Hero() {
         </div>
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-[1680px] px-3 pb-24 sm:px-5 sm:pb-24 lg:px-8 lg:pb-8 lg:pr-20 xl:px-10 xl:pr-20 2xl:px-12 2xl:pr-20">
+      <div className="hero-stats-wrap relative z-10 mx-auto w-full max-w-[1680px] px-3 pb-24 sm:px-5 sm:pb-24 lg:px-8 lg:pb-10 lg:pr-24 xl:px-10 xl:pr-28 2xl:px-12 2xl:pr-28">
         <HeroStatsBar reviews={reviews} />
       </div>
     </section>
