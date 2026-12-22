@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import SmoothCollapse from '@/components/ui/SmoothCollapse';
 import FillHoverLink from '@/components/ui/FillHoverLink';
+import IndustriesOrbit from '@/components/layouts/IndustriesOrbit';
 import {
   Monitor, ChevronDown, ChevronRight,
   BookOpen, Briefcase, Users,
@@ -236,9 +237,52 @@ const industryMenu = getIndustryNavItems().map((item) => ({
   ...(INDUSTRY_MENU_META[item.href] ?? INDUSTRY_MENU_FALLBACK),
 }));
 
-const industryMenuColumns = [
-  industryMenu.slice(0, Math.ceil(industryMenu.length / 2)),
-  industryMenu.slice(Math.ceil(industryMenu.length / 2)),
+function industryMenuItem(href) {
+  const industry = industryMenu.find((item) => item.href === href);
+  return {
+    name: industry.name,
+    href: industry.href,
+    icon: industry.icon,
+    description: industry.blurb,
+  };
+}
+
+const industryMenuGroups = [
+  {
+    id: 'care',
+    title: 'Care & Learning',
+    icon: Stethoscope,
+    items: [
+      '/industry/healthcare',
+      '/industry/education',
+      '/industry/fitness',
+      '/industry/sports',
+    ].map(industryMenuItem),
+  },
+  {
+    id: 'commerce',
+    title: 'Commerce',
+    icon: Store,
+    items: [
+      '/industry/retail-ecommerce',
+      '/industry/apparel-fashion',
+      '/industry/travel-hospitality',
+      '/industry/media-entertainment',
+    ].map(industryMenuItem),
+  },
+  {
+    id: 'business',
+    title: 'Business',
+    icon: WalletCards,
+    items: [
+      '/industry/banking-finance',
+      '/industry/insurance',
+      '/industry/real-estate',
+      '/industry/design-architecture',
+      '/industry/automotive',
+      '/industry/logistics',
+    ].map(industryMenuItem),
+  },
 ];
 
 function IndustryNavItem({ industry, active, onNavigate, compact = false }) {
@@ -505,6 +549,25 @@ function DynamicMegaMenu({
   );
 }
 
+function IndustriesShowcase({ active, onNavigate }) {
+  return (
+    <Link
+      href="/industry/healthcare"
+      className="industries-showcase"
+      aria-label="Explore industries"
+      onClick={onNavigate}
+    >
+      <span className="industries-showcase-frame">
+        <IndustriesOrbit active={active} />
+      </span>
+      <span className="industries-showcase-caption">
+        <span className="industries-showcase-kicker">Industries</span>
+        <span className="industries-showcase-copy">Explore industries</span>
+      </span>
+    </Link>
+  );
+}
+
 function AiSolutionsShowcase({ active, onNavigate }) {
   const videoRef = useRef(null);
 
@@ -569,11 +632,9 @@ function HeaderInner() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [mobileOpenSection, setMobileOpenSection] = useState(null);
   const [openMenu, setOpenMenu] = useState(null);
-  const [industryPanelAlign, setIndustryPanelAlign] = useState('left');
   const closeTimerRef = useRef(null);
   const scrolledRef = useRef(false);
   const resizeTimerRef = useRef(null);
-  const industryTriggerRef = useRef(null);
 
   const SCROLL_SHRINK = 32;
   const SCROLL_EXPAND = 12;
@@ -648,28 +709,6 @@ function HeaderInner() {
   useEffect(() => () => {
     if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
   }, []);
-
-  // Prefer left-aligned under the trigger (like AI Solution); flip to right only if it would overflow.
-  useLayoutEffect(() => {
-    if (openMenu !== 'industry') {
-      setIndustryPanelAlign('left');
-      return undefined;
-    }
-
-    const updateAlign = () => {
-      const trigger = industryTriggerRef.current;
-      if (!trigger) return;
-      const rect = trigger.getBoundingClientRect();
-      const gutter = 16;
-      const panelWidth = Math.min(640, window.innerWidth - gutter * 2);
-      const fitsLeft = rect.left + panelWidth <= window.innerWidth - gutter;
-      setIndustryPanelAlign(fitsLeft ? 'left' : 'right');
-    };
-
-    updateAlign();
-    window.addEventListener('resize', updateAlign, { passive: true });
-    return () => window.removeEventListener('resize', updateAlign);
-  }, [openMenu]);
 
   useEffect(() => {
     if (!isMobileMenuOpen) return undefined;
@@ -757,14 +796,11 @@ function HeaderInner() {
 
               if (hasMenu) {
                 // Compact panels sit under their trigger; mega menus use the shared strip below.
-                const isNestedPanel =
-                  item.menu === 'resources' ||
-                  item.menu === 'industry';
+                const isNestedPanel = item.menu === 'resources';
 
                 return (
                   <div
                     key={item.name}
-                    ref={item.menu === 'industry' ? industryTriggerRef : undefined}
                     className={`flex h-full items-center ${isNestedPanel ? 'relative' : ''}`}
                     onMouseEnter={() => openDropdown(item.menu)}
                     onMouseLeave={scheduleCloseDropdown}
@@ -834,50 +870,6 @@ function HeaderInner() {
                       </div>
                     ) : null}
 
-                    {item.menu === 'industry' ? (
-                      <div
-                        className={`nav-dropdown-panel absolute top-full z-50 ${
-                          industryPanelAlign === 'right' ? 'right-0' : 'left-0'
-                        }`}
-                        data-open={openMenu === 'industry'}
-                      >
-                        <div className="pt-3">
-                          <div className="w-[min(640px,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-gray-100/90 bg-white shadow-[0_16px_48px_rgba(15,23,42,0.12)]">
-                            <div className="border-b border-gray-100 bg-gradient-to-r from-slate-50/90 to-white px-4 py-2.5">
-                              <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-gray-500">
-                                Industries we serve
-                              </p>
-                            </div>
-                            <div className="flex gap-1 p-2.5">
-                              {industryMenuColumns.map((column, columnIndex) => (
-                                <div
-                                  key={columnIndex === 0 ? 'industry-col-left' : 'industry-col-right'}
-                                  className={`flex min-w-0 flex-1 flex-col gap-0.5 ${
-                                    columnIndex === 1
-                                      ? 'border-l border-gray-100 pl-1.5'
-                                      : 'pr-1.5'
-                                  }`}
-                                >
-                                  {column.map((industry) => {
-                                    const isIndustryActive =
-                                      pathname === industry.href ||
-                                      pathname.startsWith(`${industry.href}/`);
-                                    return (
-                                      <IndustryNavItem
-                                        key={industry.href}
-                                        industry={industry}
-                                        active={isIndustryActive}
-                                        onNavigate={closeDropdown}
-                                      />
-                                    );
-                                  })}
-                                </div>
-                              ))}
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    ) : null}
                   </div>
                 );
               }
@@ -922,7 +914,7 @@ function HeaderInner() {
             </button>
           </div>
 
-          {/* Desktop mega menus (Services, AI Solutions, Hire): span pill width */}
+          {/* Desktop mega menus (Services, AI Solutions, Industries, Hire): span pill width */}
           <div
             className="absolute left-0 right-0 top-full z-50 hidden lg:block"
             onMouseEnter={() => openMenu && openDropdown(openMenu)}
@@ -969,6 +961,28 @@ function HeaderInner() {
                     onNavigate={closeDropdown}
                     showcase={<AiSolutionsShowcase active={openMenu === 'ai-solution'} onNavigate={closeDropdown} />}
                     panelClassName="mega-panel-ai"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Industries mega menu */}
+            <div
+              className="nav-dropdown-panel absolute left-0 right-0 top-0"
+              data-open={openMenu === 'industry'}
+            >
+              <div className="pt-3">
+                <div className="rounded-2xl border border-gray-100/90 bg-white shadow-[0_16px_48px_rgba(15,23,42,0.12)]">
+                  <DynamicMegaMenu
+                    menuId="industry"
+                    railLabel="Industries"
+                    groups={industryMenuGroups}
+                    viewAllHref="/industry/healthcare"
+                    viewAllLabel="Explore industries"
+                    active={openMenu === 'industry'}
+                    onNavigate={closeDropdown}
+                    showcase={<IndustriesShowcase active={openMenu === 'industry'} onNavigate={closeDropdown} />}
+                    panelClassName="mega-panel-industries"
                   />
                 </div>
               </div>
