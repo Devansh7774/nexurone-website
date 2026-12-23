@@ -14,7 +14,6 @@ import ServiceInquirySection from '@/components/services/ServiceInquirySection';
 import ServiceSectionHeader from '@/components/services/ServiceSectionHeader';
 import { SERVICE_SECTION, SERVICE_SHELL } from '@/components/services/servicePageLayout';
 import { AI_DEVELOPMENT_SERVICES } from '@/lib/aiDevelopmentServices';
-import { getServiceHeroImage } from '@/lib/serviceHeroImages';
 import { buildServiceJsonLd } from '@/lib/seoJsonLd';
 import AiDevelopmentFaqSection from '@/components/services/AiDevelopmentFaqSection';
 
@@ -77,7 +76,6 @@ const HUB_FAQS = [
 ];
 
 export default function AiServicesHubPage() {
-  const heroImage = getServiceHeroImage('ai-ml');
   const serviceSchema = buildServiceJsonLd({
     name: 'AI Development Services',
     description:
@@ -93,13 +91,17 @@ export default function AiServicesHubPage() {
       />
 
       <PageHero
-        image={heroImage}
+        image="/heroes/ai-services-hub.png"
         imageAlt="Nexuron AI development services for agents, SaaS, and software delivery"
-        imagePosition="object-right"
+        imagePosition="ai-hub-hero-art"
         title="AI Development Services"
         description="One hub for AI-assisted software, AI agents, generative SaaS products, AI mobile capabilities, and fixing AI-built apps. Built for startups and enterprises that need production outcomes, not demos."
         hireForm
         align="left"
+        bleedUnderHeader
+        tone="light"
+        wash="white"
+        textWidth="wide"
       />
 
       <section className={`${SERVICE_SECTION} bg-white`}>

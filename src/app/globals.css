@@ -2877,7 +2877,7 @@
   }
 }
 
-/* 3D design service hero: keep the title clear and the artwork on the right. Keep this compiled. */
+/* 3D design service hero: keep the title clear and the artwork on the right. Force CSS rebuild. */
 .three-d-hero-art {
   object-position: 16% 56%;
 }
@@ -2921,5 +2921,342 @@
 @media (min-width: 1440px) {
   .three-d-hero-art {
     object-position: 56% 56%;
+  }
+}
+
+/* AI Services Hub hero: keep the title clear and the artwork on the right. Keep this compiled. */
+.ai-hub-hero-art {
+  object-position: 16% 52%;
+}
+
+@media (min-width: 640px) {
+  .ai-hub-hero-art {
+    object-position: 6% 52%;
+  }
+}
+
+@media (min-width: 768px) {
+  .ai-hub-hero-art {
+    object-position: 24% 52%;
+  }
+}
+
+@media (min-width: 900px) {
+  .ai-hub-hero-art {
+    object-position: 36% 52%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ai-hub-hero-art {
+    object-position: 18% 52%;
+  }
+}
+
+@media (min-width: 1100px) {
+  .ai-hub-hero-art {
+    object-position: 26% 52%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .ai-hub-hero-art {
+    object-position: 46% 52%;
+  }
+}
+
+@media (min-width: 1440px) {
+  .ai-hub-hero-art {
+    object-position: 56% 52%;
+  }
+}
+
+/* AI-assisted delivery hero: keep the full conveyor and end cube in frame. */
+.ai-delivery-hero-art {
+  object-position: 100% 48%;
+}
+
+@media (min-width: 640px) {
+  .ai-delivery-hero-art {
+    object-position: 92% 48%;
+  }
+}
+
+@media (min-width: 768px) {
+  .ai-delivery-hero-art {
+    object-position: 96% 50%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ai-delivery-hero-art {
+    object-position: 100% 50%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .ai-delivery-hero-art {
+    object-position: 100% 50%;
+  }
+}
+
+/* AI agent hero: keep the full robot and floating icons in frame. Keep this compiled. */
+.ai-agent-hero-art {
+  object-position: 100% 50%;
+}
+
+@media (min-width: 640px) {
+  .ai-agent-hero-art {
+    object-position: 92% 50%;
+  }
+}
+
+@media (min-width: 768px) {
+  .ai-agent-hero-art {
+    object-position: 96% 50%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ai-agent-hero-art {
+    object-position: 100% 50%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .ai-agent-hero-art {
+    object-position: 100% 50%;
+  }
+}
+
+/* AI chatbot hero: keep the phone, robot, and chat bubbles in frame. Keep this compiled. */
+.ai-chatbot-hero-art {
+  object-position: 100% 50%;
+}
+
+@media (min-width: 640px) {
+  .ai-chatbot-hero-art {
+    object-position: 92% 50%;
+  }
+}
+
+@media (min-width: 768px) {
+  .ai-chatbot-hero-art {
+    object-position: 96% 50%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ai-chatbot-hero-art {
+    object-position: 100% 50%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .ai-chatbot-hero-art {
+    object-position: 100% 50%;
+  }
+}
+
+/* Fix AI-built apps hero: keep both robot arms and the platform in frame. Keep this compiled. */
+.fix-ai-hero-art {
+  object-position: 100% 52%;
+}
+
+@media (min-width: 640px) {
+  .fix-ai-hero-art {
+    object-position: 92% 52%;
+  }
+}
+
+@media (min-width: 768px) {
+  .fix-ai-hero-art {
+    object-position: 96% 50%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .fix-ai-hero-art {
+    object-position: 100% 50%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .fix-ai-hero-art {
+    object-position: 100% 50%;
+  }
+}
+
+/* LLM integration hero: keep the brain, pedestal, and side panels in frame. Rebuild CSS. */
+.llm-hero-art {
+  object-position: 100% 52%;
+}
+
+@media (min-width: 640px) {
+  .llm-hero-art {
+    object-position: 92% 52%;
+  }
+}
+
+@media (min-width: 768px) {
+  .llm-hero-art {
+    object-position: 96% 50%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .llm-hero-art {
+    object-position: 100% 50%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .llm-hero-art {
+    object-position: 100% 50%;
+  }
+}
+
+/* RAG knowledge bots hero: keep the database, documents, and robot in frame. Force CSS refresh. */
+.rag-hero-art {
+  object-position: 100% 52%;
+}
+
+@media (min-width: 640px) {
+  .rag-hero-art {
+    object-position: 92% 52%;
+  }
+}
+
+@media (min-width: 768px) {
+  .rag-hero-art {
+    object-position: 96% 50%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .rag-hero-art {
+    object-position: 100% 50%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .rag-hero-art {
+    object-position: 100% 50%;
+  }
+}
+
+/* AI workflow automation hero: keep the full connected tile row in frame. Force CSS refresh. */
+.workflow-hero-art {
+  object-position: 100% 52%;
+}
+
+@media (min-width: 640px) {
+  .workflow-hero-art {
+    object-position: 92% 52%;
+  }
+}
+
+@media (min-width: 768px) {
+  .workflow-hero-art {
+    object-position: 96% 50%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .workflow-hero-art {
+    object-position: 100% 50%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .workflow-hero-art {
+    object-position: 100% 50%;
+  }
+}
+
+/* Generative AI hero: keep the window, pedestal, and floating cards in frame. Force CSS refresh. */
+.generative-hero-art {
+  object-position: 100% 52%;
+}
+
+@media (min-width: 640px) {
+  .generative-hero-art {
+    object-position: 92% 52%;
+  }
+}
+
+@media (min-width: 768px) {
+  .generative-hero-art {
+    object-position: 96% 50%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .generative-hero-art {
+    object-position: 100% 50%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .generative-hero-art {
+    object-position: 100% 50%;
+  }
+}
+
+/* AI voice assistants hero: keep the speaker and microphone in frame. Force CSS refresh. */
+.voice-hero-art {
+  object-position: 100% 52%;
+}
+
+@media (min-width: 640px) {
+  .voice-hero-art {
+    object-position: 92% 52%;
+  }
+}
+
+@media (min-width: 768px) {
+  .voice-hero-art {
+    object-position: 96% 50%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .voice-hero-art {
+    object-position: 100% 50%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .voice-hero-art {
+    object-position: 100% 50%;
+  }
+}
+
+/* AI consulting hero: keep both people and the holographic panels in frame. Force CSS refresh. */
+.consulting-hero-art {
+  object-position: 100% 42%;
+}
+
+@media (min-width: 640px) {
+  .consulting-hero-art {
+    object-position: 92% 42%;
+  }
+}
+
+@media (min-width: 768px) {
+  .consulting-hero-art {
+    object-position: 96% 40%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .consulting-hero-art {
+    object-position: 100% 42%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .consulting-hero-art {
+    object-position: 100% 42%;
   }
 }

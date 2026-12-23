@@ -110,7 +110,29 @@ export default function AiDevelopmentServicePage({ slug }) {
   if (!service) return null;
 
   const PrimaryIcon = SLUG_ICONS[slug] ?? Sparkles;
-  const heroImage = getServiceHeroImage(slug) ?? getServiceHeroImage('ai-ml');
+  const customHero =
+    slug === 'ai-assisted-delivery'
+      ? { image: '/heroes/ai-assisted-delivery.png', imagePosition: 'ai-delivery-hero-art', wash: 'lavender' }
+      : slug === 'ai-agent'
+        ? { image: '/heroes/ai-agent.png', imagePosition: 'ai-agent-hero-art', wash: 'lavender' }
+        : slug === 'ai-chatbot'
+          ? { image: '/heroes/ai-chatbot.png', imagePosition: 'ai-chatbot-hero-art', wash: 'white' }
+          : slug === 'fix-ai-built-apps'
+            ? { image: '/heroes/fix-ai-built-apps.png', imagePosition: 'fix-ai-hero-art', wash: 'white' }
+            : slug === 'llm-integration'
+              ? { image: '/heroes/llm-integration.png', imagePosition: 'llm-hero-art', wash: 'lavender' }
+              : slug === 'rag-knowledge-bots'
+                ? { image: '/heroes/rag-knowledge-bots.png', imagePosition: 'rag-hero-art', wash: 'white' }
+                : slug === 'ai-workflow-automation'
+                  ? { image: '/heroes/ai-workflow-automation.png', imagePosition: 'workflow-hero-art', wash: 'white' }
+                  : slug === 'generative-ai'
+                    ? { image: '/heroes/generative-ai.png', imagePosition: 'generative-hero-art', wash: 'lavender' }
+                    : slug === 'ai-voice-assistants'
+                      ? { image: '/heroes/ai-voice-assistants.png', imagePosition: 'voice-hero-art', wash: 'white' }
+                      : slug === 'ai-consulting'
+                        ? { image: '/heroes/ai-consulting.png', imagePosition: 'consulting-hero-art', wash: 'white' }
+                        : null;
+  const heroImage = customHero?.image ?? getServiceHeroImage(slug) ?? getServiceHeroImage('ai-ml');
   const overviewImage = getServiceOverviewImage(slug) ?? getServiceOverviewImage('ai-ml');
 
   const overviewItems = service.overviewItems.map((item, index) => ({
@@ -141,11 +163,19 @@ export default function AiDevelopmentServicePage({ slug }) {
       <PageHero
         image={heroImage}
         imageAlt={`${service.heroTitle} illustration`}
-        imagePosition="object-right"
+        imagePosition={customHero?.imagePosition ?? 'object-right'}
         title={service.heroTitle}
         description={service.heroDescription}
         hireForm
         align="left"
+        {...(customHero
+          ? {
+              bleedUnderHeader: true,
+              tone: 'light',
+              wash: customHero.wash,
+              textWidth: 'wide',
+            }
+          : {})}
       />
 
       <ServiceOverview
