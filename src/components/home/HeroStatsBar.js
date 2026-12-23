@@ -181,14 +181,9 @@ export default function HeroStatsBar({ reviews }) {
           progress={progress}
         />
 
-        <span className="hero-review-divider hero-review-divider-verified" aria-hidden />
-
-        <p className="hero-verified-badge">
-          <span className="hero-verified-icon">
-            <Check aria-hidden />
-          </span>
-          Verified Reviews
-        </p>
+        <span className="hero-verified-badge" role="img" aria-label="Verified Reviews">
+          <Check aria-hidden />
+        </span>
       </div>
     </div>
   );

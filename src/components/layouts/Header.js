@@ -1036,7 +1036,11 @@ function HeaderInner() {
         {/* Mobile menu: rounded card below the pill */}
         <SmoothCollapse
           open={isMobileMenuOpen}
-          className="mt-2 overflow-hidden rounded-2xl border border-white/70 bg-white/95 shadow-[0_16px_48px_rgba(15,23,42,0.12)] backdrop-blur-xl lg:hidden"
+          className={`overflow-hidden rounded-2xl backdrop-blur-xl lg:hidden ${
+            isMobileMenuOpen
+              ? 'mt-2 border border-white/70 bg-white/95 shadow-[0_16px_48px_rgba(15,23,42,0.12)]'
+              : 'mt-0 border-0 bg-transparent shadow-none'
+          }`}
         >
           <nav
             id={MOBILE_NAV_ID}
