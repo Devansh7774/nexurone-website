@@ -22,9 +22,9 @@ import ServiceSolutionsGrid from '@/components/services/ServiceSolutionsGrid';
 import ServiceProcessSection from '@/components/services/ServiceProcessSection';
 import ServiceDifferentiators from '@/components/services/ServiceDifferentiators';
 import { serviceAuditMetadata } from '@/lib/auditMetadata';
-import { getServiceHeroImage, getServiceOverviewImage } from '@/lib/serviceHeroImages';
+import { getServiceOverviewImage } from '@/lib/serviceHeroImages';
 
-const HERO_IMAGE = getServiceHeroImage('dot-net');
+const HERO_IMAGE = '/heroes/dot-net.png';
 const OVERVIEW_IMAGE = getServiceOverviewImage('dot-net');
 
 const OVERVIEW_ITEMS = [
@@ -159,11 +159,15 @@ export default function DotNetPage() {
       <PageHero
         image={HERO_IMAGE}
         imageAlt=".NET development illustration with ASP.NET Core, C#, and enterprise solutions"
-        imagePosition="object-right"
+        imagePosition="dotnet-hero-art"
         title=".NET Development Company"
         description="Build secure, scalable enterprise applications with ASP.NET Core, C#, Entity Framework, and Azure, tailored for startups and enterprises."
         hireForm
         align="left"
+        bleedUnderHeader
+        tone="light"
+        wash="lavender"
+        textWidth="wide"
       />
 
       <ServiceOverview

@@ -22,9 +22,9 @@ import ServiceSolutionsGrid from '@/components/services/ServiceSolutionsGrid';
 import ServiceProcessSection from '@/components/services/ServiceProcessSection';
 import ServiceDifferentiators from '@/components/services/ServiceDifferentiators';
 import { serviceAuditMetadata } from '@/lib/auditMetadata';
-import { getServiceHeroImage, getServiceOverviewImage } from '@/lib/serviceHeroImages';
+import { getServiceOverviewImage } from '@/lib/serviceHeroImages';
 
-const HERO_IMAGE = getServiceHeroImage('laravel');
+const HERO_IMAGE = '/heroes/laravel.png';
 const OVERVIEW_IMAGE = getServiceOverviewImage('laravel');
 
 const OVERVIEW_ITEMS = [
@@ -159,11 +159,15 @@ export default function LaravelPage() {
       <PageHero
         image={HERO_IMAGE}
         imageAlt="Laravel development illustration with Eloquent ORM, Blade templating, and RESTful APIs"
-        imagePosition="object-right"
+        imagePosition="laravel-hero-art"
         title="Laravel Development Company"
         description="Build secure, scalable web applications with Laravel, Eloquent ORM, Blade templating, and RESTful APIs, tailored for startups and enterprises."
         hireForm
         align="left"
+        bleedUnderHeader
+        tone="light"
+        wash="lavender"
+        textWidth="wide"
       />
 
       <ServiceOverview

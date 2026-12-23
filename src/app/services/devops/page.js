@@ -22,9 +22,9 @@ import ServiceSolutionsGrid from '@/components/services/ServiceSolutionsGrid';
 import ServiceProcessSection from '@/components/services/ServiceProcessSection';
 import ServiceDifferentiators from '@/components/services/ServiceDifferentiators';
 import { serviceAuditMetadata } from '@/lib/auditMetadata';
-import { getServiceHeroImage, getServiceOverviewImage } from '@/lib/serviceHeroImages';
+import { getServiceOverviewImage } from '@/lib/serviceHeroImages';
 
-const HERO_IMAGE = getServiceHeroImage('devops');
+const HERO_IMAGE = '/heroes/devops.png';
 const OVERVIEW_IMAGE = getServiceOverviewImage('devops');
 
 const OVERVIEW_ITEMS = [
@@ -159,11 +159,15 @@ export default function DevOpsPage() {
       <PageHero
         image={HERO_IMAGE}
         imageAlt="DevOps services illustration with CI/CD, cloud infrastructure, and automation"
-        imagePosition="object-right"
+        imagePosition="devops-hero-art"
         title="DevOps Services"
         description="Accelerate software delivery with CI/CD pipelines, infrastructure as code, cloud automation, and 24/7 monitoring, tailored for startups and enterprises."
         hireForm
         align="left"
+        bleedUnderHeader
+        tone="light"
+        wash="lavender"
+        textWidth="wide"
       />
 
       <ServiceOverview

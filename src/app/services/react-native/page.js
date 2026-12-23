@@ -22,9 +22,9 @@ import ServiceSolutionsGrid from '@/components/services/ServiceSolutionsGrid';
 import ServiceProcessSection from '@/components/services/ServiceProcessSection';
 import ServiceDifferentiators from '@/components/services/ServiceDifferentiators';
 import { serviceAuditMetadata } from '@/lib/auditMetadata';
-import { getServiceHeroImage, getServiceOverviewImage } from '@/lib/serviceHeroImages';
+import { getServiceOverviewImage } from '@/lib/serviceHeroImages';
 
-const HERO_IMAGE = getServiceHeroImage('react-native');
+const HERO_IMAGE = '/heroes/react-native.png';
 const OVERVIEW_IMAGE = getServiceOverviewImage('react-native');
 
 const OVERVIEW_ITEMS = [
@@ -159,11 +159,15 @@ export default function ReactNativePage() {
       <PageHero
         image={HERO_IMAGE}
         imageAlt="React Native app development illustration with cross-platform iOS and Android support"
-        imagePosition="object-right"
+        imagePosition="react-native-hero-art"
         title="React Native App Development Company"
         description="Build powerful cross-platform mobile apps for iOS and Android with React Native: fast performance, code reusability, and native-like UX."
         hireForm
         align="left"
+        bleedUnderHeader
+        tone="light"
+        wash="lavender"
+        textWidth="wide"
       />
 
       <ServiceOverview

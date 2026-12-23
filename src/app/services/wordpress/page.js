@@ -22,9 +22,9 @@ import ServiceSolutionsGrid from '@/components/services/ServiceSolutionsGrid';
 import ServiceProcessSection from '@/components/services/ServiceProcessSection';
 import ServiceDifferentiators from '@/components/services/ServiceDifferentiators';
 import { serviceAuditMetadata } from '@/lib/auditMetadata';
-import { getServiceHeroImage, getServiceOverviewImage } from '@/lib/serviceHeroImages';
+import { getServiceOverviewImage } from '@/lib/serviceHeroImages';
 
-const HERO_IMAGE = getServiceHeroImage('wordpress');
+const HERO_IMAGE = '/heroes/wordpress.png';
 const OVERVIEW_IMAGE = getServiceOverviewImage('wordpress');
 
 const OVERVIEW_ITEMS = [
@@ -158,12 +158,16 @@ export default function WordPressPage() {
     <main>
       <PageHero
         image={HERO_IMAGE}
-        imageAlt="WordPress development illustration with themes, plugins, SEO, and customization"
-        imagePosition="object-right"
+        imageAlt="WordPress development illustration with WooCommerce, themes, plugins, and secure hosting"
+        imagePosition="wordpress-hero-art"
         title="WordPress Development Company"
         description="Build scalable, SEO-friendly WordPress websites with custom themes, plugins, and enterprise solutions, tailored for startups and enterprises."
         hireForm
         align="left"
+        bleedUnderHeader
+        tone="light"
+        wash="lavender"
+        textWidth="wide"
       />
 
       <ServiceOverview

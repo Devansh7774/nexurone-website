@@ -22,9 +22,9 @@ import ServiceSolutionsGrid from '@/components/services/ServiceSolutionsGrid';
 import ServiceProcessSection from '@/components/services/ServiceProcessSection';
 import ServiceDifferentiators from '@/components/services/ServiceDifferentiators';
 import { serviceAuditMetadata } from '@/lib/auditMetadata';
-import { getServiceHeroImage, getServiceOverviewImage } from '@/lib/serviceHeroImages';
+import { getServiceOverviewImage } from '@/lib/serviceHeroImages';
 
-const HERO_IMAGE = getServiceHeroImage('iot');
+const HERO_IMAGE = '/heroes/iot.png';
 const OVERVIEW_IMAGE = getServiceOverviewImage('iot');
 
 const OVERVIEW_ITEMS = [
@@ -159,11 +159,15 @@ export default function IotDevelopmentPage() {
       <PageHero
         image={HERO_IMAGE}
         imageAlt="IoT development illustration with connected smart devices and cloud integration"
-        imagePosition="object-right"
+        imagePosition="iot-hero-art"
         title="IoT Development Company"
         description="Build secure, scalable IoT solutions connecting smart devices, sensors, and cloud platforms, for smart homes, industry, and enterprises."
         hireForm
         align="left"
+        bleedUnderHeader
+        tone="light"
+        wash="lavender"
+        textWidth="wide"
       />
 
       <ServiceOverview

@@ -22,9 +22,9 @@ import ServiceSolutionsGrid from '@/components/services/ServiceSolutionsGrid';
 import ServiceProcessSection from '@/components/services/ServiceProcessSection';
 import ServiceDifferentiators from '@/components/services/ServiceDifferentiators';
 import { serviceAuditMetadata } from '@/lib/auditMetadata';
-import { getServiceHeroImage, getServiceOverviewImage } from '@/lib/serviceHeroImages';
+import { getServiceOverviewImage } from '@/lib/serviceHeroImages';
 
-const HERO_IMAGE = getServiceHeroImage('android');
+const HERO_IMAGE = '/heroes/android.png';
 const OVERVIEW_IMAGE = getServiceOverviewImage('android');
 
 const OVERVIEW_ITEMS = [
@@ -159,11 +159,14 @@ export default function AndroidPage() {
       <PageHero
         image={HERO_IMAGE}
         imageAlt="Android app development illustration with Kotlin, UI/UX, and Google Play deployment"
-        imagePosition="object-right"
+        imagePosition="android-hero-art"
         title="Android App Development Company"
         description="Build powerful, scalable Android applications with Kotlin, Java, and modern Android frameworks, tailored for startups and enterprises."
         hireForm
         align="left"
+        bleedUnderHeader
+        tone="light"
+        textWidth="wide"
       />
 
       <ServiceOverview

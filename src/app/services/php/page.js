@@ -22,9 +22,9 @@ import ServiceSolutionsGrid from '@/components/services/ServiceSolutionsGrid';
 import ServiceProcessSection from '@/components/services/ServiceProcessSection';
 import ServiceDifferentiators from '@/components/services/ServiceDifferentiators';
 import { serviceAuditMetadata } from '@/lib/auditMetadata';
-import { getServiceHeroImage, getServiceOverviewImage } from '@/lib/serviceHeroImages';
+import { getServiceOverviewImage } from '@/lib/serviceHeroImages';
 
-const HERO_IMAGE = getServiceHeroImage('php');
+const HERO_IMAGE = '/heroes/php.png';
 const OVERVIEW_IMAGE = getServiceOverviewImage('php');
 
 const OVERVIEW_ITEMS = [
@@ -159,11 +159,15 @@ export default function PhpPage() {
       <PageHero
         image={HERO_IMAGE}
         imageAlt="PHP web development illustration with MySQL, secure coding, and custom solutions"
-        imagePosition="object-right"
+        imagePosition="php-hero-art"
         title="PHP Development Company"
         description="Build secure, scalable web applications with PHP, MySQL, and modern frameworks, tailored for startups and enterprises."
         hireForm
         align="left"
+        bleedUnderHeader
+        tone="light"
+        wash="lavender"
+        textWidth="wide"
       />
 
       <ServiceOverview

@@ -22,9 +22,9 @@ import ServiceSolutionsGrid from '@/components/services/ServiceSolutionsGrid';
 import ServiceProcessSection from '@/components/services/ServiceProcessSection';
 import ServiceDifferentiators from '@/components/services/ServiceDifferentiators';
 import { serviceAuditMetadata } from '@/lib/auditMetadata';
-import { getServiceHeroImage, getServiceOverviewImage } from '@/lib/serviceHeroImages';
+import { getServiceOverviewImage } from '@/lib/serviceHeroImages';
 
-const HERO_IMAGE = getServiceHeroImage('ui-ux');
+const HERO_IMAGE = '/heroes/ui-ux.png';
 const OVERVIEW_IMAGE = getServiceOverviewImage('ui-ux');
 
 const OVERVIEW_ITEMS = [
@@ -159,11 +159,15 @@ export default function UiUxPage() {
       <PageHero
         image={HERO_IMAGE}
         imageAlt="UI/UX design illustration with wireframes, prototypes, and mobile interface design"
-        imagePosition="object-right"
+        imagePosition="uiux-hero-art"
         title="UI/UX Design Services"
         description="Craft intuitive, conversion-focused interfaces with user research, wireframing, prototyping, and responsive design, for web and mobile."
         hireForm
         align="left"
+        bleedUnderHeader
+        tone="light"
+        wash="lavender"
+        textWidth="wide"
       />
 
       <ServiceOverview

@@ -2242,3 +2242,684 @@
     animation: none;
   }
 }
+
+/* Laravel service hero: keep the quiet left for copy and the devices on the right. */
+.laravel-hero-art {
+  object-position: 26% 55%;
+}
+
+@media (min-width: 640px) {
+  .laravel-hero-art {
+    object-position: 40% 56%;
+  }
+}
+
+@media (min-width: 768px) {
+  .laravel-hero-art {
+    object-position: 48% 56%;
+  }
+}
+
+@media (min-width: 900px) {
+  .laravel-hero-art {
+    object-position: 55% 56%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .laravel-hero-art {
+    object-position: 64% 58%;
+  }
+}
+
+@media (min-width: 1100px) {
+  .laravel-hero-art {
+    object-position: 72% 58%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .laravel-hero-art {
+    object-position: 100% 58%;
+  }
+}
+
+/* PHP service hero: keep the quiet left for copy and the devices on the right. */
+.php-hero-art {
+  object-position: 20% 54%;
+}
+
+@media (min-width: 640px) {
+  .php-hero-art {
+    object-position: 6% 54%;
+  }
+}
+
+@media (min-width: 768px) {
+  .php-hero-art {
+    object-position: 42% 55%;
+  }
+}
+
+@media (min-width: 900px) {
+  .php-hero-art {
+    object-position: 62% 56%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .php-hero-art {
+    object-position: 36% 56%;
+  }
+}
+
+@media (min-width: 1100px) {
+  .php-hero-art {
+    object-position: 40% 56%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .php-hero-art {
+    object-position: 64% 56%;
+  }
+}
+
+@media (min-width: 1440px) {
+  .php-hero-art {
+    object-position: 72% 56%;
+  }
+}
+
+/* .NET service hero: keep the quiet left for copy and the devices on the right. */
+.dotnet-hero-art {
+  object-position: 18% 58%;
+}
+
+@media (min-width: 640px) {
+  .dotnet-hero-art {
+    object-position: 16% 54%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .dotnet-hero-art {
+    object-position: 36% 58%;
+  }
+}
+
+@media (min-width: 1100px) {
+  .dotnet-hero-art {
+    object-position: 48% 58%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .dotnet-hero-art {
+    object-position: 62% 58%;
+  }
+}
+
+/* WordPress service hero: keep the long title clear and the devices on the right. */
+.wordpress-hero-art {
+  object-position: 16% 56%;
+}
+
+@media (min-width: 640px) {
+  .wordpress-hero-art {
+    object-position: 8% 56%;
+  }
+}
+
+@media (min-width: 768px) {
+  .wordpress-hero-art {
+    object-position: 28% 56%;
+  }
+}
+
+@media (min-width: 900px) {
+  .wordpress-hero-art {
+    object-position: 40% 56%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .wordpress-hero-art {
+    object-position: 22% 56%;
+  }
+}
+
+@media (min-width: 1100px) {
+  .wordpress-hero-art {
+    object-position: 28% 56%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .wordpress-hero-art {
+    object-position: 48% 56%;
+  }
+}
+
+@media (min-width: 1440px) {
+  .wordpress-hero-art {
+    object-position: 62% 56%;
+  }
+}
+
+/* Frontend service hero: keep the long title clear and the devices on the right. Keep this block compiled. */
+.frontend-hero-art {
+  object-position: 18% 56%;
+}
+
+@media (min-width: 640px) {
+  .frontend-hero-art {
+    object-position: 8% 56%;
+  }
+}
+
+@media (min-width: 768px) {
+  .frontend-hero-art {
+    object-position: 28% 56%;
+  }
+}
+
+@media (min-width: 900px) {
+  .frontend-hero-art {
+    object-position: 42% 56%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .frontend-hero-art {
+    object-position: 24% 56%;
+  }
+}
+
+@media (min-width: 1100px) {
+  .frontend-hero-art {
+    object-position: 32% 56%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .frontend-hero-art {
+    object-position: 52% 56%;
+  }
+}
+
+@media (min-width: 1440px) {
+  .frontend-hero-art {
+    object-position: 64% 56%;
+  }
+}
+
+/* Flutter service hero: keep the long title clear and the devices on the right. */
+.flutter-hero-art {
+  object-position: 18% 56%;
+}
+
+@media (min-width: 640px) {
+  .flutter-hero-art {
+    object-position: 8% 56%;
+  }
+}
+
+@media (min-width: 768px) {
+  .flutter-hero-art {
+    object-position: 28% 56%;
+  }
+}
+
+@media (min-width: 900px) {
+  .flutter-hero-art {
+    object-position: 42% 56%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .flutter-hero-art {
+    object-position: 24% 56%;
+  }
+}
+
+@media (min-width: 1100px) {
+  .flutter-hero-art {
+    object-position: 32% 56%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .flutter-hero-art {
+    object-position: 52% 56%;
+  }
+}
+
+@media (min-width: 1440px) {
+  .flutter-hero-art {
+    object-position: 64% 56%;
+  }
+}
+
+/* React Native service hero: keep the long title clear and the devices on the right. */
+.react-native-hero-art {
+  object-position: 16% 56%;
+}
+
+@media (min-width: 640px) {
+  .react-native-hero-art {
+    object-position: 6% 56%;
+  }
+}
+
+@media (min-width: 768px) {
+  .react-native-hero-art {
+    object-position: 24% 56%;
+  }
+}
+
+@media (min-width: 900px) {
+  .react-native-hero-art {
+    object-position: 36% 56%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .react-native-hero-art {
+    object-position: 18% 56%;
+  }
+}
+
+@media (min-width: 1100px) {
+  .react-native-hero-art {
+    object-position: 26% 56%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .react-native-hero-art {
+    object-position: 46% 56%;
+  }
+}
+
+@media (min-width: 1440px) {
+  .react-native-hero-art {
+    object-position: 58% 56%;
+  }
+}
+
+/* Android service hero: keep the long title clear and the devices on the right. */
+.android-hero-art {
+  object-position: 16% 56%;
+}
+
+@media (min-width: 640px) {
+  .android-hero-art {
+    object-position: 6% 56%;
+  }
+}
+
+@media (min-width: 768px) {
+  .android-hero-art {
+    object-position: 24% 56%;
+  }
+}
+
+@media (min-width: 900px) {
+  .android-hero-art {
+    object-position: 36% 56%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .android-hero-art {
+    object-position: 18% 56%;
+  }
+}
+
+@media (min-width: 1100px) {
+  .android-hero-art {
+    object-position: 26% 56%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .android-hero-art {
+    object-position: 46% 56%;
+  }
+}
+
+@media (min-width: 1440px) {
+  .android-hero-art {
+    object-position: 58% 56%;
+  }
+}
+
+/* iOS service hero: keep the title clear and the devices on the right. Keep this block compiled. */
+.ios-hero-art {
+  object-position: 16% 56%;
+}
+
+@media (min-width: 640px) {
+  .ios-hero-art {
+    object-position: 6% 56%;
+  }
+}
+
+@media (min-width: 768px) {
+  .ios-hero-art {
+    object-position: 28% 56%;
+  }
+}
+
+@media (min-width: 900px) {
+  .ios-hero-art {
+    object-position: 42% 56%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ios-hero-art {
+    object-position: 22% 56%;
+  }
+}
+
+@media (min-width: 1100px) {
+  .ios-hero-art {
+    object-position: 32% 56%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .ios-hero-art {
+    object-position: 52% 56%;
+  }
+}
+
+@media (min-width: 1440px) {
+  .ios-hero-art {
+    object-position: 64% 56%;
+  }
+}
+
+/* IoT service hero: keep the title clear and the devices on the right. Keep this block compiled. */
+.iot-hero-art {
+  object-position: 16% 56%;
+}
+
+@media (min-width: 640px) {
+  .iot-hero-art {
+    object-position: 6% 56%;
+  }
+}
+
+@media (min-width: 768px) {
+  .iot-hero-art {
+    object-position: 28% 56%;
+  }
+}
+
+@media (min-width: 900px) {
+  .iot-hero-art {
+    object-position: 42% 56%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .iot-hero-art {
+    object-position: 22% 56%;
+  }
+}
+
+@media (min-width: 1100px) {
+  .iot-hero-art {
+    object-position: 32% 56%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .iot-hero-art {
+    object-position: 52% 56%;
+  }
+}
+
+@media (min-width: 1440px) {
+  .iot-hero-art {
+    object-position: 64% 56%;
+  }
+}
+
+/* DevOps service hero: keep the title clear and the devices on the right. Keep this block compiled. */
+.devops-hero-art {
+  object-position: 16% 56%;
+}
+
+@media (min-width: 640px) {
+  .devops-hero-art {
+    object-position: 6% 56%;
+  }
+}
+
+@media (min-width: 768px) {
+  .devops-hero-art {
+    object-position: 28% 56%;
+  }
+}
+
+@media (min-width: 900px) {
+  .devops-hero-art {
+    object-position: 42% 56%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .devops-hero-art {
+    object-position: 22% 56%;
+  }
+}
+
+@media (min-width: 1100px) {
+  .devops-hero-art {
+    object-position: 32% 56%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .devops-hero-art {
+    object-position: 52% 56%;
+  }
+}
+
+@media (min-width: 1440px) {
+  .devops-hero-art {
+    object-position: 64% 56%;
+  }
+}
+
+/* AI/ML service hero: keep the title clear and the artwork on the right. Keep this compiled. */
+.aiml-hero-art {
+  object-position: 16% 56%;
+}
+
+@media (min-width: 640px) {
+  .aiml-hero-art {
+    object-position: 6% 56%;
+  }
+}
+
+@media (min-width: 768px) {
+  .aiml-hero-art {
+    object-position: 28% 56%;
+  }
+}
+
+@media (min-width: 900px) {
+  .aiml-hero-art {
+    object-position: 42% 56%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .aiml-hero-art {
+    object-position: 22% 56%;
+  }
+}
+
+@media (min-width: 1100px) {
+  .aiml-hero-art {
+    object-position: 32% 56%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .aiml-hero-art {
+    object-position: 52% 56%;
+  }
+}
+
+@media (min-width: 1440px) {
+  .aiml-hero-art {
+    object-position: 64% 56%;
+  }
+}
+
+/* UI/UX service hero: keep the title clear and the artwork on the right. Keep this compiled. */
+.uiux-hero-art {
+  object-position: 16% 56%;
+}
+
+@media (min-width: 640px) {
+  .uiux-hero-art {
+    object-position: 6% 56%;
+  }
+}
+
+@media (min-width: 768px) {
+  .uiux-hero-art {
+    object-position: 28% 56%;
+  }
+}
+
+@media (min-width: 900px) {
+  .uiux-hero-art {
+    object-position: 42% 56%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .uiux-hero-art {
+    object-position: 22% 56%;
+  }
+}
+
+@media (min-width: 1100px) {
+  .uiux-hero-art {
+    object-position: 32% 56%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .uiux-hero-art {
+    object-position: 52% 56%;
+  }
+}
+
+@media (min-width: 1440px) {
+  .uiux-hero-art {
+    object-position: 64% 56%;
+  }
+}
+
+/* Graphic design service hero: keep the title clear and the artwork on the right. Keep this compiled. */
+.graphic-hero-art {
+  object-position: 16% 56%;
+}
+
+@media (min-width: 640px) {
+  .graphic-hero-art {
+    object-position: 6% 56%;
+  }
+}
+
+@media (min-width: 768px) {
+  .graphic-hero-art {
+    object-position: 28% 56%;
+  }
+}
+
+@media (min-width: 900px) {
+  .graphic-hero-art {
+    object-position: 42% 56%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .graphic-hero-art {
+    object-position: 22% 56%;
+  }
+}
+
+@media (min-width: 1100px) {
+  .graphic-hero-art {
+    object-position: 32% 56%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .graphic-hero-art {
+    object-position: 52% 56%;
+  }
+}
+
+@media (min-width: 1440px) {
+  .graphic-hero-art {
+    object-position: 64% 56%;
+  }
+}
+
+/* 3D design service hero: keep the title clear and the artwork on the right. Keep this compiled. */
+.three-d-hero-art {
+  object-position: 16% 56%;
+}
+
+@media (min-width: 640px) {
+  .three-d-hero-art {
+    object-position: 6% 56%;
+  }
+}
+
+@media (min-width: 768px) {
+  .three-d-hero-art {
+    object-position: 24% 56%;
+  }
+}
+
+@media (min-width: 900px) {
+  .three-d-hero-art {
+    object-position: 36% 56%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .three-d-hero-art {
+    object-position: 18% 56%;
+  }
+}
+
+@media (min-width: 1100px) {
+  .three-d-hero-art {
+    object-position: 26% 56%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .three-d-hero-art {
+    object-position: 46% 56%;
+  }
+}
+
+@media (min-width: 1440px) {
+  .three-d-hero-art {
+    object-position: 56% 56%;
+  }
+}

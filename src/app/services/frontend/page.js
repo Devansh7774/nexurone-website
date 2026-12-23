@@ -22,9 +22,9 @@ import ServiceSolutionsGrid from '@/components/services/ServiceSolutionsGrid';
 import ServiceProcessSection from '@/components/services/ServiceProcessSection';
 import ServiceDifferentiators from '@/components/services/ServiceDifferentiators';
 import { serviceAuditMetadata } from '@/lib/auditMetadata';
-import { getServiceHeroImage, getServiceOverviewImage } from '@/lib/serviceHeroImages';
+import { getServiceOverviewImage } from '@/lib/serviceHeroImages';
 
-const HERO_IMAGE = getServiceHeroImage('frontend');
+const HERO_IMAGE = '/heroes/frontend.png';
 const OVERVIEW_IMAGE = getServiceOverviewImage('frontend');
 
 const OVERVIEW_ITEMS = [
@@ -159,11 +159,15 @@ export default function FrontendPage() {
       <PageHero
         image={HERO_IMAGE}
         imageAlt="Frontend development illustration with React, TypeScript, responsive design, and clean code"
-        imagePosition="object-right"
+        imagePosition="frontend-hero-art"
         title="Frontend Development Company"
         description="Build fast, responsive, pixel-perfect interfaces with React, Angular, Vue.js, and TypeScript, tailored for startups and enterprises."
         hireForm
         align="left"
+        bleedUnderHeader
+        tone="light"
+        wash="lavender"
+        textWidth="wide"
       />
 
       <ServiceOverview

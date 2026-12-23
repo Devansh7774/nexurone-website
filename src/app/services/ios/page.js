@@ -22,9 +22,9 @@ import ServiceSolutionsGrid from '@/components/services/ServiceSolutionsGrid';
 import ServiceProcessSection from '@/components/services/ServiceProcessSection';
 import ServiceDifferentiators from '@/components/services/ServiceDifferentiators';
 import { serviceAuditMetadata } from '@/lib/auditMetadata';
-import { getServiceHeroImage, getServiceOverviewImage } from '@/lib/serviceHeroImages';
+import { getServiceOverviewImage } from '@/lib/serviceHeroImages';
 
-const HERO_IMAGE = getServiceHeroImage('ios');
+const HERO_IMAGE = '/heroes/ios.png';
 const OVERVIEW_IMAGE = getServiceOverviewImage('ios');
 
 const OVERVIEW_ITEMS = [
@@ -159,11 +159,15 @@ export default function IOSPage() {
       <PageHero
         image={HERO_IMAGE}
         imageAlt="iOS app development illustration with Swift, App Store, and Apple ecosystem"
-        imagePosition="object-right"
+        imagePosition="ios-hero-art"
         title="iOS App Development Company"
         description="Build high-performance iOS apps for iPhone, iPad, and Apple Watch with Swift, SwiftUI, and native Apple frameworks."
         hireForm
         align="left"
+        bleedUnderHeader
+        tone="light"
+        wash="lavender"
+        textWidth="wide"
       />
 
       <ServiceOverview

@@ -22,9 +22,9 @@ import ServiceSolutionsGrid from '@/components/services/ServiceSolutionsGrid';
 import ServiceProcessSection from '@/components/services/ServiceProcessSection';
 import ServiceDifferentiators from '@/components/services/ServiceDifferentiators';
 import { serviceAuditMetadata } from '@/lib/auditMetadata';
-import { getServiceHeroImage, getServiceOverviewImage } from '@/lib/serviceHeroImages';
+import { getServiceOverviewImage } from '@/lib/serviceHeroImages';
 
-const HERO_IMAGE = getServiceHeroImage('3d');
+const HERO_IMAGE = '/heroes/3d.png';
 const OVERVIEW_IMAGE = getServiceOverviewImage('3d');
 
 const OVERVIEW_ITEMS = [
@@ -159,11 +159,15 @@ export default function ThreeDDesignPage() {
       <PageHero
         image={HERO_IMAGE}
         imageAlt="3D design illustration with modeling software, 3D printing, and product visualization"
-        imagePosition="object-right"
+        imagePosition="three-d-hero-art"
         title="3D Design Services"
         description="Bring ideas to life with 3D modeling, rendering, animation, and AR/VR-ready visuals, for products, architecture, and immersive experiences."
         hireForm
         align="left"
+        bleedUnderHeader
+        tone="light"
+        wash="lavender"
+        textWidth="wide"
       />
 
       <ServiceOverview

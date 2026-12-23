@@ -22,9 +22,9 @@ import ServiceSolutionsGrid from '@/components/services/ServiceSolutionsGrid';
 import ServiceProcessSection from '@/components/services/ServiceProcessSection';
 import ServiceDifferentiators from '@/components/services/ServiceDifferentiators';
 import { serviceAuditMetadata } from '@/lib/auditMetadata';
-import { getServiceHeroImage, getServiceOverviewImage } from '@/lib/serviceHeroImages';
+import { getServiceOverviewImage } from '@/lib/serviceHeroImages';
 
-const HERO_IMAGE = getServiceHeroImage('graphic');
+const HERO_IMAGE = '/heroes/graphic.png';
 const OVERVIEW_IMAGE = getServiceOverviewImage('graphic');
 
 const OVERVIEW_ITEMS = [
@@ -159,11 +159,15 @@ export default function GraphicDesignPage() {
       <PageHero
         image={HERO_IMAGE}
         imageAlt="Graphic design illustration with branding, logos, color palettes, and creative tools"
-        imagePosition="object-right"
+        imagePosition="graphic-hero-art"
         title="Graphic Design Services"
         description="Craft visually stunning brand identities, marketing collateral, and digital creatives that inspire, engage, and communicate your story."
         hireForm
         align="left"
+        bleedUnderHeader
+        tone="light"
+        wash="lavender"
+        textWidth="wide"
       />
 
       <ServiceOverview

@@ -22,9 +22,9 @@ import ServiceSolutionsGrid from '@/components/services/ServiceSolutionsGrid';
 import ServiceProcessSection from '@/components/services/ServiceProcessSection';
 import ServiceDifferentiators from '@/components/services/ServiceDifferentiators';
 import { serviceAuditMetadata } from '@/lib/auditMetadata';
-import { getServiceHeroImage, getServiceOverviewImage } from '@/lib/serviceHeroImages';
+import { getServiceOverviewImage } from '@/lib/serviceHeroImages';
 
-const HERO_IMAGE = getServiceHeroImage('flutter');
+const HERO_IMAGE = '/heroes/flutter.png';
 const OVERVIEW_IMAGE = getServiceOverviewImage('flutter');
 
 const OVERVIEW_ITEMS = [
@@ -159,12 +159,15 @@ export default function FlutterPage() {
       <PageHero
         image={HERO_IMAGE}
         imageAlt="Flutter app development illustration with Dart, widgets, and cross-platform support"
-        // badge="Mobile Development"
-        imagePosition="object-right"
+        imagePosition="flutter-hero-art"
         title="Flutter App Development Services"
         description="We design and build cross-platform mobile apps for iOS and Android: one codebase, faster delivery, and a consistent experience your users expect."
         hireForm
         align="left"
+        bleedUnderHeader
+        tone="light"
+        wash="lavender"
+        textWidth="wide"
       />
 
       <ServiceOverview

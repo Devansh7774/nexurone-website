@@ -22,10 +22,10 @@ import ServiceSolutionsGrid from '@/components/services/ServiceSolutionsGrid';
 import ServiceProcessSection from '@/components/services/ServiceProcessSection';
 import ServiceDifferentiators from '@/components/services/ServiceDifferentiators';
 import { serviceAuditMetadata } from '@/lib/auditMetadata';
-import { getServiceHeroImage, getServiceOverviewImage } from '@/lib/serviceHeroImages';
+import { getServiceOverviewImage } from '@/lib/serviceHeroImages';
 import { buildServiceJsonLd } from '@/lib/seoJsonLd';
 
-const HERO_IMAGE = getServiceHeroImage('mean-mern');
+const HERO_IMAGE = '/heroes/mean-mern-stack.png';
 const OVERVIEW_IMAGE = getServiceOverviewImage('mean-mern');
 
 const OVERVIEW_ITEMS = [
@@ -172,11 +172,13 @@ export default function MeanMernPage() {
       <PageHero
         image={HERO_IMAGE}
         imageAlt="MEAN and MERN stack development illustration"
-        imagePosition="object-right"
+        imagePosition="object-[24%_55%] sm:object-[28%_52%] lg:object-[30%_64%]"
         title="SaaS & Custom Software Development"
         description="Build AI-ready SaaS products and custom software with MongoDB, Express, React or Angular, and Node.js. Designed for startups and enterprises that need scalable multi-tenant platforms."
         hireForm
         align="left"
+        bleedUnderHeader
+        tone="light"
       />
 
       <ServiceOverview

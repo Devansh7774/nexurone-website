@@ -22,10 +22,10 @@ import ServiceSolutionsGrid from '@/components/services/ServiceSolutionsGrid';
 import ServiceProcessSection from '@/components/services/ServiceProcessSection';
 import ServiceDifferentiators from '@/components/services/ServiceDifferentiators';
 import { serviceAuditMetadata } from '@/lib/auditMetadata';
-import { getServiceHeroImage, getServiceOverviewImage } from '@/lib/serviceHeroImages';
+import { getServiceOverviewImage } from '@/lib/serviceHeroImages';
 import { buildServiceJsonLd } from '@/lib/seoJsonLd';
 
-const HERO_IMAGE = getServiceHeroImage('ai-ml');
+const HERO_IMAGE = '/heroes/ai-ml.png';
 const OVERVIEW_IMAGE = getServiceOverviewImage('ai-ml');
 
 const OVERVIEW_ITEMS = [
@@ -172,11 +172,15 @@ export default function AiMlPage() {
       <PageHero
         image={HERO_IMAGE}
         imageAlt="AI and machine learning illustration with neural networks, data analytics, and automation"
-        imagePosition="object-right"
+        imagePosition="aiml-hero-art"
         title="AI Development Company"
         description="Custom AI development for predictive analytics, NLP, computer vision, LLM features, and intelligent automation. Built for startups and enterprises that need production-ready AI software."
         hireForm
         align="left"
+        bleedUnderHeader
+        tone="light"
+        wash="lavender"
+        textWidth="wide"
       />
 
       <ServiceOverview
