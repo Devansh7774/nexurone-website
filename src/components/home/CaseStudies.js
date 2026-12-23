@@ -82,65 +82,66 @@ export default function CaseStudies() {
             <SwiperSlide key={item.slug}>
               {({ isActive }) => (
                 <div
-                  className={`group relative w-full aspect-[4/3] md:aspect-[16/10] xl:aspect-[1.8/1] max-h-[550px] rounded-2xl overflow-hidden transition-all duration-700 ease-out border ${
+                  className={`group relative w-full overflow-hidden rounded-2xl transition-all duration-700 ease-out border max-md:aspect-auto md:aspect-[16/10] md:max-h-[550px] xl:aspect-[1.8/1] ${
                     isActive
                       ? "border-[#e5e7eb] shadow-[0_8px_30px_rgb(0,0,0,0.06)] bg-white scale-100 opacity-100 z-10 p-3 sm:p-4"
                       : "border-transparent bg-transparent scale-[0.92] opacity-50 z-0 p-0"
                   }`}
                 >
-                  <div className={`relative w-full min-h-[220px] h-full rounded-xl overflow-hidden ${isActive ? "bg-gray-100" : "bg-gray-100"}`}>
-                    <Image
-                      src={item.image}
-                      alt={item.title}
-                      fill
-                      className="object-cover transition-transform duration-1000 group-hover:scale-105"
-                      loading="lazy"
-                      sizes="(max-width: 640px) 92vw, (max-width: 1024px) 70vw, 50vw"
-                    />
+                  <div className="relative w-full overflow-hidden rounded-xl bg-gray-100 max-md:flex max-md:flex-col md:h-full md:min-h-[220px]">
+                    <div className="relative w-full max-md:h-[210px] md:absolute md:inset-0">
+                      <Image
+                        src={item.image}
+                        alt={item.title}
+                        fill
+                        className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                        loading="lazy"
+                        sizes="(max-width: 640px) 92vw, (max-width: 1024px) 70vw, 50vw"
+                      />
+                      {!isActive && (
+                        <div className="absolute inset-0 z-10 bg-[#000033] opacity-40 transition-opacity duration-700" />
+                      )}
+                    </div>
 
                     <div
-                      className={`absolute -left-[2px] -bottom-[2px] z-20 w-[95%] sm:w-[85%] md:w-[65%] lg:w-[55%] bg-white rounded-tr-2xl transition-all duration-700 delay-100 ${
+                      className={`z-20 bg-white transition-all duration-700 delay-100 max-md:relative max-md:w-full max-md:rounded-none md:absolute md:-bottom-[2px] md:-left-[2px] md:w-[65%] md:rounded-tr-2xl lg:w-[55%] ${
                         isActive
-                          ? "translate-y-0 opacity-100 p-6 pb-2 sm:p-8 sm:pb-4"
-                          : "translate-y-12 opacity-0 p-6"
+                          ? "translate-y-0 opacity-100 p-5 pb-4 sm:p-8 sm:pb-4"
+                          : "max-md:hidden md:translate-y-12 md:opacity-0 md:p-6"
                       }`}
                     >
                       <div
-                        className="absolute left-[2px] top-[-16px] h-4 w-4 z-30 transition-opacity duration-700 delay-100"
+                        className="absolute left-[2px] top-[-16px] z-30 hidden h-4 w-4 transition-opacity duration-700 delay-100 md:block"
                         style={{
                           background: "radial-gradient(circle at top right, rgba(255,255,255,0) 15.5px, white 16px)",
                           opacity: isActive ? 1 : 0,
                         }}
                       />
                       <div
-                        className="absolute bottom-[2px] right-[-16px] h-4 w-4 z-30 transition-opacity duration-700 delay-100"
+                        className="absolute bottom-[2px] right-[-16px] z-30 hidden h-4 w-4 transition-opacity duration-700 delay-100 md:block"
                         style={{
                           background: "radial-gradient(circle at top right, rgba(255,255,255,0) 15.5px, white 16px)",
                           opacity: isActive ? 1 : 0,
                         }}
                       />
 
-                      <h3 className="mb-2 text-[16px] sm:text-[18px] font-bold text-[#111827] leading-snug tracking-tight line-clamp-2">
+                      <h3 className="mb-2 text-[16px] font-bold leading-snug tracking-tight text-[#111827] line-clamp-2 sm:text-[18px]">
                         {item.title}
                       </h3>
-                      <span className="mb-3 block text-[11px] sm:text-[12px] font-medium uppercase tracking-wide text-[#2667ff]">
+                      <span className="mb-3 block text-[11px] font-medium uppercase tracking-wide text-[#2667ff] sm:text-[12px]">
                         {item.tags}
                       </span>
-                      <p className="mb-5 text-[12px] sm:text-[13px] leading-snug text-[#4b5563] line-clamp-2">
+                      <p className="mb-5 text-[12px] leading-snug text-[#4b5563] line-clamp-2 sm:text-[13px]">
                         {item.description}
                       </p>
 
                       <Link
                         href={item.href}
-                        className="nexuron-btn-primary inline-flex items-center justify-center rounded-full px-6 py-3 text-[13px] sm:text-[14px] font-medium"
+                        className="nexuron-btn-primary inline-flex items-center justify-center rounded-full px-6 py-3 text-[13px] font-medium sm:text-[14px]"
                       >
-                        Explore 
+                        Explore
                       </Link>
                     </div>
-
-                    {!isActive && (
-                      <div className="absolute inset-0 bg-[#000033] opacity-40 transition-opacity duration-700 z-10" />
-                    )}
                   </div>
                 </div>
               )}

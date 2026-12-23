@@ -21,7 +21,8 @@ export default function InspireGrowth() {
           {/* Right Side - Content */}
           <div className="w-full lg:w-1/2">
             <h2 className="text-[32px] md:text-[40px] lg:text-[46px] font-bold text-[#00102A] leading-[1.2] mb-8">
-              Build a Future That<br className="hidden md:block" />
+              Build a Future That{" "}
+              <br className="hidden md:block" />
               Inspires Growth
             </h2>
 

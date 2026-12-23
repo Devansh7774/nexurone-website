@@ -12,8 +12,8 @@ export default function AboutUs() {
         <div className="flex flex-col lg:flex-row lg:items-stretch gap-10 lg:gap-6">
           {/* Left Content Column */}
           <div className="w-full lg:w-[58%] flex flex-col items-start text-left z-10">
-            <h2 className="text-4xl md:text-5xl lg:text-[50px] font-bold text-[#020617] leading-[1.1] mb-6">
-              Innovating Technology
+            <h2 className="mb-6 max-w-full text-[32px] font-bold leading-[1.12] text-[#020617] sm:text-4xl md:text-5xl lg:text-[50px]">
+              Innovating Technology{" "}
               <br className="hidden md:block" />
               Empowering Businesses
             </h2>
@@ -112,13 +112,13 @@ export default function AboutUs() {
 
           {/* Right Image Column — spans from heading to bottom of cards */}
           <div className="w-full lg:w-[50%] flex flex-col z-0 lg:-ml-[9%] lg:-translate-x-12 lg:self-stretch pointer-events-none">
-            <div className="relative flex-1 w-full min-h-[480px] sm:min-h-[560px] lg:min-h-[660px]">
+            <div className="relative flex-1 w-full overflow-hidden min-h-[260px] sm:min-h-[560px] lg:min-h-[660px]">
               <Image 
                 src="https://pub-010e8de3204a4ed28c74880b1d5e91d3.r2.dev/d7095bd2-e5eb-4fee-9fee-cf332aabed52.png"
                 alt="Isometric illustration of cloud infrastructure, mobile solutions, AI, analytics, and DevOps technology services"
                 fill
                 loading="lazy"
-                className="object-contain object-center mix-blend-screen scale-[1.3] lg:scale-[1.58]"
+                className="object-contain object-center mix-blend-screen sm:scale-[1.3] lg:scale-[1.58]"
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
             </div>
