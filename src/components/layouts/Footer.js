@@ -190,6 +190,31 @@ export default function Footer() {
                       UI/UX Development
                     </Link>
                   </li>
+                  <li>
+                    <Link href="/services/ai" className={footerLinkClass("/services/ai")}>
+                      AI Development
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/services/ai-assisted-delivery" className={footerLinkClass("/services/ai-assisted-delivery")}>
+                      AI-Assisted Delivery
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/services/fix-ai-built-apps" className={footerLinkClass("/services/fix-ai-built-apps")}>
+                      Fix AI-Built Apps
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/services/ai-voice-assistants" className={footerLinkClass("/services/ai-voice-assistants")}>
+                      AI Voice Assistants
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/industry/apparel-fashion" className={footerLinkClass("/industry/apparel-fashion")}>
+                      Apparel and Fashion
+                    </Link>
+                  </li>
                 </ul>
               </div>
 

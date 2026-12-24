@@ -1,6 +1,7 @@
 import { absoluteUrl } from '@/lib/site';
 import { getAllCaseStudySlugs } from '@/lib/caseStudies';
-import { getPublishedBlogPostsForSitemap } from '@/lib/blog';
+import { getPublishedBlogPostsForSitemap, getPublishedBlogPostCount } from '@/lib/blog';
+import { INSIGHTS_PAGE_SIZE } from '@/lib/insightsFilters';
 
 const STATIC_ROUTES = [
   { path: '/', priority: 1, changeFrequency: 'weekly' },
@@ -80,6 +81,8 @@ export const dynamic = 'force-dynamic';
 
 export default async function sitemap() {
   const posts = await getPublishedBlogPostsForSitemap();
+  const postCount = posts.length || (await getPublishedBlogPostCount());
+  const insightPages = Math.max(1, Math.ceil(postCount / INSIGHTS_PAGE_SIZE));
 
   return [
     ...STATIC_ROUTES.map(({ path, priority, changeFrequency }) => ({
@@ -87,6 +90,12 @@ export default async function sitemap() {
       lastModified: new Date(),
       changeFrequency,
       priority,
+    })),
+    ...Array.from({ length: Math.max(0, insightPages - 1) }, (_, i) => ({
+      url: absoluteUrl(`/insights?page=${i + 2}`),
+      lastModified: new Date(),
+      changeFrequency: 'daily',
+      priority: 0.6,
     })),
     ...getAllCaseStudySlugs().map((slug) => ({
       url: absoluteUrl(`/case-study/${slug}`),

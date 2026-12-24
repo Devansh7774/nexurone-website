@@ -7,9 +7,9 @@ import { Clock } from 'lucide-react';
 import AuthorByline from '@/components/blog/AuthorByline';
 import BlogCategoryBadges from '@/components/blog/BlogCategoryBadges';
 import BlogCategoryFilter from '@/components/blog/BlogCategoryFilter';
-import { insightsFilterHref, readInsightsFilter, setInsightsFilter, isPlainLeftClick } from '@/lib/insightsFilters';
+import { INSIGHTS_PAGE_SIZE, insightsFilterHref, readInsightsFilter, setInsightsFilter, isPlainLeftClick } from '@/lib/insightsFilters';
 
-const PAGE_SIZE = 9;
+const PAGE_SIZE = INSIGHTS_PAGE_SIZE;
 
 function postMatchesQuery(post, query) {
   const needle = query.toLowerCase();
@@ -25,13 +25,13 @@ function postMatchesCategory(post, category) {
   return (post.categories || []).some((cat) => cat.slug === category);
 }
 
-function PaginationLink({ href, className, children }) {
+function PaginationLink({ href, className, children, clientNav }) {
   return (
     <a
       href={href}
       className={className}
       onClick={(event) => {
-        if (!isPlainLeftClick(event)) return;
+        if (!clientNav || !isPlainLeftClick(event)) return;
         event.preventDefault();
         setInsightsFilter(href);
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -42,11 +42,18 @@ function PaginationLink({ href, className, children }) {
   );
 }
 
-export default function InsightsListing({ posts = [], categories = [], totalPosts = 0 }) {
-  const [filter, setFilter] = useState({ category: null, q: null, page: 1 });
+export default function InsightsListing({ posts = [], categories = [], totalPosts = 0, initialPage = 1 }) {
+  const [filter, setFilter] = useState({ category: null, q: null, page: initialPage });
 
   useEffect(() => {
-    const sync = () => setFilter(readInsightsFilter(window.location.hash));
+    const sync = () => {
+      if (window.location.hash) {
+        setFilter(readInsightsFilter(window.location.hash));
+        return;
+      }
+      const page = Math.max(1, parseInt(new URLSearchParams(window.location.search).get('page') || String(initialPage), 10) || 1);
+      setFilter({ category: null, q: null, page });
+    };
     sync();
     window.addEventListener('hashchange', sync);
     window.addEventListener('popstate', sync);
@@ -54,7 +61,7 @@ export default function InsightsListing({ posts = [], categories = [], totalPost
       window.removeEventListener('hashchange', sync);
       window.removeEventListener('popstate', sync);
     };
-  }, []);
+  }, [initialPage]);
 
   const { category, q } = filter;
 
@@ -71,6 +78,8 @@ export default function InsightsListing({ posts = [], categories = [], totalPost
   const page = totalPages > 0 ? Math.min(filter.page, totalPages) : 1;
   const offset = (page - 1) * PAGE_SIZE;
   const visible = filtered.slice(offset, offset + PAGE_SIZE);
+
+  const clientNav = Boolean(category || q);
 
   function pageHref(nextPage) {
     return insightsFilterHref({ category, q, page: nextPage });
@@ -116,6 +125,7 @@ export default function InsightsListing({ posts = [], categories = [], totalPost
           {page > 1 && (
             <PaginationLink
               href={pageHref(page - 1)}
+              clientNav={clientNav}
               className="px-4 py-2 rounded-full border border-gray-200 text-[13px] text-gray-600 hover:border-blue-500 hover:text-blue-600 transition"
             >
               ← Previous
@@ -125,6 +135,7 @@ export default function InsightsListing({ posts = [], categories = [], totalPost
             <PaginationLink
               key={p}
               href={pageHref(p)}
+              clientNav={clientNav}
               className={`w-9 h-9 flex items-center justify-center rounded-full text-[13px] font-medium transition ${
                 p === page
                   ? 'nexuron-btn-solid w-9 h-9 shadow-sm'
@@ -137,6 +148,7 @@ export default function InsightsListing({ posts = [], categories = [], totalPost
           {page < totalPages && (
             <PaginationLink
               href={pageHref(page + 1)}
+              clientNav={clientNav}
               className="px-4 py-2 rounded-full border border-gray-200 text-[13px] text-gray-600 hover:border-blue-500 hover:text-blue-600 transition"
             >
               Next →

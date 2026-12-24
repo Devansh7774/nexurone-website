@@ -58,9 +58,18 @@ export function buildBlogPostMetadata(post) {
     },
   };
 
-  if (post.seo_noindex) {
-    metadata.robots = { index: false, follow: true };
-  }
+  metadata.robots = post.seo_noindex
+    ? { index: false, follow: true }
+    : {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          'max-image-preview': 'large',
+          'max-snippet': -1,
+        },
+      };
 
   return metadata;
 }

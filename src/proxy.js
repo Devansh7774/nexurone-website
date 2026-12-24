@@ -9,7 +9,7 @@ function redirectTo(hostname, pathname, search = '', hash = '') {
   return NextResponse.redirect(`${publicOrigin(hostname)}${pathname}${search}${hash}`, 308);
 }
 
-const INSIGHTS_FILTER_KEYS = ['category', 'tag', 'q', 'page'];
+const INSIGHTS_FILTER_KEYS = ['category', 'tag', 'q'];
 const JUNK_INSIGHT_CATEGORIES = new Set(['uncategorized', 'uncategorised', 'hello', 'sdfsf', 'test']);
 
 function isInsightsPath(pathname) {
@@ -39,7 +39,7 @@ function insightsFilterHash(searchParams) {
 
 function withoutInsightsFilters(searchParams) {
   const next = new URLSearchParams(searchParams);
-  for (const key of INSIGHTS_FILTER_KEYS) next.delete(key);
+  for (const key of [...INSIGHTS_FILTER_KEYS, 'page']) next.delete(key);
   const qs = next.toString();
   return qs ? `?${qs}` : '';
 }
@@ -59,9 +59,9 @@ export function proxy(request) {
   const normalizedPath = hasTrailingSlash ? pathname.replace(/\/+$/, '') || '/' : pathname;
   const qs = request.nextUrl.search || '';
 
-  // Insights query URLs create GSC "Alternate page with proper canonical tag" rows.
-  // Redirect every category, tag, search, and pagination variant to the canonical listing.
-  // Category and search state moves into the fragment so visitors keep the same filter.
+  // Category, tag, and search query URLs create duplicate listing pages.
+  // Redirect those to the canonical listing and keep the filter in the fragment.
+  // Plain ?page= URLs stay crawlable so Google can reach every article.
   if (isInsightsPath(normalizedPath) && hasInsightsFilter(searchParams)) {
     return redirectTo(
       targetHost,
@@ -69,6 +69,13 @@ export function proxy(request) {
       withoutInsightsFilters(searchParams),
       insightsFilterHash(searchParams),
     );
+  }
+
+  if (isInsightsPath(normalizedPath) && searchParams.has('page')) {
+    const page = parseInt(searchParams.get('page') || '1', 10);
+    if (!Number.isFinite(page) || page <= 1) {
+      return redirectTo(targetHost, '/insights', withoutInsightsFilters(searchParams));
+    }
   }
 
   // Old WordPress / marketing URLs → current Next routes (fixes GSC 404s).

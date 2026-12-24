@@ -1,12 +1,21 @@
-/** Fragment links keep category, search, and pagination state out of crawlable query URLs. */
+export const INSIGHTS_PAGE_SIZE = 9;
 
+/** Category and search stay in the fragment. Plain pagination uses crawlable ?page= URLs. */
 export function insightsFilterHref({ category, q, page } = {}) {
   const params = new URLSearchParams();
   if (category) params.set('category', category);
   if (q && q.trim()) params.set('q', q.trim());
   if (page && page > 1) params.set('page', String(page));
   const value = params.toString();
-  return value ? `/insights#${value}` : '/insights';
+  if (category || (q && q.trim())) {
+    return value ? `/insights#${value}` : '/insights';
+  }
+  if (page && page > 1) return `/insights?page=${page}`;
+  return '/insights';
+}
+
+export function insightsPageHref(page) {
+  return page > 1 ? `/insights?page=${page}` : '/insights';
 }
 
 export function readInsightsFilter(hash) {

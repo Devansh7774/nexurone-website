@@ -1,8 +1,11 @@
+import Link from 'next/link';
+import { redirect } from 'next/navigation';
 import { getBlogPosts, getBlogCategories, getPublishedBlogPostCount } from '@/lib/blog';
 import InsightsListing from '@/components/blog/InsightsListing';
 import { normalizeCopyDashes } from '@/lib/renderBlogMarkdown';
 import { pageMetadata } from '@/lib/seo';
 import { absoluteUrl } from '@/lib/site';
+import { INSIGHTS_PAGE_SIZE, insightsPageHref } from '@/lib/insightsFilters';
 
 const INSIGHTS_META = {
   title: 'Software, AI & Digital Transformation Insights | Nexuron',
@@ -11,18 +14,35 @@ const INSIGHTS_META = {
   path: '/insights',
 };
 
-/** Filtered / paginated listing URLs are redirected to /insights. Keep this fallback out of the index. */
+function listingPage(searchParams) {
+  const page = Math.max(1, parseInt(searchParams?.page || '1', 10) || 1);
+  return page;
+}
+
+/** Category, tag, and search URLs are redirected away. Paginated listings stay indexable. */
 export async function generateMetadata({ searchParams }) {
   const sp = await searchParams;
-  const page = Math.max(1, parseInt(sp.page || '1', 10) || 1);
+  const page = listingPage(sp);
   const isFiltered = Boolean(
     sp.category ||
     sp.tag ||
-    (typeof sp.q === 'string' && sp.q.trim()) ||
-    page > 1,
+    (typeof sp.q === 'string' && sp.q.trim()),
   );
 
-  const base = pageMetadata(INSIGHTS_META);
+  let totalPages = 1;
+  try {
+    const count = await getPublishedBlogPostCount();
+    totalPages = Math.max(1, Math.ceil(count / INSIGHTS_PAGE_SIZE));
+  } catch {
+    totalPages = 1;
+  }
+  const safePage = Math.min(page, totalPages);
+  const path = safePage > 1 ? `/insights?page=${safePage}` : '/insights';
+  const base = pageMetadata({
+    ...INSIGHTS_META,
+    path,
+    title: safePage > 1 ? `${INSIGHTS_META.title} | Page ${safePage}` : INSIGHTS_META.title,
+  });
   if (!isFiltered) return base;
 
   return {
@@ -48,7 +68,9 @@ export async function generateMetadata({ searchParams }) {
 /** ISR (seconds). Must match `BLOG_REVALIDATE_SECONDS` in `@/lib/blog`. */
 export const revalidate = 60;
 
-export default async function BlogPage() {
+export default async function BlogPage({ searchParams }) {
+  const sp = await searchParams;
+  const requestedPage = listingPage(sp);
   let posts = [];
   let categories = [];
   let allPostsTotal = 0;
@@ -62,6 +84,10 @@ export default async function BlogPage() {
   } catch (err) {
     console.error('[BlogPage] Failed to load blog data:', err.message);
   }
+
+  const totalPages = Math.max(1, Math.ceil((posts.length || allPostsTotal || 0) / INSIGHTS_PAGE_SIZE));
+  if (requestedPage > totalPages) redirect(insightsPageHref(totalPages));
+  const currentPage = requestedPage;
 
   const listingPosts = posts.map((post) => ({
     id: post.id,
@@ -97,7 +123,36 @@ export default async function BlogPage() {
         posts={listingPosts}
         categories={categories}
         totalPosts={allPostsTotal}
+        initialPage={currentPage}
       />
+
+      {listingPosts.length > 0 && (
+        <nav className="container mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 pb-16" aria-label="All insights">
+          <h2 className="text-lg font-bold text-[#00102A] mb-4">All insights</h2>
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2">
+            {listingPosts.map((post) => (
+              <li key={post.id}>
+                <Link href={`/insights/${post.slug}`} className="text-sm text-gray-600 hover:text-[#2667ff]">
+                  {post.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          {totalPages > 1 && (
+            <p className="mt-6 flex flex-wrap gap-3 text-sm">
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                <Link
+                  key={page}
+                  href={insightsPageHref(page)}
+                  className={page === currentPage ? 'font-semibold text-[#00102A]' : 'text-gray-600 hover:text-[#2667ff]'}
+                >
+                  Page {page}
+                </Link>
+              ))}
+            </p>
+          )}
+        </nav>
+      )}
     </div>
   );
 }
