@@ -108,5 +108,10 @@ export function proxy(request) {
 }
 
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)'],
+  matcher: [
+    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    // Old WordPress media URLs end in image extensions, so the main matcher skips them.
+    '/wp-content/:path*',
+    '/wp-includes/:path*',
+  ],
 };

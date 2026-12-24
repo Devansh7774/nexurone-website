@@ -37,6 +37,8 @@ export async function generateMetadata() {
   const isAdmin =
     pathname.startsWith("/shiv_admin") || pathname === "/shiv_admin_login";
   const isGreenvelly = pathname.startsWith("/greenvelly");
+  const isPrivate =
+    isAdmin || pathname === "/verify-email" || pathname.startsWith("/verify-email/");
   const siteUrl = getRequestSiteUrl(headersList);
   const canonical = absoluteUrl(pathname, siteUrl);
 
@@ -73,6 +75,17 @@ export async function generateMetadata() {
   if (!isAdmin && !isGreenvelly && pathname === "/") {
     metadata.alternates = { canonical };
     metadata.openGraph.url = canonical;
+  }
+
+  if (isPrivate) {
+    metadata.robots = {
+      index: false,
+      follow: false,
+      googleBot: {
+        index: false,
+        follow: false,
+      },
+    };
   }
 
   return metadata;

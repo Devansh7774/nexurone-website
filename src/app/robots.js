@@ -7,6 +7,7 @@ export default function robots() {
         userAgent: '*',
         allow: '/',
         disallow: [
+          '/shiv_admin',
           '/shiv_admin/',
           '/api/',
           '/shiv_admin_login',

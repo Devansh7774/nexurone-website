@@ -216,6 +216,13 @@ export function resolveConfigRedirect(pathname) {
     '/sitemap-pages.xml': '/sitemap.xml',
     '/sitemap-posts.xml': '/sitemap.xml',
     '/sitemap-categories.xml': '/sitemap.xml',
+    '/index.html': '/',
+    '/rss': '/insights',
+    '/rss.xml': '/insights',
+    '/atom.xml': '/insights',
+    '/insights/feed': '/insights',
+    '/blog/feed': '/insights',
+    '/trackback': '/insights',
   };
   if (exact[path]) return dest(exact[path]);
 
