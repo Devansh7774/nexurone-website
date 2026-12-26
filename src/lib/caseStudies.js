@@ -247,10 +247,9 @@ export function getFeaturedWorks() {
 export function getHomeCarouselItems() {
   return featuredWorkSlugs.map((slug) => {
     const study = caseStudies[slug];
-    const shortTitle = study.title.length > 72 ? `${study.title.slice(0, 69)}…` : study.title;
     return {
       slug,
-      title: shortTitle,
+      title: study.title,
       tags: study.tag.toUpperCase(),
       description: study.intro[0],
       image: study.heroImage,
