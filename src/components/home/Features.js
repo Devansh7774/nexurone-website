@@ -83,24 +83,44 @@ const features = [
   },
 ];
 
+function FeatureCards() {
+  return (
+    <div className="features-expand__grid">
+      {features.map((feature) => (
+        <article key={feature.id} className="features-expand__card group">
+          <div className="features-expand__media">
+            <Image
+              src={feature.image}
+              alt={feature.title.replace("\n", " ")}
+              fill
+              loading="lazy"
+              sizes="(max-width: 768px) 100vw, 33vw"
+              className="object-cover"
+            />
+            <div className="features-expand__hover">
+              <div className="features-expand__hover-icon">
+                <span>{feature.icon}</span>
+              </div>
+              <h3>{feature.title}</h3>
+              <p>{feature.description}</p>
+            </div>
+          </div>
+          <div className="features-expand__bar">
+            <div className="features-expand__icon">{feature.icon}</div>
+            <h3 className="features-expand__name">{feature.title}</h3>
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+
 export default function Features() {
-  const [frame, setFrame] = useState({ compact: false, startWidth: 68, startHeight: 56 });
+  const [desktop, setDesktop] = useState(false);
 
   useEffect(() => {
     let lastWidth = window.innerWidth;
-    const sync = () => {
-      if (window.innerWidth >= 768) {
-        setFrame({ compact: false, startWidth: 68, startHeight: 56 });
-        return;
-      }
-      const minTop = 82;
-      const fittedHeight = Math.round(100 - (minTop * 200) / window.innerHeight);
-      setFrame({
-        compact: true,
-        startWidth: 90,
-        startHeight: Math.max(54, Math.min(74, fittedHeight)),
-      });
-    };
+    const sync = () => setDesktop(window.innerWidth >= 768);
     const onResize = () => {
       if (window.innerWidth === lastWidth) return;
       lastWidth = window.innerWidth;
@@ -113,58 +133,50 @@ export default function Features() {
 
   return (
     <section className="features-expand bg-[#f4f6f8]" data-no-scroll-reveal>
-      <ScrollExpand
-        src={features[1].image}
-        alt="Software, cloud, and automation"
-        title={
-          <>
-            <span className="features-expand__eyebrow">OUR FEATURES</span>
-            <span className="block">Smart IT Solutions for Your Business Growth</span>
-          </>
-        }
-        scrollHint="Scroll to expand"
-        startWidth={frame.startWidth}
-        startHeight={frame.startHeight}
-        startRadius={frame.compact ? 22 : 28}
-        endRadius={0}
-        mediaZoom={1.28}
-        scrollDistance={1.05}
-        holdDistance={0.55}
-        smoothing={0.12}
-        overlayScrim={0.62}
-        useWindowScroll
-        enabled
-      >
-        <div className="features-expand__panel">
-          <div className="features-expand__grid">
-            {features.map((feature) => (
-              <article key={feature.id} className="features-expand__card group">
-                <div className="features-expand__media">
-                  <Image
-                    src={feature.image}
-                    alt={feature.title.replace("\n", " ")}
-                    fill
-                    loading="eager"
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover"
-                  />
-                  <div className="features-expand__hover">
-                    <div className="features-expand__hover-icon">
-                      <span>{feature.icon}</span>
-                    </div>
-                    <h3>{feature.title}</h3>
-                    <p>{feature.description}</p>
-                  </div>
-                </div>
-                <div className="features-expand__bar">
-                  <div className="features-expand__icon">{feature.icon}</div>
-                  <h3 className="features-expand__name">{feature.title}</h3>
-                </div>
-              </article>
-            ))}
+      {desktop ? (
+        <ScrollExpand
+          src={features[1].image}
+          alt="Software, cloud, and automation"
+          title={
+            <>
+              <span className="features-expand__eyebrow">OUR FEATURES</span>
+              <span className="block">Smart IT Solutions for Your Business Growth</span>
+            </>
+          }
+          scrollHint="Scroll to expand"
+          startWidth={68}
+          startHeight={56}
+          startRadius={28}
+          endRadius={0}
+          mediaZoom={1.28}
+          scrollDistance={1.05}
+          holdDistance={0.55}
+          smoothing={0.12}
+          overlayScrim={0.62}
+          useWindowScroll
+          enabled
+        >
+          <div className="features-expand__panel">
+            <FeatureCards />
           </div>
+        </ScrollExpand>
+      ) : (
+        <div className="features-expand__static">
+          <div className="features-expand__static-frame">
+            <img
+              src={features[1].image}
+              alt="Software, cloud, and automation"
+              className="features-expand__static-image"
+              decoding="async"
+            />
+            <div className="features-expand__static-copy">
+              <span className="features-expand__eyebrow">OUR FEATURES</span>
+              <h2>Smart IT Solutions for Your Business Growth</h2>
+            </div>
+          </div>
+          <FeatureCards />
         </div>
-      </ScrollExpand>
+      )}
     </section>
   );
 }
