@@ -74,7 +74,7 @@ const ScrollExpand = ({
     const r = c.startRadius + (c.endRadius - c.startRadius) * e;
     frame.style.clipPath = `inset(${iy}% ${ix}% ${iy}% ${ix}% round ${r}px)`;
 
-    media.style.transform = `scale(${c.mediaZoom + (1 - c.mediaZoom) * e})`;
+    media.style.transform = `translate3d(0, 0, 0) scale(${c.mediaZoom + (1 - c.mediaZoom) * e})`;
 
     if (scrimRef.current) scrimRef.current.style.opacity = `${Math.max(0.28, c.overlayScrim * e)}`;
 
@@ -86,8 +86,6 @@ const ScrollExpand = ({
 
     if (hintRef.current) {
       const gone = smoothstep(0, 0.12, p);
-      const iy = Math.max(0, (100 - c.startHeight) / 2);
-      hintRef.current.style.bottom = `calc(${iy}% + 16px)`;
       hintRef.current.style.opacity = `${1 - gone}`;
       hintRef.current.style.transform = `translate3d(-50%, ${8 * gone}px, 0)`;
     }
@@ -112,7 +110,11 @@ const ScrollExpand = ({
     let current = 0;
     let target = 0;
     let stageH = 0;
+    let trackTop = 0;
+    let lastWidth = window.innerWidth;
     let running = false;
+    let scrollTick = 0;
+    const mobile = () => window.innerWidth < 768;
 
     const measure = () => {
       const c = propsRef.current;
@@ -120,10 +122,16 @@ const ScrollExpand = ({
       if (stageH <= 0) return;
       stage.style.height = `${stageH}px`;
       track.style.height = `${stageH * (1 + Math.max(0, c.scrollDistance) + Math.max(0, c.holdDistance))}px`;
+      trackTop = track.getBoundingClientRect().top + window.scrollY;
 
       const w = root.clientWidth || stageH;
       const titleSize = w < 768 ? clamp(w * 0.064, 22, 28) : clamp(w * 0.048, 32, 64);
       stage.style.setProperty("--se-title-size", `${titleSize}px`);
+
+      if (hintRef.current) {
+        const iy = Math.max(0, (100 - c.startHeight) / 2);
+        hintRef.current.style.bottom = `calc(${iy}% + 16px)`;
+      }
     };
 
     const readProgress = () => {
@@ -131,15 +139,15 @@ const ScrollExpand = ({
       if (!c.enabled) return 1;
       const span = stageH * Math.max(0.01, c.scrollDistance);
       if (c.useWindowScroll) {
-        const top = track.getBoundingClientRect().top;
-        return clamp(-top / span, 0, 1);
+        trackTop = track.getBoundingClientRect().top + window.scrollY;
+        return clamp((window.scrollY - trackTop) / span, 0, 1);
       }
       return clamp(root.scrollTop / span, 0, 1);
     };
 
     const tick = () => {
       const c = propsRef.current;
-      const k = c.smoothing <= 0 ? 1 : 1 - Math.exp(-1 / (60 * c.smoothing));
+      const k = c.smoothing <= 0 || mobile() ? 1 : 1 - Math.exp(-1 / (60 * c.smoothing));
       current += (target - current) * k;
       if (Math.abs(target - current) < 0.0004) {
         current = target;
@@ -156,16 +164,24 @@ const ScrollExpand = ({
     };
 
     const onScroll = () => {
-      target = readProgress();
-      if (propsRef.current.smoothing <= 0 || reduceMotion) {
-        current = target;
-        applyProgress(current);
+      if (mobile() || propsRef.current.smoothing <= 0 || reduceMotion) {
+        if (scrollTick) return;
+        scrollTick = requestAnimationFrame(() => {
+          scrollTick = 0;
+          target = readProgress();
+          current = target;
+          applyProgress(current);
+        });
         return;
       }
+      target = readProgress();
       kick();
     };
 
     const onResize = () => {
+      const width = window.innerWidth;
+      if (mobile() && width === lastWidth) return;
+      lastWidth = width;
       measure();
       target = readProgress();
       current = target;
@@ -185,6 +201,7 @@ const ScrollExpand = ({
 
     return () => {
       if (raf) cancelAnimationFrame(raf);
+      if (scrollTick) cancelAnimationFrame(scrollTick);
       scroller.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
       ro.disconnect();
@@ -204,7 +221,7 @@ const ScrollExpand = ({
         playsInline
       />
     ) : (
-      <img ref={mediaRef} className="scroll-expand__media" src={src} alt={alt} draggable={false} />
+      <img ref={mediaRef} className="scroll-expand__media" src={src} alt={alt} draggable={false} decoding="async" />
     );
 
   return (

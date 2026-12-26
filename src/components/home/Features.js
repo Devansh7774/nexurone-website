@@ -37,7 +37,7 @@ const features = [
     title: "Software, Cloud &\nAutomation",
     description:
       "Optimize your business operations with custom software, secure cloud storage solutions, and intelligent automation that drives efficiency and growth.",
-    image: "/images/features/cloud-storage.png",
+    image: "/images/features/cloud-storage.webp",
     icon: (
       <svg className="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="url(#icon-gradient-2)" strokeWidth="1.5">
         <defs>
@@ -87,6 +87,7 @@ export default function Features() {
   const [frame, setFrame] = useState({ compact: false, startWidth: 68, startHeight: 56 });
 
   useEffect(() => {
+    let lastWidth = window.innerWidth;
     const sync = () => {
       if (window.innerWidth >= 768) {
         setFrame({ compact: false, startWidth: 68, startHeight: 56 });
@@ -100,9 +101,14 @@ export default function Features() {
         startHeight: Math.max(54, Math.min(74, fittedHeight)),
       });
     };
+    const onResize = () => {
+      if (window.innerWidth === lastWidth) return;
+      lastWidth = window.innerWidth;
+      sync();
+    };
     sync();
-    window.addEventListener("resize", sync);
-    return () => window.removeEventListener("resize", sync);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
   }, []);
 
   return (
@@ -138,7 +144,7 @@ export default function Features() {
                     src={feature.image}
                     alt={feature.title.replace("\n", " ")}
                     fill
-                    loading="lazy"
+                    loading="eager"
                     sizes="(max-width: 768px) 100vw, 33vw"
                     className="object-cover"
                   />

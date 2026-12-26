@@ -20,6 +20,7 @@
   width: 100%;
   overflow: hidden;
   background: #f4f6f8;
+  contain: paint;
 }
 
 .scroll-expand__frame {
@@ -264,6 +265,20 @@
 }
 
 @media (max-width: 767px) {
+  .features-expand .scroll-expand__frame,
+  .features-expand .scroll-expand__media,
+  .features-expand .scroll-expand__overlay {
+    backface-visibility: hidden;
+  }
+
+  .features-expand .scroll-expand__frame {
+    transform: translateZ(0);
+  }
+
+  .features-expand .scroll-expand__media {
+    will-change: transform;
+  }
+
   .features-expand .scroll-expand__title {
     width: min(76vw, 330px);
   }
