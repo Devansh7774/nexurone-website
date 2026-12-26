@@ -1,12 +1,16 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Send } from 'lucide-react';
 import ContactInfoItems from '@/components/contact/ContactInfoItems';
+import LaserFlow from '@/components/contact/LaserFlow';
 import RecaptchaV2 from '@/components/forms/RecaptchaV2';
 
 export default function ContactUs() {
   const recaptchaRef = useRef(null);
+  const cardRef = useRef(null);
+  const laserStageRef = useRef(null);
+  const [beamPosition, setBeamPosition] = useState(0.5);
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -60,6 +64,38 @@ export default function ContactUs() {
     }
   }
 
+  useEffect(() => {
+    const stage = laserStageRef.current;
+    const card = cardRef.current;
+    if (!stage || !card) return undefined;
+
+    const place = () => {
+      const parent = stage.parentElement;
+      if (!parent) return;
+      const cardBox = card.getBoundingClientRect();
+      const parentBox = parent.getBoundingClientRect();
+      const margin = window.innerWidth < 1024 ? 28 : 120;
+      const left = Math.max(8, cardBox.left - margin);
+      const right = Math.min(window.innerWidth - 4, cardBox.right + Math.max(margin, 150));
+      const width = Math.max(1, right - left);
+      stage.style.left = `${left - parentBox.left}px`;
+      stage.style.right = 'auto';
+      stage.style.width = `${width}px`;
+      stage.style.transform = 'none';
+      stage.style.translate = 'none';
+      setBeamPosition((cardBox.left + cardBox.width * 0.88 - left) / width);
+    };
+
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(card);
+    window.addEventListener('resize', place);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', place);
+    };
+  }, []);
+
   return (
     <section className="py-20 bg-gray-50/50">
       <div className="max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -80,8 +116,37 @@ export default function ContactUs() {
           </div>
 
           {/* Right Column - Form aligned with Contact Information title */}
-          <div className="lg:pt-14">
-            <div className="rounded-[20px] bg-white p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] sm:p-10 lg:p-12">
+          <div className="relative pt-28 pr-4 sm:pt-32 sm:pr-6 lg:pt-14 lg:pr-16">
+            <div
+              ref={laserStageRef}
+              className="pointer-events-none absolute left-1/2 -top-6 -bottom-20 w-[calc(100%+2.5rem)] -translate-x-1/2 lg:-top-36 lg:-bottom-24 lg:w-[calc(100%+12rem)]"
+            >
+              <LaserFlow
+                surfaceRef={cardRef}
+                theme="light"
+                color="#0072ff"
+                beamPosition={beamPosition}
+                flowSide="right"
+                intensity={1.7}
+                beamWidth={1.45}
+                flare={1.45}
+                spread={1.25}
+                spill={0.85}
+                fog={0.06}
+                dust={1.05}
+                streaks={1.1}
+                dots={0.55}
+                pulse={1.2}
+                speed={1.25}
+                seed={3}
+                mouseInteraction
+                intro
+              />
+            </div>
+            <div
+              ref={cardRef}
+              className="relative z-10 rounded-[20px] bg-white p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] sm:p-10 lg:p-12"
+            >
               <h2 className="mb-10 text-3xl font-bold text-gray-900">
                 How can we help you?
               </h2>
