@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Send } from 'lucide-react';
 import ContactInfoItems from '@/components/contact/ContactInfoItems';
+import FoldSend from '@/components/contact/FoldSend';
 import LaserFlow from '@/components/contact/LaserFlow';
 import RecaptchaV2 from '@/components/forms/RecaptchaV2';
 
@@ -18,50 +18,40 @@ export default function ContactUs() {
     message: '',
   });
   const [recaptchaToken, setRecaptchaToken] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState({ type: '', message: '' });
 
   function updateField(field, value) {
     setForm((prev) => ({ ...prev, [field]: value }));
   }
 
-  async function handleSubmit(e) {
-    e.preventDefault();
+  async function handleSend() {
+    setStatus({ type: '', message: '' });
     const token = recaptchaToken || recaptchaRef.current?.getValue() || '';
     if (!token) {
-      setStatus({ type: 'error', message: 'Please complete the captcha.' });
-      return;
+      throw new Error('Please complete the captcha.');
     }
 
-    setIsSubmitting(true);
-    setStatus({ type: '', message: '' });
-
+    let res;
+    let data;
     try {
-      const res = await fetch('/api/public/contact', {
+      res = await fetch('/api/public/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...form, recaptchaToken: token }),
       });
-
-      const data = await res.json();
-      if (!res.ok) {
-        recaptchaRef.current?.reset();
-        setStatus({ type: 'error', message: data.error || 'Failed to submit your query.' });
-        return;
-      }
-
-      setForm({ name: '', email: '', phone: '', message: '' });
-      recaptchaRef.current?.reset();
-      setStatus({
-        type: 'success',
-        message: 'Thanks! Your query has been submitted successfully.',
-      });
+      data = await res.json();
     } catch {
       recaptchaRef.current?.reset();
-      setStatus({ type: 'error', message: 'Something went wrong. Please try again.' });
-    } finally {
-      setIsSubmitting(false);
+      throw new Error('Something went wrong. Please try again.');
     }
+
+    if (!res.ok) {
+      recaptchaRef.current?.reset();
+      throw new Error(data.error || 'Failed to submit your query.');
+    }
+
+    setForm({ name: '', email: '', phone: '', message: '' });
+    recaptchaRef.current?.reset();
   }
 
   useEffect(() => {
@@ -151,7 +141,7 @@ export default function ContactUs() {
                 How can we help you?
               </h2>
 
-              <form className="space-y-8" onSubmit={handleSubmit} aria-label="Contact form">
+              <form className="space-y-8" onSubmit={(e) => e.preventDefault()} aria-label="Contact form">
               <div>
                 <label htmlFor="contact-name" className="sr-only">Name</label>
                 <input 
@@ -217,23 +207,47 @@ export default function ContactUs() {
 
               {/* Submit Button */}
               <div className="pt-2">
+                <FoldSend
+                  type="submit"
+                  className="fold-send--contact"
+                  onSend={handleSend}
+                  onSuccess={() =>
+                    setStatus({
+                      type: 'success',
+                      message: 'Thanks! Your query has been submitted successfully.',
+                    })
+                  }
+                  onError={(error) =>
+                    setStatus({
+                      type: 'error',
+                      message: error?.message || 'Something went wrong. Please try again.',
+                    })
+                  }
+                  label="Get In Touch"
+                  pendingLabel="Sending"
+                  successLabel="Sent"
+                  retryLabel="Try again"
+                  background="#0072ff"
+                  color="#ffffff"
+                  successColor="#ffffff"
+                  errorColor="#ffffff"
+                  flightColor="#0072ff"
+                  width={166}
+                  height={50}
+                  radius={15}
+                  foldDuration={480}
+                  flightDuration={570}
+                  resetDelay={1700}
+                />
                 {status.message && (
                   <p
-                    className={`mb-4 text-sm font-medium ${
+                    className={`mt-4 text-sm font-medium ${
                       status.type === 'success' ? 'text-emerald-600' : 'text-red-600'
                     }`}
                   >
                     {status.message}
                   </p>
                 )}
-                <button 
-                  type="submit" 
-                  disabled={isSubmitting}
-                  className="nexuron-btn-solid rounded-md py-3.5 px-8 flex items-center gap-2 text-sm font-medium"
-                >
-                  <Send size={18} className="mr-1" />
-                  {isSubmitting ? 'Submitting...' : 'Get In Touch'}
-                </button>
               </div>
               </form>
             </div>
