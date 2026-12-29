@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
@@ -101,8 +102,22 @@ export default async function RootLayout({ children }) {
   if (isAdmin || isGreenvelly) {
     bodyContent = <main className="flex-1">{children}</main>;
   } else {
-    const { default: PublicLayout } = await import("@/components/layouts/PublicLayout");
-    bodyContent = <PublicLayout>{children}</PublicLayout>;
+    const [{ default: PublicLayout }, { default: FooterReviews, FooterReviewsFallback }] =
+      await Promise.all([
+        import("@/components/layouts/PublicLayout"),
+        import("@/components/layouts/FooterReviews"),
+      ]);
+    bodyContent = (
+      <PublicLayout
+        footerReviews={
+          <Suspense fallback={<FooterReviewsFallback />}>
+            <FooterReviews />
+          </Suspense>
+        }
+      >
+        {children}
+      </PublicLayout>
+    );
   }
 
   return (

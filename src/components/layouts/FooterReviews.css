@@ -1,0 +1,155 @@
+.footer-reviews {
+  container-type: inline-size;
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-reviews-heading {
+  margin: 0 0 12px;
+  color: #9ca3af;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.footer-reviews-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+
+.footer-review {
+  display: flex;
+  min-width: 0;
+  min-height: 58px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  color: #fff;
+  text-decoration: none;
+  transition: background-color 200ms ease;
+}
+
+.footer-review + .footer-review {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.footer-review:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.footer-review:focus-visible {
+  outline: 2px solid #0072ff;
+  outline-offset: -2px;
+  border-radius: 10px;
+}
+
+.footer-review-brand {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.footer-review-logo {
+  display: block;
+  width: auto;
+  max-width: none;
+}
+
+.footer-review-logo-clutch {
+  height: 15px;
+  margin-block: 1.5px;
+}
+
+.footer-review-logo-google {
+  height: 18px;
+}
+
+.footer-review-count {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 11px;
+  line-height: 1;
+  white-space: nowrap;
+  transition: color 200ms ease;
+}
+
+.footer-review:hover .footer-review-count {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.footer-review-meta {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+}
+
+.footer-review-score {
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.footer-review-score span {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.footer-review-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.footer-review-fallback {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 12.5px;
+  line-height: 1.2;
+  text-align: right;
+}
+
+@container (max-width: 169px) {
+  .footer-review {
+    gap: 6px;
+    padding-inline: 9px;
+  }
+
+  .footer-review-logo-clutch {
+    height: 13px;
+    margin-block: 2.5px;
+  }
+
+  .footer-review-logo-google {
+    height: 16px;
+    margin-block: 1px;
+  }
+
+  .footer-review-stars svg {
+    width: 10px;
+    height: 10px;
+  }
+
+  .footer-reviews-heading {
+    font-size: 11px;
+  }
+}
+
+@container (min-width: 320px) {
+  .footer-review-meta {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+}

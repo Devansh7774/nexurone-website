@@ -2,11 +2,44 @@
 
 import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 import Image from "next/image";
+import { HandGrab, MoveHorizontal } from "lucide-react";
 import "./ProjectCardSwap.css";
 
 const SKEW = 5;
 const AUTOPLAY_MS = 4200;
 const DOWN = { x: 0, y: 1 };
+const DEMO_KEY = "nexuron-project-swipe-intro";
+const DEMO_DELAY = 450;
+const DEMO_DURATION = 2300;
+
+function demoSeen() {
+  try {
+    return window.localStorage.getItem(DEMO_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function markDemoSeen() {
+  try {
+    window.localStorage.setItem(DEMO_KEY, "1");
+  } catch {
+    /* Storage can be blocked; the preview then simply plays once per load. */
+  }
+}
+
+function easeInOut(t) {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+
+// Returns how far the preview has pulled the card, from 0 at rest to 1 at full reach.
+function demoPull(progress) {
+  if (progress < 0.16) return 0;
+  if (progress < 0.5) return easeInOut((progress - 0.16) / 0.34);
+  if (progress < 0.62) return 1;
+  if (progress < 0.88) return 1 - easeInOut((progress - 0.62) / 0.26);
+  return 0;
+}
 
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
@@ -52,6 +85,8 @@ const ProjectCardSwap = forwardRef(function ProjectCardSwap(
   const cardRefs = useRef([]);
   const shadeRefs = useRef([]);
   const apiRef = useRef(null);
+  const tipRef = useRef(null);
+  const demoRef = useRef(null);
   const changeRef = useRef(onActiveIndexChange);
   changeRef.current = onActiveIndexChange;
 
@@ -108,7 +143,14 @@ const ProjectCardSwap = forwardRef(function ProjectCardSwap(
       metrics: metricsFor(typeof window === "undefined" ? 1280 : window.innerWidth),
       shifting: false,
       queued: 0,
+      demoPending: count > 1 && !demoSeen(),
+      demo: null,
+      demoTimer: 0,
+      tip: { on: false, x: 0, y: 0, tx: 0, ty: 0 },
     };
+
+    const tipEl = tipRef.current;
+    const demoEl = demoRef.current;
 
     const measure = () => {
       state.metrics = metricsFor(window.innerWidth);
@@ -176,7 +218,15 @@ const ProjectCardSwap = forwardRef(function ProjectCardSwap(
         };
       }
       const slot = time < card.holdUntil ? card.fromSlot : card.slot;
-      return restPose(slot, state.spread, state.metrics);
+      const pose = restPose(slot, state.spread, state.metrics);
+      if (state.demo && state.demo.index === card.index && !reducedMotion) {
+        const pull = state.demo.pull;
+        pose.x -= state.width * 0.13 * pull;
+        pose.y += state.height * 0.05 * pull;
+        pose.z += 20 * pull;
+        pose.r = -3.5 * pull;
+      }
+      return pose;
     };
 
     const snap = (card, target) => {
@@ -252,6 +302,25 @@ const ProjectCardSwap = forwardRef(function ProjectCardSwap(
       state.spread += (state.spreadTarget - state.spread) * (reducedMotion ? 1 : 0.16);
       let busy = Math.abs(state.spreadTarget - state.spread) > 0.002;
 
+      if (state.demo) {
+        const progress = clamp((time - state.demo.start) / DEMO_DURATION, 0, 1);
+        state.demo.pull = demoPull(progress);
+        if (progress >= 1) endDemo();
+        else {
+          busy = true;
+          if (demoEl && progress > 0.8) demoEl.dataset.visible = "false";
+        }
+      }
+
+      const tip = state.tip;
+      if (tipEl && tip.on) {
+        const follow = reducedMotion ? 1 : 1 - Math.exp(-dt * 22);
+        tip.x += (tip.tx - tip.x) * follow;
+        tip.y += (tip.ty - tip.y) * follow;
+        tipEl.style.transform = `translate3d(${tip.x.toFixed(1)}px, ${tip.y.toFixed(1)}px, 0)`;
+        if (Math.abs(tip.tx - tip.x) + Math.abs(tip.ty - tip.y) > 0.3) busy = true;
+      }
+
       for (const card of cards) {
         if (card.dragging) {
           paint(card);
@@ -260,7 +329,8 @@ const ProjectCardSwap = forwardRef(function ProjectCardSwap(
         }
 
         const target = poseFor(card, time);
-        integrate(card, target, dt);
+        if (state.demo && state.demo.index === card.index && !reducedMotion) snap(card, target);
+        else integrate(card, target, dt);
 
         if (card.leaving) {
           const travelled =
@@ -287,6 +357,13 @@ const ProjectCardSwap = forwardRef(function ProjectCardSwap(
         paint(card);
       }
 
+      if (state.demo && demoEl) {
+        const card = cards[state.demo.index];
+        demoEl.style.setProperty("--demo-x", `${card.x.toFixed(1)}px`);
+        demoEl.style.setProperty("--demo-y", `${card.y.toFixed(1)}px`);
+        demoEl.style.setProperty("--demo-pull", state.demo.pull.toFixed(3));
+      }
+
       if (busy) state.raf = requestAnimationFrame(frame);
       else state.last = 0;
     };
@@ -301,6 +378,8 @@ const ProjectCardSwap = forwardRef(function ProjectCardSwap(
         reducedMotion ||
         count < 2 ||
         state.hover ||
+        state.demoPending ||
+        state.demo ||
         state.drag ||
         !state.inView ||
         document.hidden
@@ -378,8 +457,103 @@ const ProjectCardSwap = forwardRef(function ProjectCardSwap(
       schedule();
     };
 
+    const showTip = (on) => {
+      if (!tipEl || state.tip.on === on) return;
+      state.tip.on = on;
+      tipEl.dataset.visible = on ? "true" : "false";
+      if (on) {
+        state.tip.x = state.tip.tx;
+        state.tip.y = state.tip.ty;
+        wake();
+      }
+    };
+
+    const onHoverMove = (event) => {
+      if (!tipEl || event.pointerType !== "mouse" || count < 2) return;
+      const cardEl = event.target.closest?.("[data-swap-index]");
+      const index = cardEl ? Number(cardEl.getAttribute("data-swap-index")) : -1;
+      const front = cards[index];
+      const allowed =
+        front &&
+        index === state.order[0] &&
+        !front.leaving &&
+        !front.returning &&
+        !front.entering &&
+        !state.drag &&
+        !state.shifting &&
+        !state.demo;
+      if (!allowed) {
+        showTip(false);
+        return;
+      }
+      const box = root.getBoundingClientRect();
+      const width = tipEl.offsetWidth;
+      const height = tipEl.offsetHeight;
+      const px = event.clientX - box.left;
+      const py = event.clientY - box.top;
+      const rightLimit = Math.min(box.width + 24, window.innerWidth - box.left - 12);
+      state.tip.tx = px + 18 + width > rightLimit ? px - width - 14 : px + 18;
+      state.tip.ty = Math.min(py + 20, box.height - height);
+      showTip(true);
+      wake();
+    };
+
+    const endDemo = () => {
+      window.clearTimeout(state.demoTimer);
+      state.demoTimer = 0;
+      if (!state.demoPending && !state.demo) return;
+      state.demoPending = false;
+      state.demo = null;
+      markDemoSeen();
+      if (demoEl) demoEl.dataset.visible = "false";
+      demoObserver.disconnect();
+      wake();
+      schedule();
+    };
+
+    const armDemo = () => {
+      window.clearTimeout(state.demoTimer);
+      state.demoTimer = 0;
+      if (state.demoPending && state.demoReady && !document.hidden) {
+        state.demoTimer = window.setTimeout(startDemo, DEMO_DELAY);
+      }
+    };
+
+    const startDemo = () => {
+      state.demoTimer = 0;
+      if (!state.demoPending || state.drag || document.hidden) return;
+      state.demoPending = false;
+      markDemoSeen();
+      showTip(false);
+      state.demo = { index: state.order[0], start: performance.now(), pull: 0 };
+      if (demoEl) {
+        demoEl.style.setProperty("--demo-x", "0px");
+        demoEl.style.setProperty("--demo-y", "0px");
+        demoEl.dataset.visible = "true";
+      }
+      schedule();
+      wake();
+    };
+
+    const demoObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[entries.length - 1];
+        if (!state.demoPending) {
+          if (state.demo && !entry.isIntersecting) endDemo();
+          return;
+        }
+        const needed = Math.min(entry.boundingClientRect.height, window.innerHeight) * 0.6;
+        state.demoReady = entry.isIntersecting && entry.intersectionRect.height >= needed;
+        if (state.demoReady && state.demoTimer) return;
+        armDemo();
+      },
+      { threshold: [0, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] }
+    );
+
     const shift = (direction) => {
       if (count < 2) return;
+      showTip(false);
+      if (state.demoPending || state.demo) endDemo();
       if (state.shifting && !reducedMotion) {
         state.queued = direction;
         return;
@@ -420,6 +594,8 @@ const ProjectCardSwap = forwardRef(function ProjectCardSwap(
       if (index !== state.order[0] || cards[index].leaving || cards[index].returning) {
         return;
       }
+      showTip(false);
+      endDemo();
       if (state.drag) onPointerUp({ pointerId: state.drag.id, type: "pointercancel" });
       state.dragged = false;
       state.drag = {
@@ -515,6 +691,7 @@ const ProjectCardSwap = forwardRef(function ProjectCardSwap(
     };
 
     const onLeave = () => {
+      showTip(false);
       if (state.drag?.active) return;
       state.hover = false;
       state.spreadTarget = 0;
@@ -554,21 +731,33 @@ const ProjectCardSwap = forwardRef(function ProjectCardSwap(
       schedule();
     });
     observer.observe(root);
+    if (state.demoPending) demoObserver.observe(root);
+
+    const onVisibility = () => {
+      armDemo();
+      schedule();
+    };
 
     root.addEventListener("pointerdown", onPointerDown);
     root.addEventListener("pointermove", onPointerMove);
+    root.addEventListener("pointermove", onHoverMove);
     root.addEventListener("pointerup", onPointerUp);
     root.addEventListener("pointercancel", onPointerUp);
     root.addEventListener("click", onClick);
     root.addEventListener("pointerenter", onEnter);
     root.addEventListener("pointerleave", onLeave);
     root.addEventListener("keydown", onKey);
-    document.addEventListener("visibilitychange", schedule);
+    document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
       cancelAnimationFrame(state.raf);
       window.clearTimeout(state.timer);
       window.clearTimeout(state.queueTimer);
+      window.clearTimeout(state.demoTimer);
+      demoObserver.disconnect();
+      if (tipEl) tipEl.dataset.visible = "false";
+      if (demoEl) demoEl.dataset.visible = "false";
+      root.removeEventListener("pointermove", onHoverMove);
       resize.disconnect();
       window.removeEventListener("resize", onResize);
       observer.disconnect();
@@ -581,7 +770,7 @@ const ProjectCardSwap = forwardRef(function ProjectCardSwap(
       root.removeEventListener("pointerenter", onEnter);
       root.removeEventListener("pointerleave", onLeave);
       root.removeEventListener("keydown", onKey);
-      document.removeEventListener("visibilitychange", schedule);
+      document.removeEventListener("visibilitychange", onVisibility);
       apiRef.current = null;
     };
   }, [items, reducedMotion]);
@@ -626,6 +815,22 @@ const ProjectCardSwap = forwardRef(function ProjectCardSwap(
             <span className="project-swap-rim" aria-hidden="true" />
           </article>
         ))}
+      </div>
+      <div ref={demoRef} className="project-swap-demo" data-visible="false" aria-hidden="true">
+        <span className="project-swap-hint">
+          <span className="project-swap-hint-icon">
+            <HandGrab size={14} strokeWidth={2} />
+          </span>
+          Drag to explore
+        </span>
+      </div>
+      <div ref={tipRef} className="project-swap-tip" data-visible="false" aria-hidden="true">
+        <span className="project-swap-hint">
+          <span className="project-swap-hint-icon">
+            <MoveHorizontal size={13} strokeWidth={2.2} />
+          </span>
+          Drag
+        </span>
       </div>
     </div>
   );
