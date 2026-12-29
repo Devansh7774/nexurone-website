@@ -24,7 +24,7 @@ const FOOTER_SOCIAL_ICONS = {
   ),
 };
 
-export default function Footer() {
+export default function Footer({ reviews }) {
   const pathname = usePathname();
 
   const footerLinkClass = (href) => {
@@ -220,8 +220,8 @@ export default function Footer() {
 
               {/* Newsletter */}
               <div className="lg:col-span-1 sm:col-span-2">
-                <div className="w-full max-w-[420px] bg-[#2A3441] rounded-xl p-8 h-full">
-                  <p className="max-w-[320px] text-gray-300 text-[15px] leading-relaxed mb-8">
+                <div className="flex h-full w-full max-w-[420px] flex-col rounded-xl bg-[#2A3441] p-6 sm:p-8 lg:p-5 xl:p-6">
+                  <p className="max-w-[320px] text-gray-300 text-[15px] leading-relaxed mb-6">
                     Join our subscribers list to get the latest news and special offers.
                   </p>
                   
@@ -253,6 +253,11 @@ export default function Footer() {
                     <p className={`mt-3 text-sm ${subscribeStatus.type === 'success' ? 'text-emerald-400' : 'text-red-400'}`}>
                       {subscribeStatus.message}
                     </p>
+                  )}
+                  {reviews && (
+                    <div className="flex flex-1 flex-col pt-6">
+                      {reviews}
+                    </div>
                   )}
                 </div>
               </div>

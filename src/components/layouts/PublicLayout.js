@@ -5,7 +5,7 @@ import Footer from '@/components/layouts/Footer';
 import MarketingScrollAnimator from '@/components/layouts/MarketingScrollAnimator';
 import VisitorChatWidget from '@/components/chat/VisitorChatWidget';
 
-export default function PublicLayout({ children }) {
+export default function PublicLayout({ children, footerReviews }) {
   return (
     <>
       <a
@@ -18,7 +18,7 @@ export default function PublicLayout({ children }) {
       <main id="main-content" className="flex-1" tabIndex={-1}>
         <MarketingScrollAnimator>{children}</MarketingScrollAnimator>
       </main>
-      <Footer />
+      <Footer reviews={footerReviews} />
       <VisitorChatWidget />
     </>
   );
