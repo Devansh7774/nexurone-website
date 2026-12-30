@@ -1,13 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { COMPANY_STATS } from "@/lib/companyStats";
 
 export default function YearsExperienceCounter() {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
   const [count, setCount] = useState(0);
-  const target = COMPANY_STATS.yearsExperienceValue;
+  const target = 12;
 
   useEffect(() => {
     const el = ref.current;
@@ -29,7 +28,7 @@ export default function YearsExperienceCounter() {
 
     const timer = setInterval(() => {
       setCount((prev) => Math.min(prev + 1, target));
-    }, 140);
+    }, 90);
 
     return () => clearInterval(timer);
   }, [visible, count, target]);
@@ -37,15 +36,15 @@ export default function YearsExperienceCounter() {
   return (
     <div
       ref={ref}
-      className={`flex items-start transition-all duration-700 ${
+      className={`home-about-years flex items-start transition-all duration-700 ${
         visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
       }`}
     >
-      <span className="text-9xl font-bold leading-none tracking-tight text-[#3B82F6] tabular-nums">
+      <span className="font-bold leading-none tracking-tight text-[#3B82F6] tabular-nums">
         {count}
       </span>
       <span
-        className={`text-5xl font-bold leading-none text-[#3B82F6] transition-all duration-500 ${
+        className={`font-bold leading-none text-[#3B82F6] transition-all duration-500 ${
           count >= target ? "scale-100 opacity-100" : "scale-75 opacity-40"
         }`}
       >

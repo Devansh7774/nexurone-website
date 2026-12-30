@@ -61,10 +61,11 @@ const features = [
   },
   {
     id: 3,
-    title: "UI/UX &\nProduct Design",
+    title: "AI & Machine\nLearning",
     description:
-      "Craft intuitive, conversion-focused interfaces with user research, wireframing, prototyping, and responsive design for web and mobile products.",
-    image: "https://pub-010e8de3204a4ed28c74880b1d5e91d3.r2.dev/nexuron-assets/5757453-1-scaled.jpg",
+      "Put AI to work with AI agents, generative AI, LLMs, and intelligent automation that streamline operations and help your business grow.",
+    image: "/images/features/ai-machine-learning.webp",
+    mobileImagePosition: "50% 90%",
     icon: (
       <svg className="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="url(#icon-gradient-3)" strokeWidth="1.5">
         <defs>
@@ -73,17 +74,15 @@ const features = [
             <stop offset="100%" stopColor="#4F46E5" />
           </linearGradient>
         </defs>
-        <rect x="3" y="4" width="18" height="12" rx="2" />
-        <path strokeLinecap="round" strokeLinejoin="round" d="M8 20h8" />
-        <path strokeLinecap="round" strokeLinejoin="round" d="M12 16v4" />
-        <path strokeLinecap="round" strokeLinejoin="round" d="M7 9h6" />
-        <path strokeLinecap="round" strokeLinejoin="round" d="M7 12h10" />
+        <rect x="5" y="5" width="14" height="14" rx="2.5" />
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" />
+        <path strokeLinecap="round" strokeLinejoin="round" d="M8.5 15l2-6 2 6M9.2 13h2.6M15 9v6" />
       </svg>
     ),
   },
 ];
 
-function FeatureCards() {
+function FeatureCards({ mobile = false }) {
   return (
     <div className="features-expand__grid">
       {features.map((feature) => (
@@ -96,6 +95,7 @@ function FeatureCards() {
               loading="lazy"
               sizes="(max-width: 768px) 100vw, 33vw"
               className="object-cover"
+              style={mobile && feature.mobileImagePosition ? { objectPosition: feature.mobileImagePosition } : undefined}
             />
             <div className="features-expand__hover">
               <div className="features-expand__hover-icon">
@@ -174,7 +174,7 @@ export default function Features() {
               <h2>Smart IT Solutions for Your Business Growth</h2>
             </div>
           </div>
-          <FeatureCards />
+          <FeatureCards mobile />
         </div>
       )}
     </section>

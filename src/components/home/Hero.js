@@ -10,59 +10,51 @@ const HERO_IMAGE = "/heroes/futuristic-office-collaboration-sunrise.png";
 const HERO_STYLES = `
 /* Homepage hero artwork. The team sits in the right third of the image. */
 .home-hero--photo {
-  background: linear-gradient(180deg, #dcecff 0%, #eef5ff 45%, #d8e7ef 100%);
+  background: #dcecff;
 }
 
 .home-hero-art {
-  position: relative;
-  flex: 1 0 auto;
-  min-height: 270px;
-  margin-top: 8px;
-  margin-bottom: -28px;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 82%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 82%, transparent 100%);
 }
 
 .home-hero-image {
   object-fit: cover;
-  object-position: 100% 70%;
+  object-position: 74% 50%;
 }
 
 .home-hero-scrim {
-  display: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.6) 30%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0.05) 62%,
+    rgba(226, 238, 246, 0.35) 100%
+  );
+}
+
+.home-hero-body {
+  flex: 1;
+  padding-bottom: 20px;
 }
 
 @media (min-width: 640px) {
-  .home-hero-art {
-    min-height: 340px;
-    margin-bottom: -40px;
-  }
-
   .home-hero-image {
-    object-position: 100% 70%;
+    object-position: 100% 50%;
   }
 }
 
 @media (min-width: 1024px) {
-  .home-hero-art {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    min-height: 0;
-    margin: 0;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-
   .home-hero-image {
     object-position: 100% 60%;
   }
 
   .home-hero-scrim {
-    position: absolute;
-    inset: 0;
-    display: block;
     background: radial-gradient(
       ellipse 48% 60% at 16% 52%,
       rgba(240, 246, 255, 0.8) 0%,
@@ -72,7 +64,6 @@ const HERO_STYLES = `
   }
 
   .home-hero-body {
-    flex: 1;
     padding-block: 24px 40px;
   }
 
@@ -125,6 +116,19 @@ export default async function Hero() {
         {HERO_STYLES}
       </style>
 
+      <div className="home-hero-art">
+        <Image
+          src={HERO_IMAGE}
+          alt="Team collaborating around a holographic globe in a futuristic office overlooking a city skyline at sunrise"
+          fill
+          className="home-hero-image"
+          preload
+          fetchPriority="high"
+          sizes="100vw"
+        />
+        <div className="home-hero-scrim" />
+      </div>
+
       <div className="home-hero-body relative z-10 flex items-start lg:items-center">
         <div className="mx-auto w-full max-w-[1680px] px-4 pt-9 sm:px-6 sm:pt-10 lg:px-10 lg:pt-0 xl:px-12">
           <div className="home-hero-copy max-w-[22.5rem] sm:max-w-[40rem] lg:max-w-[50rem] xl:max-w-[56rem]">
@@ -154,19 +158,6 @@ export default async function Hero() {
             </div>
           </div>
         </div>
-      </div>
-
-      <div className="home-hero-art">
-        <Image
-          src={HERO_IMAGE}
-          alt="Team collaborating around a holographic globe in a futuristic office overlooking a city skyline at sunrise"
-          fill
-          className="home-hero-image"
-          preload
-          fetchPriority="high"
-          sizes="100vw"
-        />
-        <div className="home-hero-scrim" />
       </div>
 
       <div className="hero-stats-wrap relative z-10 mx-auto w-full max-w-[1680px] px-4 pb-24 sm:px-5 sm:pb-24 lg:px-8 lg:pb-10 lg:pr-24 xl:px-10 xl:pr-28 2xl:px-12 2xl:pr-28">

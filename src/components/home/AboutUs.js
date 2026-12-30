@@ -1,9 +1,32 @@
 import Image from 'next/image';
 import YearsExperienceCounter from '@/components/home/YearsExperienceCounter';
 
+const ABOUT_LAYOUT = `
+.home-about-copy { width: 100%; }
+.home-about-years > span:first-child { font-size: 112px; }
+.home-about-years > span:last-child { font-size: 44px; margin-top: 6px; }
+.home-about-art { width: 100%; max-width: 640px; margin-inline: auto; pointer-events: none; }
+.home-about-art img { display: block; width: 100%; height: auto; }
+@media (min-width: 1024px) {
+  .home-about-copy { width: 53%; flex: none; }
+  .home-about-art { flex: 1; min-width: 0; max-width: none; align-self: center; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .home-about-copy { width: 60%; }
+  .home-about-copy h2 { font-size: 44px; }
+  .home-about-experience { width: 170px; padding-inline: 12px; }
+  .home-about-years > span:first-child { font-size: 80px; }
+  .home-about-years > span:last-child { font-size: 32px; margin-top: 4px; }
+}
+@media (min-width: 1600px) {
+  .home-about-art { margin-right: -80px; }
+}
+`;
+
 export default function AboutUs() {
   return (
     <section className="py-20 bg-white">
+      <style href="home-about-layout" precedence="default">{ABOUT_LAYOUT}</style>
       <div className="max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-[#E6F0FF] text-[#0A2640] px-4 py-1.5 rounded-md font-semibold text-sm mb-6 inline-block">
           ABOUT US
@@ -11,7 +34,7 @@ export default function AboutUs() {
 
         <div className="flex flex-col lg:flex-row lg:items-stretch gap-10 lg:gap-6">
           {/* Left Content Column */}
-          <div className="w-full lg:w-[58%] flex flex-col items-start text-left z-10">
+          <div className="home-about-copy flex flex-col items-start text-left z-10">
             <h2 className="mb-6 max-w-full text-[32px] font-bold leading-[1.12] text-[#020617] sm:text-4xl md:text-5xl lg:text-[50px]">
               Innovating Technology{" "}
               <br className="hidden md:block" />
@@ -24,7 +47,7 @@ export default function AboutUs() {
             
             <div className="flex flex-col sm:flex-row gap-6 w-full mt-auto">
               {/* Experience Card */}
-              <div className="bg-[#E8EEF5] rounded-[6px] p-5 flex flex-col items-center justify-center w-full sm:w-[240px] flex-shrink-0">
+              <div className="home-about-experience bg-[#E8EEF5] rounded-[6px] p-5 flex flex-col items-center justify-center w-full sm:w-[240px] flex-shrink-0">
                 <div className="bg-[#1A2C38] text-white px-4 py-1.5 rounded-[4px] font-bold text-sm mb-6">
                   OUR EXPERTISE
                 </div>
@@ -64,7 +87,7 @@ export default function AboutUs() {
                   </div>
                 </div>
                 
-                <ul className="space-y-4 relative z-10 text-[15px] lg:text-[17px] font-semibold tracking-wide w-full lg:w-[70%]">
+                <ul className="space-y-4 relative z-10 text-[15px] lg:text-[17px] font-semibold tracking-wide w-full">
                   <li className="flex items-center gap-3.5 text-white">
                     <div className="w-[24px] h-[24px] rounded-full bg-[#B2D1FF] flex items-center justify-center flex-shrink-0">
                       <svg className="w-3.5 h-3.5 text-[#0A2640]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3.5">
@@ -110,18 +133,16 @@ export default function AboutUs() {
             </div>
           </div>
 
-          {/* Right Image Column — spans from heading to bottom of cards */}
-          <div className="w-full lg:w-[50%] flex flex-col z-0 lg:-ml-[9%] lg:-translate-x-12 lg:self-stretch pointer-events-none">
-            <div className="relative flex-1 w-full overflow-hidden min-h-[260px] sm:min-h-[560px] lg:min-h-[660px]">
-              <Image 
-                src="https://pub-010e8de3204a4ed28c74880b1d5e91d3.r2.dev/d7095bd2-e5eb-4fee-9fee-cf332aabed52.png"
-                alt="Isometric illustration of cloud infrastructure, mobile solutions, AI, analytics, and DevOps technology services"
-                fill
-                loading="lazy"
-                className="object-contain object-center mix-blend-screen sm:scale-[1.3] lg:scale-[1.58]"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-              />
-            </div>
+          {/* Right Image Column */}
+          <div className="home-about-art">
+            <Image
+              src="/images/about/tech-services.webp"
+              alt="Isometric illustration of cloud infrastructure, mobile solutions, AI, analytics, and DevOps technology services"
+              width={1081}
+              height={875}
+              loading="lazy"
+              sizes="(max-width: 1024px) 100vw, 45vw"
+            />
           </div>
         </div>
       </div>
