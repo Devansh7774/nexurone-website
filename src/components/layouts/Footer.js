@@ -166,6 +166,11 @@ export default function Footer({ reviews }) {
                 <h3 className="text-[22px] font-bold mb-4 text-white">Our Services</h3>
                 <ul className="space-y-1">
                   <li>
+                    <Link href="/services" className={footerLinkClass("/services")}>
+                      All services
+                    </Link>
+                  </li>
+                  <li>
                     <Link href="/services/mean-mern" className={footerLinkClass("/services/mean-mern")}>
                       MEAN/MERN
                     </Link>

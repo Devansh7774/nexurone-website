@@ -42,11 +42,6 @@ const websiteSchema = {
       url: absoluteUrl('/logo-dark-t-e1756917561911.png'),
     },
   },
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: `${absoluteUrl('/insights')}?q={search_term_string}`,
-    'query-input': 'required name=search_term_string',
-  },
 };
 
 export default function SiteJsonLd() {

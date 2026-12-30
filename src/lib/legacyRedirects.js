@@ -211,7 +211,6 @@ export function resolveConfigRedirect(pathname) {
     '/our-work': '/case-study',
     '/blogs': '/insights',
     '/project': '/contact',
-    '/services': '/services/mean-mern',
     '/hire': '/hire/javascript-developer',
     '/sitemap-pages.xml': '/sitemap.xml',
     '/sitemap-posts.xml': '/sitemap.xml',

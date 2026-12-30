@@ -26,6 +26,17 @@ export const AUDIT_PAGES = {
     image: HOME_OG_IMAGE,
     imageAlt: 'AI-Assisted Custom Software Development by Nexuron Technologies',
   },
+  '/services': {
+    title: 'Software Development Services USA | Web, Mobile, AI | Nexuron',
+    description:
+      'Explore Nexuron software development services: AI development, SaaS and custom software, mobile apps, cloud, DevOps, and product design for startups and enterprises.',
+    openGraphDescription:
+      'AI, web, mobile, cloud, and design services from Nexuron Technologies.',
+    twitterDescription:
+      'Browse Nexuron services for AI, SaaS, mobile apps, and custom software.',
+    image: '/heroes/ai-services-hub.png',
+    imageAlt: 'Nexuron software development services',
+  },
   '/services/mean-mern': {
     title: 'SaaS & Custom Software Development Company USA | Nexuron',
     description:

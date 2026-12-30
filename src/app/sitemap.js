@@ -10,6 +10,7 @@ const STATIC_ROUTES = [
   { path: '/career', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/case-study', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/insights', priority: 0.9, changeFrequency: 'daily' },
+  { path: '/services', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/services/mean-mern', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/services/dot-net', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/services/laravel', priority: 0.8, changeFrequency: 'monthly' },
