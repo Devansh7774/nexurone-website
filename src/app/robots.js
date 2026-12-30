@@ -14,6 +14,6 @@ export default function robots() {
         ],
       },
     ],
-    sitemap: absoluteUrl('/sitemap.xml'),
+    sitemap: [absoluteUrl('/sitemap.xml'), absoluteUrl('/legacy-filters/sitemap.xml')],
   };
 }
