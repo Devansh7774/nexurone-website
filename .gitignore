@@ -31,6 +31,8 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # env files (secrets: never commit)
+.env
+.env.*
 !.env.example
 
 # lighthouse local dumps
