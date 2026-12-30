@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import HomeLogoLink from "@/components/ui/HomeLogoLink";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -74,7 +75,7 @@ export default function Footer({ reviews }) {
           {/* Left Section */}
           <div className="w-full md:w-[35%] lg:w-[30%] py-12 md:py-16 lg:py-20 md:pr-8 lg:pr-16 md:border-r relative border-[#2A3441]">
             <div className="mb-8">
-              <Link href="/">
+              <HomeLogoLink>
                 <Image
                   src="/logo-light-t-e1756834855898.png"
                   alt="Nexuron Logo"
@@ -82,7 +83,7 @@ export default function Footer({ reviews }) {
                   height={48}
                   className="h-10 w-auto object-contain"
                 />
-              </Link>
+              </HomeLogoLink>
             </div>
 
             <div className="h-px w-full mb-8 md:hidden bg-[#2A3441]"></div>

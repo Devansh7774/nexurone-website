@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
+import HomeLogoLink from "@/components/ui/HomeLogoLink";
 import { ChevronDown, Search, X } from "lucide-react";
 
 const MOBILE_NAV_ID = "mobile-primary-navigation";
@@ -86,7 +87,7 @@ export default function MobileNavOverlay({
         onClick={(event) => event.stopPropagation()}
       >
         <div className="mobile-nav-top">
-          <Link href="/" onClick={onClose} className="mobile-nav-logo">
+          <HomeLogoLink onClick={onClose} className="mobile-nav-logo">
             <Image
               src="/logo-dark-t-e1756917561911.png"
               alt="Nexuron"
@@ -95,7 +96,7 @@ export default function MobileNavOverlay({
               className="h-8 w-auto"
               priority
             />
-          </Link>
+          </HomeLogoLink>
           <button
             ref={closeRef}
             type="button"

@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
+import HomeLogoLink from '@/components/ui/HomeLogoLink';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import FillHoverLink from '@/components/ui/FillHoverLink';
@@ -819,7 +820,7 @@ function HeaderInner() {
           className={`relative flex h-14 w-full items-center justify-between rounded-[20px] border backdrop-blur-xl pl-4 pr-1.5 sm:h-16 sm:rounded-[24px] sm:pl-5 sm:pr-2 lg:h-[72px] lg:rounded-[28px] lg:pl-6 lg:pr-2.5 xl:h-[76px] xl:rounded-[30px] xl:pl-7 2xl:h-20 2xl:rounded-[32px] ${motionClass} ${pillSurface}`}
         >
           <div className="relative z-20 flex flex-shrink-0 items-center">
-            <Link href="/" className="flex items-center">
+            <HomeLogoLink className="flex items-center">
               <Image
                 src="/logo-dark-t-e1756917561911.png"
                 alt="Nexuron Logo"
@@ -830,7 +831,7 @@ function HeaderInner() {
                 } ${scrolled ? 'scale-[0.96]' : 'scale-100'}`}
                 priority
               />
-            </Link>
+            </HomeLogoLink>
           </div>
 
           <nav
