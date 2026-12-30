@@ -1,7 +1,10 @@
 /**
  * Redirecting /insights filter URLs listed so Google recrawls them sooner.
+ * Includes the three URLs Search Console still marks as blocked by robots.txt
+ * from the Dec 2 crawl, before Disallow: /insights? was removed on Dec 7.
  * Temporary: remove this list, its sitemap, and the robots.txt entry once Search Console
- * stops reporting them under "Alternate page with proper canonical tag".
+ * stops reporting these URLs under "Alternate page with proper canonical tag"
+ * and "Blocked by robots.txt".
  */
 export const LEGACY_INSIGHT_FILTER_PATHS = [
   '/insights?category=ai-automation',
@@ -141,6 +144,7 @@ export const LEGACY_INSIGHT_FILTER_PATHS = [
   '/insights?tag=ai-chatbot-cost',
   '/insights?tag=ai-development',
   '/insights?tag=ai-infrastructure',
+  '/insights?tag=ai-news',
   '/insights?tag=ai-news-today',
   '/insights?tag=ai-regulation',
   '/insights?tag=ai-solutions',
@@ -162,6 +166,8 @@ export const LEGACY_INSIGHT_FILTER_PATHS = [
   '/insights?tag=latest-ai-news',
   '/insights?tag=mern-development',
   '/insights?tag=net-development',
+  '/insights?tag=nodejs',
+  '/insights?tag=react',
   '/insights?tag=software-development',
   '/insights?tag=software-development-for-agencies',
   '/insights?tag=technology-news',
